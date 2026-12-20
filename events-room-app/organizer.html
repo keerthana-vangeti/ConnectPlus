@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Connect+ — Organizer Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#F3DCE6;--blush:#FBEFF4;--red:#D2042D;--ink:#141414;--muted:#3a2a33;--glass:linear-gradient(135deg,rgba(255,255,255,.22) 0%,rgba(226,30,66,.46) 42%,rgba(190,4,40,.54) 100%)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:#fff;font-family:'Plus Jakarta Sans',Inter,system-ui,sans-serif;background:radial-gradient(560px 380px at 14% 86%,#ff7a59 0%,rgba(255,122,89,0) 70%),radial-gradient(620px 420px at 86% 14%,#5b6cff 0%,rgba(91,108,255,0) 70%),radial-gradient(480px 340px at 55% 55%,#8a2a6b 0%,rgba(138,42,107,0) 70%),#150b24;background-attachment:fixed}
+button,input,textarea,select{font:inherit}
+header{position:sticky;top:0;z-index:20;height:60px;padding:0 22px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:rgba(21,11,36,.84);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.16)}
+header strong{font:800 18px 'Inter Tight';letter-spacing:-.03em;display:flex;align-items:center;gap:9px}
+.mark{width:28px;height:28px;border-radius:8px;background:var(--pink);color:var(--ink);display:grid;place-items:center;font-size:11px;font-weight:800}
+.nav{display:flex;gap:8px;align-items:center}
+.nav a,.nav button{color:var(--pink);text-decoration:none;font-size:12px;font-weight:700;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);padding:7px 14px;border-radius:999px;cursor:pointer}
+.nav a:hover,.nav button:hover{background:var(--pink);color:var(--ink)}
+.wrap{max-width:1240px;margin:0 auto;padding:22px;display:grid;gap:16px}
+.glass{background:var(--glass);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1.5px solid rgba(255,255,255,.42);border-radius:22px;padding:20px;box-shadow:0 12px 32px rgba(10,20,50,.32)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.kpi{background:var(--pink);color:var(--ink);border-radius:16px;padding:16px;box-shadow:0 0 0 2px rgba(0,0,0,.12)}
+.kpi b{font:800 28px/1 'Inter Tight';display:block}
+.kpi small{font-size:11.5px;color:var(--muted);font-weight:700}
+.grid{display:grid;grid-template-columns:1.35fr .65fr;gap:16px;align-items:start}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.row-between{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.btn{min-height:38px;padding:0 16px;border:0;border-radius:999px;font-weight:700;font-size:12.5px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.btn-red{background:var(--red);color:#fff}
+.btn-pink{background:var(--pink);color:var(--ink)}
+.btn-green{background:#14532d;color:#fff}
+.btn-dark{background:var(--ink);color:#fff}
+.chip{display:inline-flex;align-items:center;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--pink);color:var(--ink)}
+.chip.green{background:#14532d;color:#fff}
+.chip.amber{background:#fef3c7;color:#78350f}
+.chip.ink{background:var(--ink);color:#fff}
+.pill-tab{border:1px solid rgba(255,255,255,.32);background:rgba(20,11,36,.35);color:#fff;padding:7px 14px;border-radius:999px;font-size:12px;font-weight:700;cursor:pointer}
+.pill-tab.on{background:var(--pink);color:var(--ink);border-color:#fff}
+.table-wrap{overflow-x:auto;background:var(--blush);color:var(--ink);border-radius:16px;padding:8px}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{text-align:left;padding:10px;font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:#6b2a45;border-bottom:1px solid rgba(0,0,0,.14)}
+td{padding:10px;border-bottom:1px solid rgba(0,0,0,.08);vertical-align:middle}
+input,textarea,select{width:100%;border-radius:12px;border:1px solid rgba(0,0,0,.22);background:#fff;color:var(--ink);padding:9px 11px;font-size:12.5px}
+label{display:block;font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:#6b2a45;margin:8px 0 4px}
+.card-light{background:var(--blush);color:var(--ink);border-radius:16px;padding:16px}
+.alert{padding:12px 16px;border-radius:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;font-weight:700;background:#fef3c7;color:#78350f}
+.alert.ok{background:#dcfce7;color:#14532d}
+.dropzone{border:2px dashed rgba(210,4,45,.4);border-radius:12px;padding:10px;text-align:center;background:#fff;color:var(--ink);font-size:11.5px;font-weight:700;cursor:pointer;margin-top:6px}
+.toast{position:fixed;bottom:20px;right:20px;background:var(--ink);color:#fff;padding:11px 18px;border-radius:999px;font-size:13px;font-weight:700;display:none}
+@media(max-width:940px){.kpis{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <strong><span class="mark">C+</span> ORGANIZER DASHBOARD</strong>
+  <div class="nav">
+    <a href="calendar.html">← Calendar</a>
+    <a href="events-room.html">Events Room</a>
+    <a href="discovery.html">Discovery</a>
+    <button type="button" id="switchOrgBtn" style="display:none">Switch to Organizer (Priya)</button>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="glass" id="guardBox" style="display:none;text-align:center;padding:34px">
+    <h2 style="margin:0 0 8px">Organizer-Only Area</h2>
+    <p style="font-size:13.5px;color:var(--pink);margin:0 0 16px">Check-in attendance and event creation are protected and strictly restricted to <b>organizer</b> accounts.</p>
+    <button type="button" class="btn btn-red" id="loginPriyaBtn">Sign in as Priya Menon (Demo Organizer)</button>
+  </div>
+
+  <div id="dashRoot" style="display:none;display:grid;gap:16px">
+    <div class="kpis">
+      <div class="kpi"><b id="kReg">0</b><small>Total Registrations</small></div>
+      <div class="kpi"><b id="kSquads">0</b><small>Active Squads</small></div>
+      <div class="kpi"><b id="kRisk">0</b><small>Solo-Risk (Unmatched)</small></div>
+      <div class="kpi"><b id="kCheck">0</b><small>Verified Check-Ins</small></div>
+    </div>
+
+    <div class="row" id="eventTabs"></div>
+    <div id="riskAlert" class="alert ok" style="display:none"></div>
+
+    <div class="grid">
+      <!-- Check-in Attendance Table (Organizer ONLY) -->
+      <section class="glass">
+        <div class="row-between" style="margin-bottom:10px">
+          <h2 style="margin:0;font-size:19px">Check-In Attendance (Organizer Only)</h2>
+          <span class="chip">Unchecked-in ≠ No-show</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Student</th><th>Mode</th><th>Live Pulse</th><th>Squad</th><th>Check-In</th></tr>
+            </thead>
+            <tbody id="attBody"></tbody>
+          </table>
+        </div>
+
+        <div class="card-light" style="margin-top:14px">
+          <strong style="font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:#6b2a45">AI Feedback Summary</strong>
+          <div id="aiBox" style="margin-top:6px;font-size:12.5px;line-height:1.5">Loading…</div>
+        </div>
+      </section>
+
+      <!-- Create Event Form (Organizer ONLY) -->
+      <section class="glass">
+        <h2 style="margin:0 0 10px;font-size:19px">Create New Campus Event</h2>
+        <form class="card-light" id="createEvtForm">
+          <label for="cTitle">Event Title</label>
+          <input id="cTitle" required placeholder="e.g. Sunset Open Mic Night">
+          <div class="row">
+            <div style="flex:1">
+              <label for="cCat">Category</label>
+              <select id="cCat"><option>Concert</option><option>Music</option><option>Film &amp; Arts</option><option>Tech</option><option>Social</option><option>Photography</option></select>
+            </div>
+            <div style="flex:1">
+              <label for="cVenue">Venue</label>
+              <input id="cVenue" required placeholder="e.g. Terrace B">
+            </div>
+          </div>
+          <div class="row">
+            <div style="flex:1">
+              <label for="cStart">Starts At</label>
+              <input id="cStart" type="datetime-local" required>
+            </div>
+            <div style="flex:1">
+              <label for="cEnd">Ends At</label>
+              <input id="cEnd" type="datetime-local" required>
+            </div>
+          </div>
+          <div class="row">
+            <div style="flex:1">
+              <label for="cCap">Capacity</label>
+              <input id="cCap" type="number" min="5" max="5000" value="120">
+            </div>
+            <div style="flex:1">
+              <label for="cTags">Tags</label>
+              <input id="cTags" value="Live Music, Indie Rock">
+            </div>
+          </div>
+          <label for="cDesc">Description</label>
+          <textarea id="cDesc" rows="3" required placeholder="Describe the event, pass/fee, and sponsors…"></textarea>
+          <input id="cFile" type="file" accept="image/png,image/jpeg,image/webp" style="display:none">
+          <div class="dropzone" id="cDrop">+ Optional cover image from device files</div>
+          <button type="submit" class="btn btn-red" style="width:100%;margin-top:12px">Publish Event Live →</button>
+        </form>
+      </section>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="api-client.js"></script>
+<script>
+const API = window.ConnectPlusAPI;
+const $ = (id) => document.getElementById(id);
+let selectedId = '';
+let coverData = '';
+
+function toast(m) {
+  const el = $('toast');
+  el.textContent = m;
+  el.style.display = 'block';
+  clearTimeout(window.__oT);
+  window.__oT = setTimeout(() => (el.style.display = 'none'), 3200);
+}
+
+async function loginAsPriya() {
+  try {
+    const data = await API.request('/auth/login', {
+      method: 'POST',
+      auth: false,
+      body: { email: 'priya.org@campus.edu', password: 'password123' },
+    });
+    API.setSession(data.token, data.user);
+    toast('Signed in as Priya Menon (Organizer)');
+    boot();
+  } catch (err) { toast(err.message); }
+}
+
+$('loginPriyaBtn').onclick = loginAsPriya;
+$('switchOrgBtn').onclick = loginAsPriya;
+
+async function boot() {
+  const user = API.getUser();
+  if (!API.getToken() || !user || (user.role !== 'organizer' && user.role !== 'admin')) {
+    $('guardBox').style.display = 'block';
+    $('dashRoot').style.display = 'none';
+    $('switchOrgBtn').style.display = 'inline-flex';
+    return;
+  }
+  $('guardBox').style.display = 'none';
+  $('switchOrgBtn').style.display = 'none';
+  $('dashRoot').style.display = 'grid';
+
+  try {
+    const ov = await API.request('/organizer/overview');
+    $('kReg').textContent = ov.totals.total_registered;
+    $('kSquads').textContent = ov.totals.total_squads;
+    $('kRisk').textContent = ov.totals.total_solo_unmatched;
+    $('kCheck').textContent = ov.totals.total_checked_in;
+
+    if (!selectedId || !ov.events.some((e) => e.id === selectedId)) {
+      selectedId = ov.events[0]?.id || '';
+    }
+    const tabs = $('eventTabs');
+    tabs.innerHTML = '';
+    ov.events.forEach((ev) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.dataset.id = ev.id;
+      b.className = 'pill-tab' + (ev.id === selectedId ? ' on' : '');
+      b.textContent = `${ev.title}${ev.solo_unmatched ? ` (${ev.solo_unmatched} risk)` : ''}`;
+      b.onclick = () => { selectedId = ev.id; loadEvent(); };
+      tabs.appendChild(b);
+    });
+    if (selectedId) await loadEvent();
+  } catch (err) { toast(err.message); }
+}
+
+async function loadEvent() {
+  document.querySelectorAll('.pill-tab').forEach((el) => {
+    el.classList.toggle('on', el.dataset.id === selectedId);
+  });
+  const [sum, att, ai] = await Promise.all([
+    API.request(`/events/${encodeURIComponent(selectedId)}/attendance-summary`),
+    API.request(`/events/${encodeURIComponent(selectedId)}/attendees`),
+    API.request(`/events/${encodeURIComponent(selectedId)}/feedback/summary`, { auth: false }),
+  ]);
+
+  const alert = $('riskAlert');
+  alert.style.display = 'flex';
+  alert.className = 'alert' + (sum.counts.solo_unmatched > 0 ? '' : ' ok');
+  alert.innerHTML = `
+    <span>${API.esc(sum.solo_risk_alert)} · Belonging Health: ${sum.belonging_health_pct}% · ${sum.counts.awaiting_check_in} awaiting check-in</span>
+    ${sum.counts.solo_unmatched > 0 ? '<button type="button" class="btn btn-red" id="autoMatchBtn">Auto-Match All Solo Students</button>' : ''}
+  `;
+  const amBtn = $('autoMatchBtn');
+  if (amBtn) {
+    amBtn.onclick = async () => {
+      const r = await API.request(`/events/${encodeURIComponent(selectedId)}/auto-match-all`, { method: 'POST' });
+      toast(`Auto-matched ${r.matched_count} solo attendee(s)!`);
+      boot();
+    };
+  }
+
+  const tbody = $('attBody');
+  tbody.innerHTML = '';
+  (att.attendees || []).forEach((a) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td><b>${API.esc(a.full_name)}</b><br><small style="color:#6b2a45">${API.esc(a.major || '')}</small></td>
+      <td><span class="chip">${API.esc(a.attendance_mode)}</span></td>
+      <td><span class="chip">${API.esc(a.intention)}</span></td>
+      <td>${a.squad_code ? `<span class="chip ink">${API.esc(a.squad_code)}</span>` : '<span class="chip amber">Unmatched</span>'}</td>
+      <td><button type="button" class="btn ${a.checked_in ? 'btn-green' : 'btn-dark'}" data-uid="${a.user_id}" data-ci="${a.checked_in ? '1' : '0'}">${a.checked_in ? 'Checked In ✓' : 'Check In'}</button></td>
+    `;
+    tbody.appendChild(tr);
+  });
+  tbody.querySelectorAll('[data-uid]').forEach((btn) => {
+    btn.onclick = async () => {
+      const nextState = btn.dataset.ci !== '1';
+      await API.request(`/events/${encodeURIComponent(selectedId)}/check-in`, {
+        method: 'POST',
+        body: { user_id: btn.dataset.uid, checked_in: nextState },
+      });
+      toast(nextState ? 'Checked in!' : 'Check-in undone');
+      boot();
+    };
+  });
+
+  $('aiBox').innerHTML = `<b>${API.esc(ai.headline)}</b><br>${API.esc(ai.summary)}`;
+}
+
+// Cover upload
+$('cDrop').onclick = () => $('cFile').click();
+$('cFile').onchange = (e) => {
+  const file = e.target.files?.[0];
+  if (!file) return;
+  const r = new FileReader();
+  r.onload = () => { coverData = String(r.result || ''); $('cDrop').textContent = `✓ Attached: ${file.name}`; };
+  r.readAsDataURL(file);
+};
+
+// Default date inputs (tomorrow 18:00-21:00)
+const d1 = new Date(); d1.setDate(d1.getDate() + 3); d1.setHours(18, 0, 0, 0);
+const d2 = new Date(d1.getTime() + 3 * 3600 * 1000);
+const toLocal = (d) => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+$('cStart').value = toLocal(d1);
+$('cEnd').value = toLocal(d2);
+
+$('createEvtForm').onsubmit = async (e) => {
+  e.preventDefault();
+  try {
+    const res = await API.request('/events', {
+      method: 'POST',
+      body: {
+        title: $('cTitle').value.trim(),
+        category: $('cCat').value,
+        venue: $('cVenue').value.trim(),
+        starts_at: new Date($('cStart').value).toISOString(),
+        ends_at: new Date($('cEnd').value).toISOString(),
+        capacity: Number($('cCap').value) || 120,
+        tags: $('cTags').value.split(',').map((s) => s.trim()).filter(Boolean),
+        description: $('cDesc').value.trim(),
+        ...(coverData ? { banner_url: coverData } : {}),
+      },
+    });
+    selectedId = res.event.id;
+    $('cTitle').value = '';
+    $('cVenue').value = '';
+    $('cDesc').value = '';
+    coverData = '';
+    $('cDrop').textContent = '+ Optional cover image from device files';
+    toast(`Published "${res.event.title}"!`);
+    boot();
+  } catch (err) { toast(err.message); }
+};
+
+boot();
+</script>
+</body>
+</html>

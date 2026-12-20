@@ -4,64 +4,205 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Connect+ — Events Room</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
+:root{
+  --pink:#F3DCE6;
+  --blush:#FBEFF4;
+  --cream:#FBF8F1;
+  --red:#D2042D;
+  --ink:#141414;
+  --muted:#3a2a33;
+  --glass:linear-gradient(135deg,rgba(255,255,255,.22) 0%,rgba(226,30,66,.46) 42%,rgba(190,4,40,.54) 100%);
+}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;color:#fff;font-family:'Plus Jakarta Sans',Inter,system-ui,sans-serif;background:radial-gradient(560px 380px at 14% 86%,#ff7a59 0%,rgba(255,122,89,0) 70%),radial-gradient(620px 420px at 86% 14%,#5b6cff 0%,rgba(91,108,255,0) 70%),radial-gradient(480px 340px at 55% 55%,#8a2a6b 0%,rgba(138,42,107,0) 70%),#150b24}
-header{position:relative;z-index:3;padding:15px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:rgba(21,11,36,.78);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.18)}
-header strong{font:700 19px 'Inter Tight';letter-spacing:-.03em;display:flex;align-items:center;gap:9px}
-.mark{width:28px;height:28px;border-radius:8px;background:#F3DCE6;color:#141414;display:grid;place-items:center;font-size:11px;font-weight:800}
-.nav-right{display:flex;align-items:center;gap:12px}
-header a, header button.hdr-btn{color:#F3DCE6;text-decoration:none;font-size:12px;font-weight:700;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);padding:7px 13px;border-radius:999px;cursor:pointer;font-family:inherit}
-header a:hover, header button.hdr-btn:hover{background:#F3DCE6;color:#141414}
-.layout{display:grid;grid-template-columns:minmax(0,1fr) 380px;min-height:calc(100vh - 59px);transition:grid-template-columns .2s ease}
+html,body{margin:0;padding:0;height:100vh;width:100vw;overflow:hidden;color:#fff;font-family:'Plus Jakarta Sans',Inter,system-ui,sans-serif;background:radial-gradient(560px 380px at 14% 86%,#ff7a59 0%,rgba(255,122,89,0) 70%),radial-gradient(620px 420px at 86% 14%,#5b6cff 0%,rgba(91,108,255,0) 70%),radial-gradient(480px 340px at 55% 55%,#8a2a6b 0%,rgba(138,42,107,0) 70%),#150b24}
+
+header{height:58px;padding:0 22px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:rgba(21,11,36,.76);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.16);flex-shrink:0}
+header strong{font:800 18px 'Inter Tight';letter-spacing:-.03em;display:flex;align-items:center;gap:9px}
+.mark{width:28px;height:28px;border-radius:8px;background:var(--pink);color:var(--ink);display:grid;place-items:center;font-size:11px;font-weight:800}
+.nav-right{display:flex;align-items:center;gap:8px}
+header a,header button.hdr-btn{color:var(--pink);text-decoration:none;font-size:12px;font-weight:700;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);padding:7px 14px;border-radius:999px;cursor:pointer;font-family:inherit;white-space:nowrap}
+header a:hover,header button.hdr-btn:hover{background:var(--pink);color:var(--ink)}
+header a.org-btn{background:var(--red);color:#fff;border-color:rgba(255,255,255,.3);display:none}
+
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 330px;height:calc(100vh - 58px);width:100vw;overflow:hidden}
 .layout.full{grid-template-columns:minmax(0,1fr)}
 .layout.full .panel{display:none}
-.preview{min-height:calc(100vh - 59px);position:relative;background:#150b24}
-.preview iframe{width:100%;height:100%;min-height:calc(100vh - 59px);border:0;display:block}
-.panel{padding:24px 20px;background:rgba(21,11,36,.9);border-left:1px solid rgba(255,255,255,.18);backdrop-filter:blur(18px);display:flex;flex-direction:column}
-.kicker{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#F3DCE6;font-weight:700}
-.panel h1{font:700 29px/1.05 'Inter Tight';letter-spacing:-.04em;margin:8px 0}
-.panel p{font-size:12px;line-height:1.55;color:#F3DCE6;margin:0 0 15px}
-.date{font-size:12px;font-weight:800;margin-bottom:10px;color:#fff}
-.events{display:grid;gap:10px;overflow-y:auto;padding-right:2px}
-.event{width:100%;text-align:left;border-radius:16px;border:1px solid rgba(255,255,255,.26);padding:14px;background:linear-gradient(135deg,rgba(255,255,255,.18),rgba(210,4,45,.34));color:#fff;cursor:pointer;transition:.16s}
-.event:hover{border-color:#F3DCE6;background:rgba(210,4,45,.48);transform:translateY(-1px)}
-.event b{display:block;font-size:14px;margin-bottom:4px}
-.event span{font-size:11px;color:#F3DCE6;display:block}
-.event small{display:block;margin-top:7px;font-size:11px;line-height:1.45;color:#fff;opacity:.88}
-.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-.chip{font-size:10px;font-weight:700;padding:3px 8px;border-radius:999px;background:#F3DCE6;color:#141414}
+
+/* Left Main Journal Stage — ZERO scrollbars! */
+.stage{height:100%;width:100%;overflow:hidden;padding:18px 24px 16px;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.stage-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-shrink:0}
+.stage-meta{font-size:12px;font-weight:600;color:var(--pink);opacity:.9}
+.stage-title{font:800 clamp(22px,2.3vw,30px)/1 'Inter Tight';letter-spacing:-.04em;text-align:center}
+.stage-spacer{min-width:120px;text-align:right;font-size:11px;color:var(--pink);font-weight:700}
+
+.journal-grid{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:22px;align-items:center;overflow:hidden}
+
+/* Open Journal Book */
+.book-wrap{display:flex;align-items:center;justify-content:center;height:100%;min-height:0;overflow:hidden}
+.book{display:flex;width:100%;max-width:500px;height:min(365px,62vh);border-radius:14px;overflow:hidden;box-shadow:0 28px 60px rgba(8,4,20,.65),0 0 0 1px rgba(255,255,255,.15);transform:perspective(1200px) rotateY(-4deg);transition:transform .28s ease}
+.book:hover{transform:perspective(1200px) rotateY(0deg) scale(1.01)}
+.book-cover{flex:0 0 46%;padding:22px 18px;display:flex;flex-direction:column;justify-content:space-between;color:#141414;position:relative;box-shadow:inset -14px 0 24px rgba(0,0,0,.18)}
+.cover-tag{font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;opacity:.82}
+.cover-title{font:800 22px/1.08 'Inter Tight';letter-spacing:-.03em;margin:8px 0}
+.cover-pass{display:inline-flex;align-self:flex-start;padding:5px 11px;border-radius:999px;background:#141414;color:#fff;font-size:11px;font-weight:800}
+.cover-foot{font-size:10.5px;font-weight:700;opacity:.84}
+
+.book-page{flex:1;background:var(--cream);color:#1d1a16;padding:22px 20px;display:flex;flex-direction:column;justify-content:space-between;position:relative;box-shadow:inset 14px 0 22px rgba(0,0,0,.09)}
+.pg-kicker{font-size:9.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#867c72}
+.pg-title{font:800 17px/1.18 'Inter Tight';letter-spacing:-.02em;margin:5px 0 3px;color:#141414}
+.pg-sub{font-size:11.5px;color:#5c534a;margin-bottom:10px}
+.pg-rows{display:grid;gap:7px;font-size:11.5px;border-top:1px solid #e7dfd1;padding-top:10px}
+.pg-row{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.pg-row label{font-size:9.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#8b8175}
+.pg-row b{font-weight:700;color:#141414;text-align:right;font-size:11px}
+.pg-sponsors{border-top:1px dashed #d8cebf;padding-top:8px;margin-top:8px}
+.pg-sponsors label{display:block;font-size:9px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#8b8175;margin-bottom:4px}
+.sponsor-pills{display:flex;flex-wrap:wrap;gap:4px}
+.sponsor-pill{font-size:9.5px;font-weight:700;padding:2px 7px;border-radius:999px;background:#efe8d8;color:#3a2a33}
+
+/* Right Glass Details Card inside stage */
+.detail-card{background:var(--glass);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1.5px solid rgba(255,255,255,.42);border-radius:22px;padding:22px;box-shadow:0 12px 36px rgba(10,20,50,.35),inset 0 1.5px 0 rgba(255,255,255,.5);display:flex;flex-direction:column;gap:11px;max-height:100%;overflow:hidden}
+.d-kicker{font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--pink)}
+.d-title{font:800 clamp(22px,2.2vw,30px)/1.06 'Inter Tight';letter-spacing:-.035em;margin:0}
+.d-sub{font-size:12.5px;color:#ffd9df;font-weight:600;margin-top:-4px}
+.d-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:10px 0;border-top:1px solid rgba(255,255,255,.22);border-bottom:1px solid rgba(255,255,255,.22)}
+.d-stat small{display:block;font-size:10px;color:var(--pink);font-weight:600;margin-bottom:2px}
+.d-stat strong{font:800 15px/1.1 'Inter Tight';display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.d-desc{font-size:12.5px;line-height:1.5;color:#fff;opacity:.92;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.d-sponsors{font-size:11.5px;color:var(--pink);line-height:1.4}
+.d-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}
+.btn{min-height:38px;padding:0 18px;border-radius:999px;border:0;font-weight:700;font-size:12.5px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:.15s;text-decoration:none}
+.btn-pink{background:var(--pink);color:var(--ink);box-shadow:0 0 0 2px rgba(0,0,0,.14)}
+.btn-red{background:var(--red);color:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.22)}
+.btn-ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.35)}
+.btn:hover{transform:translateY(-1px)}
+
+/* Bottom Journal Controls (dots + prev/next) */
+.stage-bottom{display:flex;align-items:center;justify-content:center;gap:12px;flex-shrink:0;padding-top:2px}
+.circle-btn{width:34px;height:34px;border-radius:50%;border:0;background:var(--pink);color:var(--ink);font-size:17px;font-weight:800;cursor:pointer;display:grid;place-items:center;box-shadow:0 0 0 2px rgba(0,0,0,.18)}
+.circle-btn:hover{background:#fff}
+.dots{display:flex;gap:6px;align-items:center}
+.dot-pill{height:8px;width:8px;border-radius:999px;border:0;background:rgba(255,255,255,.35);cursor:pointer;padding:0;transition:.18s}
+.dot-pill.on{width:24px;background:var(--pink)}
+.hint-keys{font-size:11px;color:var(--pink);opacity:.82;margin-left:8px}
+
+/* Right Sidebar (Date Events) — crisp readable chips, NO scrollbar spill */
+.panel{height:100%;padding:20px 16px;background:rgba(21,11,36,.88);border-left:1px solid rgba(255,255,255,.16);backdrop-filter:blur(18px);display:flex;flex-direction:column;overflow:hidden}
+.kicker{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--pink);font-weight:700}
+.panel h1{font:800 26px/1.06 'Inter Tight';letter-spacing:-.04em;margin:6px 0}
+.panel p{font-size:11.5px;line-height:1.45;color:var(--pink);margin:0 0 12px}
+.date{font-size:11.5px;font-weight:800;margin-bottom:8px;color:#fff}
+.events{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;overflow-y:auto;padding-right:2px}
+.events::-webkit-scrollbar{width:4px}
+.events::-webkit-scrollbar-thumb{background:rgba(243,220,230,.3);border-radius:999px}
+.event-item{width:100%;text-align:left;border-radius:14px;border:1px solid rgba(255,255,255,.22);padding:12px;background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(210,4,45,.3));color:#fff;cursor:pointer;transition:.15s;flex-shrink:0}
+.event-item:hover,.event-item.on{border-color:var(--pink);background:rgba(210,4,45,.46)}
+.event-item b{display:block;font-size:13px;margin-bottom:3px}
+.event-item .ev-meta{font-size:10.5px;color:var(--pink);display:block}
+.event-item .ev-desc{display:block;margin-top:5px;font-size:10.5px;line-height:1.38;color:#fff;opacity:.88}
+.chips{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}
+.chip{display:inline-flex;align-items:center;font-size:9.5px;font-weight:800;padding:3px 8px;border-radius:999px;background:var(--pink);color:var(--ink);line-height:1.1}
+.chip.dark{background:rgba(15,11,26,.85);color:#fff}
 .chip.g{background:#14532d;color:#fff}
-.empty{border:1px dashed rgba(255,255,255,.32);border-radius:14px;padding:16px;color:#F3DCE6;font-size:12px;line-height:1.5}
-.hint{margin-top:14px;padding:12px;border-radius:12px;background:rgba(243,220,230,.1);font-size:11px;line-height:1.45;color:#F3DCE6}
-.back{display:block;margin-top:auto;padding-top:16px;color:#F3DCE6;font-size:12px;font-weight:700;text-decoration:underline}
-@media(max-width:920px){.layout{grid-template-columns:1fr}.preview iframe{height:58vh;min-height:440px}.preview{min-height:0}.panel{border-left:0;border-top:1px solid rgba(255,255,255,.18)}}
+.hint-box{margin-top:10px;padding:10px;border-radius:12px;background:rgba(243,220,230,.1);font-size:10.5px;line-height:1.4;color:var(--pink);flex-shrink:0}
+.back{display:block;margin-top:10px;color:var(--pink);font-size:11.5px;font-weight:700;text-decoration:underline;flex-shrink:0}
+
+@media(max-width:1024px){
+  html,body{height:auto;overflow:auto}
+  .layout{grid-template-columns:1fr;height:auto;overflow:visible}
+  .journal-grid{grid-template-columns:1fr}
+  .book{max-width:440px;height:320px;transform:none}
+  .panel{border-left:0;border-top:1px solid rgba(255,255,255,.16);height:auto}
+}
 </style>
 </head>
 <body>
 <header>
   <strong><span class="mark">C+</span> EVENTS ROOM</strong>
   <div class="nav-right">
+    <a href="organizer.html" class="org-btn" id="orgNavBtn">Organizer Dashboard</a>
     <button type="button" class="hdr-btn" id="toggleFullBtn">Expand full view</button>
     <a href="calendar.html">← Back to calendar</a>
   </div>
 </header>
 
 <main class="layout" id="roomLayout">
-  <section class="preview">
-    <!-- Preserved byte-for-byte original Events Room page -->
-    <iframe title="Original Events Room experience" src="events-room-original.html"></iframe>
+  <!-- LEFT: Zero-Scrollbar Interactive Events Journal Book -->
+  <section class="stage" aria-label="Connect+ Event Journal Book">
+    <div class="stage-top">
+      <div class="stage-meta" id="stageCount">6 campus events · Live Journal</div>
+      <div class="stage-title">Event Journal</div>
+      <div class="stage-spacer" id="journalIndex">01 / 06</div>
+    </div>
+
+    <div class="journal-grid">
+      <div class="book-wrap">
+        <article class="book" id="journalBook">
+          <div class="book-cover" id="bookCover">
+            <div class="cover-tag" id="coverTag">CONCERT · 2026</div>
+            <div>
+              <div class="cover-title" id="coverTitle">Neon Nights Live Concert</div>
+              <span class="cover-pass" id="coverPass">₹199 Student Pass</span>
+            </div>
+            <div class="cover-foot" id="coverFoot">Open Air Amphitheatre</div>
+          </div>
+          <div class="book-page">
+            <div>
+              <div class="pg-kicker" id="pgKicker">CONNECT+ EDITION</div>
+              <div class="pg-title" id="pgTitle">Neon Nights Live Concert</div>
+              <div class="pg-sub" id="pgSub">Flagship Indie Night</div>
+              <div class="pg-rows">
+                <div class="pg-row"><label>Date</label><b id="pgDate">—</b></div>
+                <div class="pg-row"><label>Location</label><b id="pgLoc">—</b></div>
+                <div class="pg-row"><label>Entry / Pass</label><b id="pgFee">—</b></div>
+                <div class="pg-row"><label>Capacity</label><b id="pgCap">—</b></div>
+              </div>
+            </div>
+            <div class="pg-sponsors">
+              <label>Event Sponsors &amp; Partners</label>
+              <div class="sponsor-pills" id="pgSponsors"></div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <aside class="detail-card" id="detailCard">
+        <div class="d-kicker" id="dKicker">CONCERT · SOLO-FRIENDLY</div>
+        <h2 class="d-title" id="dTitle">Neon Nights Live Concert</h2>
+        <div class="d-sub" id="dSub">Hosted by Student Union · Priya Menon</div>
+        <div class="d-stats">
+          <div class="d-stat"><small>Entry Fee</small><strong id="dFee">₹199 Pass</strong></div>
+          <div class="d-stat"><small>Solo Going</small><strong id="dSolo">6 solo</strong></div>
+          <div class="d-stat"><small>Rating</small><strong id="dRating">★ 4.8</strong></div>
+        </div>
+        <p class="d-desc" id="dDesc"></p>
+        <div class="d-sponsors" id="dSponsors"></div>
+        <div class="d-actions">
+          <button type="button" class="btn btn-pink" id="openDiscoveryBtn">Discover &amp; Find People →</button>
+          <a class="btn btn-ghost" id="dIcsBtn" href="#">.ics Invite</a>
+        </div>
+      </aside>
+    </div>
+
+    <div class="stage-bottom">
+      <button type="button" class="circle-btn" id="prevBook" aria-label="Previous event">‹</button>
+      <div class="dots" id="bookDots"></div>
+      <button type="button" class="circle-btn" id="nextBook" aria-label="Next event">›</button>
+      <span class="hint-keys">Use ← → keys or click sidebar events</span>
+    </div>
   </section>
 
+  <!-- RIGHT: Selected Date Sidebar (fixed readable chips!) -->
   <aside class="panel">
     <div class="kicker">Your selected date</div>
     <h1>Find your next moment.</h1>
     <div class="date" id="dateLabel"></div>
-    <p>Choose an event to open the <b>Discover events, find your people &amp; make memories</b> experience powered by the live Connect+ backend.</p>
+    <p>Preview events in the Journal Book or press an event to open <b>Discover, Find People &amp; Make Memories</b>.</p>
     <div class="events" id="events"></div>
-    <div class="hint" id="allEventsWrap" style="display:none">
-      Want to explore all live campus events? <a href="#" id="showAllBtn" style="color:#fff;font-weight:700">Show all Connect+ events</a>
+    <div class="hint-box" id="allEventsWrap" style="display:none">
+      Explore all campus events: <a href="#" id="showAllBtn" style="color:#fff;font-weight:700">Show all Connect+ events</a>
     </div>
     <a class="back" href="calendar.html">← Choose another date on the calendar</a>
   </aside>
@@ -70,85 +211,241 @@ header a:hover, header button.hdr-btn:hover{background:#F3DCE6;color:#141414}
 <script src="api-client.js"></script>
 <script>
 const API = window.ConnectPlusAPI;
+const $ = (id) => document.getElementById(id);
 const date = new URLSearchParams(location.search).get('date') || localStorage.getItem('events_selected_date') || API.dateKey(new Date());
-document.getElementById('dateLabel').textContent = API.formatDateLong(date);
-const root = document.getElementById('events');
+$('dateLabel').textContent = API.formatDateLong(date);
 
-function renderEvents(list, headingNote = '') {
+const user = API.getUser();
+if (user && (user.role === 'organizer' || user.role === 'admin')) {
+  $('orgNavBtn').style.display = 'inline-flex';
+}
+
+// Rich display metadata (entry pass, fee, cover palette, sponsors) keyed by event title/category
+const JOURNAL_EXTRAS = {
+  'Neon Nights Live Concert': {
+    fee: '₹199 Student Pass',
+    shortFee: '₹199 Pass',
+    cover: 'linear-gradient(155deg, #fde047 0%, #fbbf24 55%, #f59e0b 100%)',
+    sponsors: ['Spotify Campus', 'Red Bull Music', 'Student Union'],
+    edition: 'Flagship Concert · VIP Lawn ₹349',
+  },
+  'Acoustic Rooftop Jam': {
+    fee: '₹99 Early Bird',
+    shortFee: '₹99 Pass',
+    cover: 'linear-gradient(155deg, #f9a8d4 0%, #ec4899 60%, #be185d 100%)',
+    sponsors: ['Blue Tokai Coffee', 'Acoustic Club', 'Campus Radio'],
+    edition: 'Sunset Edition · Hot Cocoa Included',
+  },
+  'Indie Film Under the Stars': {
+    fee: 'Free Entry (RSVP)',
+    shortFee: 'Free Pass',
+    cover: 'linear-gradient(155deg, #7dd3fc 0%, #38bdf8 55%, #0284c7 100%)',
+    sponsors: ['Film Society', 'MUBI Student', 'Quad Chai Bar'],
+    edition: 'Outdoor Screening · Blanket Friendly',
+  },
+  'Midnight Hack & Chai Sprint': {
+    fee: 'Free for Students',
+    shortFee: 'Free Entry',
+    cover: 'linear-gradient(155deg, #6ee7b7 0%, #10b981 60%, #047857 100%)',
+    sponsors: ['GitHub Education', 'Vercel Campus', 'Dev Guild'],
+    edition: '6-Hour Sprint · ₹25k Prize Pool',
+  },
+  'Campus Street Food Crawl': {
+    fee: '₹149 Tasting Pass',
+    shortFee: '₹149 Pass',
+    cover: 'linear-gradient(155deg, #fdba74 0%, #f97316 60%, #c2410c 100%)',
+    sponsors: ['Zomato Campus', 'Culinary Crew', 'West Gate Stalls'],
+    edition: '5-Stop Food Walk · Group Platters',
+  },
+  'Polaroid Walk: Golden Hour': {
+    fee: '₹79 Film Strip Pass',
+    shortFee: '₹79 Pass',
+    cover: 'linear-gradient(155deg, #c4b5fd 0%, #a78bfa 55%, #6d28d9 100%)',
+    sponsors: ['Fujifilm Instax', 'Photo Club', 'Design Dept'],
+    edition: 'Completed · Memories & Prints',
+  },
+};
+
+const FALLBACK_COVERS = [
+  'linear-gradient(155deg, #fde047 0%, #f59e0b 100%)',
+  'linear-gradient(155deg, #f9a8d4 0%, #db2777 100%)',
+  'linear-gradient(155deg, #7dd3fc 0%, #0284c7 100%)',
+  'linear-gradient(155deg, #6ee7b7 0%, #059669 100%)',
+];
+
+function getExtra(ev, idx = 0) {
+  const title = ev.summary || ev.title || '';
+  if (JOURNAL_EXTRAS[title]) return JOURNAL_EXTRAS[title];
+  return {
+    fee: ev.raw?.fee_label || (ev.source === 'google' ? 'Google Calendar' : 'Free Entry'),
+    shortFee: ev.raw?.fee_label || 'Free Pass',
+    cover: FALLBACK_COVERS[idx % FALLBACK_COVERS.length],
+    sponsors: ev.raw?.sponsors?.length ? ev.raw.sponsors : ['Connect+ Campus', 'Student Union'],
+    edition: `${ev.category || 'Campus Event'} Edition`,
+  };
+}
+
+let allLiveEvents = [];
+let dateEvents = [];
+let journalEvents = [];
+let activeIdx = 0;
+
+function renderBook() {
+  if (!journalEvents.length) return;
+  activeIdx = (activeIdx + journalEvents.length) % journalEvents.length;
+  const ev = journalEvents[activeIdx];
+  const ex = getExtra(ev, activeIdx);
+  const start = ev.start?.dateTime || ev.starts_at;
+  const dLabel = start
+    ? new Date(start).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' }) + ' · ' + API.formatTime(start)
+    : 'Date TBA';
+
+  $('stageCount').textContent = `${journalEvents.length} campus event${journalEvents.length === 1 ? '' : 's'} · Live Journal`;
+  $('journalIndex').textContent = `${String(activeIdx + 1).padStart(2, '0')} / ${String(journalEvents.length).padStart(2, '0')}`;
+
+  $('bookCover').style.background = ex.cover;
+  $('coverTag').textContent = `${(ev.category || 'EVENT').toUpperCase()} · ${new Date().getFullYear()}`;
+  $('coverTitle').textContent = ev.summary || ev.title;
+  $('coverPass').textContent = ex.fee;
+  $('coverFoot').textContent = ev.location || ev.venue || 'Campus Venue';
+
+  $('pgKicker').textContent = ex.edition.toUpperCase();
+  $('pgTitle').textContent = ev.summary || ev.title;
+  $('pgSub').textContent = ev.description ? String(ev.description).slice(0, 62) + (String(ev.description).length > 62 ? '…' : '') : 'Connect+ Featured Event';
+  $('pgDate').textContent = dLabel;
+  $('pgLoc').textContent = ev.location || ev.venue || 'Campus';
+  $('pgFee').textContent = ex.fee;
+  $('pgCap').textContent = ev.raw?.capacity ? `${ev.raw.vibe_summary?.total_registered || 0}/${ev.raw.capacity} registered` : 'Open RSVP';
+  $('pgSponsors').innerHTML = ex.sponsors.map((s) => `<span class="sponsor-pill">${API.esc(s)}</span>`).join('');
+
+  $('dKicker').textContent = `${(ev.category || 'EVENT').toUpperCase()} · ${ev.is_post_event ? 'POST-EVENT CAPSULE' : 'SOLO-FRIENDLY'}`;
+  $('dTitle').textContent = ev.summary || ev.title;
+  $('dSub').textContent = `${dLabel} · ${ev.location || ev.venue || 'Campus'}`;
+  $('dFee').textContent = ex.shortFee;
+  $('dSolo').textContent = `${ev.solo_count ?? 0} solo`;
+  $('dRating').textContent = ev.avg_rating ? `★ ${ev.avg_rating}` : 'New';
+  $('dDesc').textContent = ev.raw?.description || ev.description || 'Discover people with your vibe, join a squad before doors open, and capture memories together.';
+  $('dSponsors').innerHTML = `<strong>Sponsored by:</strong> ${API.esc(ex.sponsors.join(' · '))}`;
+  $('dIcsBtn').href = ev.source === 'google' ? '#' : API.icsUrl(ev.id);
+  $('dIcsBtn').style.display = ev.source === 'google' ? 'none' : 'inline-flex';
+
+  $('openDiscoveryBtn').onclick = () => {
+    localStorage.setItem('events_selected_event', JSON.stringify(ev));
+    localStorage.setItem('events_selected_date', date);
+    location.href = `discovery.html?date=${encodeURIComponent(date)}&event=${encodeURIComponent(ev.id)}`;
+  };
+
+  // Dots
+  const dots = $('bookDots');
+  dots.innerHTML = '';
+  journalEvents.forEach((_, i) => {
+    const d = document.createElement('button');
+    d.type = 'button';
+    d.className = 'dot-pill' + (i === activeIdx ? ' on' : '');
+    d.ariaLabel = `Event ${i + 1}`;
+    d.onclick = () => { activeIdx = i; renderBook(); highlightSidebar(); };
+    dots.appendChild(d);
+  });
+  highlightSidebar();
+}
+
+function highlightSidebar() {
+  const curId = journalEvents[activeIdx]?.id;
+  document.querySelectorAll('.event-item').forEach((el) => {
+    el.classList.toggle('on', el.dataset.id === String(curId));
+  });
+}
+
+function renderSidebar(list) {
+  const root = $('events');
   root.innerHTML = '';
-  if (headingNote) {
-    const note = document.createElement('div');
-    note.style.cssText = 'font-size:11px;color:#FFD9DF;font-weight:700;margin-bottom:2px';
-    note.textContent = headingNote;
-    root.appendChild(note);
-  }
   if (!list.length) {
-    root.innerHTML = '<div class="empty">No events scheduled on this date. Pick another highlighted date on the calendar or click below to view all live Connect+ events.</div>';
-    document.getElementById('allEventsWrap').style.display = 'block';
+    root.innerHTML = '<div style="border:1px dashed rgba(255,255,255,.32);border-radius:14px;padding:14px;font-size:11.5px;color:#F3DCE6">No events on this date — browse all Connect+ events in the Journal Book!</div>';
+    $('allEventsWrap').style.display = 'block';
     return;
   }
-  list.forEach((e) => {
+  list.forEach((e, i) => {
     const b = document.createElement('button');
     b.type = 'button';
-    b.className = 'event';
+    b.className = 'event-item';
+    b.dataset.id = e.id;
+    const ex = getExtra(e, i);
     const time = e.start?.date && !e.start?.dateTime ? 'All day' : API.formatTime(e.start?.dateTime);
     const isGoogle = e.source === 'google';
     b.innerHTML = `
       <b>${API.esc(e.summary || 'Untitled event')}</b>
-      <span>${API.esc(time)}${e.location ? ' · ' + API.esc(e.location) : ''}</span>
-      ${e.description ? `<small>${API.esc(String(e.description).replace(/<[^>]*>/g, ' ').slice(0, 150))}</small>` : ''}
+      <span class="ev-meta">${API.esc(time)}${e.location ? ' · ' + API.esc(e.location) : ''}</span>
+      ${e.description ? `<span class="ev-desc">${API.esc(String(e.description).replace(/<[^>]*>/g, ' ').slice(0, 110))}</span>` : ''}
       <div class="chips">
-        ${isGoogle ? '<span class="chip g">Google Calendar</span>' : `<span class="chip">${API.esc(e.category || 'Event')}</span><span class="chip">${e.solo_count ?? 0} solo</span>${e.avg_rating ? `<span class="chip">★ ${e.avg_rating}</span>` : ''}`}
+        ${isGoogle
+          ? '<span class="chip g">Google Calendar</span>'
+          : `<span class="chip">${API.esc(ex.shortFee)}</span><span class="chip dark">${API.esc(e.category || 'Event')}</span><span class="chip">${e.solo_count ?? 0} solo</span>${e.avg_rating ? `<span class="chip">★ ${e.avg_rating}</span>` : ''}`}
       </div>
     `;
     b.onclick = () => {
+      const idxInBook = journalEvents.findIndex((je) => je.id === e.id);
+      if (idxInBook !== -1) {
+        activeIdx = idxInBook;
+        renderBook();
+      } else {
+        localStorage.setItem('events_selected_event', JSON.stringify(e));
+        location.href = `discovery.html?date=${encodeURIComponent(date)}&event=${encodeURIComponent(e.id)}`;
+      }
+    };
+    b.ondblclick = () => {
       localStorage.setItem('events_selected_event', JSON.stringify(e));
-      localStorage.setItem('events_selected_date', date);
-      location.href = `discovery.html?date=${encodeURIComponent(date)}&event=${encodeURIComponent(e.id || e.summary || 'event')}`;
+      location.href = `discovery.html?date=${encodeURIComponent(date)}&event=${encodeURIComponent(e.id)}`;
     };
     root.appendChild(b);
   });
+  highlightSidebar();
 }
 
-let allLiveEvents = [];
+$('prevBook').onclick = () => { activeIdx -= 1; renderBook(); };
+$('nextBook').onclick = () => { activeIdx += 1; renderBook(); };
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowLeft') { activeIdx -= 1; renderBook(); }
+  if (e.key === 'ArrowRight') { activeIdx += 1; renderBook(); }
+});
+
+$('toggleFullBtn').onclick = () => {
+  const layout = $('roomLayout');
+  const isFull = layout.classList.toggle('full');
+  $('toggleFullBtn').textContent = isFull ? 'Show events sidebar' : 'Expand full view';
+};
+
+$('showAllBtn').onclick = (ev) => {
+  ev.preventDefault();
+  renderSidebar(allLiveEvents);
+};
+
 (async function boot() {
   let cached = [];
-  try {
-    cached = JSON.parse(localStorage.getItem('events_for_selected_date') || '[]');
-  } catch {
-    cached = [];
-  }
-  if (cached.length) renderEvents(cached);
-
-  // Always refresh against the live Connect+ backend
+  try { cached = JSON.parse(localStorage.getItem('events_for_selected_date') || '[]'); } catch {}
   try {
     const data = await API.request('/events');
     allLiveEvents = (data || []).map(API.normalizeBackendEventToCalendar);
-    const forDate = allLiveEvents.filter((e) => {
+    dateEvents = allLiveEvents.filter((e) => {
       const d = new Date(e.start?.dateTime || '');
       return !Number.isNaN(d.getTime()) && API.dateKey(d) === date;
     });
     const googleForDate = cached.filter((e) => e.source === 'google');
-    const merged = [...forDate, ...googleForDate];
-    renderEvents(merged);
-    if (allLiveEvents.length > merged.length) {
-      document.getElementById('allEventsWrap').style.display = 'block';
+    const sidebarList = [...dateEvents, ...googleForDate];
+    journalEvents = [...allLiveEvents, ...googleForDate];
+    if (sidebarList.length) {
+      const firstMatch = journalEvents.findIndex((je) => je.id === sidebarList[0].id);
+      if (firstMatch !== -1) activeIdx = firstMatch;
     }
-  } catch {
-    if (!cached.length) renderEvents([]);
+    renderBook();
+    renderSidebar(sidebarList);
+    if (allLiveEvents.length > sidebarList.length) {
+      $('allEventsWrap').style.display = 'block';
+    }
+  } catch (err) {
+    $('dTitle').textContent = 'Backend offline';
+    $('dDesc').textContent = err.message;
   }
 })();
-
-document.getElementById('showAllBtn').onclick = (ev) => {
-  ev.preventDefault();
-  renderEvents(allLiveEvents, 'All live Connect+ events');
-};
-
-document.getElementById('toggleFullBtn').onclick = () => {
-  const layout = document.getElementById('roomLayout');
-  const isFull = layout.classList.toggle('full');
-  document.getElementById('toggleFullBtn').textContent = isFull ? 'Show events sidebar' : 'Expand full view';
-};
 </script>
 </body>
 </html>

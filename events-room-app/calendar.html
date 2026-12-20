@@ -70,6 +70,7 @@ button{font:inherit;cursor:pointer}
   </div>
   <div class="user-row">
     <span class="user" id="userLabel">Guest</span>
+    <a class="pill-link" href="organizer.html" id="orgLink" style="display:none;background:#D2042D;border-color:rgba(255,255,255,.35)">Organizer Dashboard</a>
     <a class="pill-link" href="events-room.html" id="topRoomLink">Events Room</a>
     <a class="pill-link" href="index.html" id="authLink">Switch account</a>
   </div>
@@ -339,6 +340,9 @@ const user = API.getUser();
 if (user) {
   $('userLabel').textContent = `Hi, ${user.full_name || user.name} (${user.role || 'student'})`;
   $('authLink').textContent = 'Log out / Switch';
+  if (user.role === 'organizer' || user.role === 'admin') {
+    $('orgLink').style.display = 'inline-flex';
+  }
 }
 
 loadBackendEvents();
