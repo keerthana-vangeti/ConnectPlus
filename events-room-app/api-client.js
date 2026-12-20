@@ -7,9 +7,11 @@
   const TOKEN_KEY = 'connect_plus_token';
   const USER_KEY = 'connect_plus_user';
   const DEFAULT_API =
-    window.location.port === '5000'
-      ? `${window.location.origin}/api/v1`
-      : 'http://localhost:5000/api/v1';
+    window.location.protocol === 'file:' ||
+    window.location.port === '5173' ||
+    window.location.port === '8000'
+      ? 'http://localhost:5000/api/v1'
+      : `${window.location.origin}/api/v1`;
 
   const API_BASE = (window.CONNECT_PLUS_API_URL || DEFAULT_API).replace(/\/$/, '');
 

@@ -22,6 +22,9 @@ export function createApp() {
     res.redirect('/app/');
   });
 
+  // Optional: also serve React Vite build if frontend/dist exists
+  app.use('/react', express.static(path.resolve(__dirname, '../../frontend/dist')));
+
   app.use('/api/v1', apiRouter);
 
   app.use(notFoundHandler);
