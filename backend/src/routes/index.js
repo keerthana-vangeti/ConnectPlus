@@ -84,6 +84,7 @@ router.get('/', (_req, res) => {
       status: 'ok',
       mode: config.dataMode,
       endpoints: {
+        integrated_app: '/app/',
         health: '/api/v1/health',
         demo_accounts: '/api/v1/auth/demo-accounts',
         events: '/api/v1/events',
@@ -93,7 +94,7 @@ router.get('/', (_req, res) => {
         schedule: '/api/v1/calendar/schedule',
         organizer_overview: '/api/v1/organizer/overview',
       },
-      frontend_hint: 'Run the React frontend in frontend/ and open http://localhost:5173',
+      frontend_hint: 'Open http://localhost:5000/app/ (Events Room + Calendar) or http://localhost:5173 (React + Motion UI)',
     },
   });
 });

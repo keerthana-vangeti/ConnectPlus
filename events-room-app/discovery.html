@@ -497,7 +497,7 @@ $('chatForm').onsubmit = async (e) => {
   } catch (err) { toast(err.message); }
 };
 
-// Memory file upload (from device files, no URL required!)
+// Memory file upload (from device files, with auto-compression so large phone photos always work!)
 function handlePhotoFile(file) {
   if (!file || !file.type.startsWith('image/')) {
     toast('Choose a PNG, JPG, WebP, or GIF image file.');
@@ -505,9 +505,36 @@ function handlePhotoFile(file) {
   }
   const reader = new FileReader();
   reader.onload = () => {
-    pendingPhotoData = String(reader.result || '');
-    $('dropzone').textContent = `Attached: ${file.name} (ready to post)`;
-    $('memUploadBtn').disabled = false;
+    const raw = String(reader.result || '');
+    if (file.type === 'image/gif' || file.size <= 350 * 1024) {
+      pendingPhotoData = raw;
+      $('dropzone').textContent = `Attached: ${file.name} (ready to post)`;
+      $('memUploadBtn').disabled = false;
+      return;
+    }
+    const img = new Image();
+    img.onerror = () => {
+      pendingPhotoData = raw;
+      $('dropzone').textContent = `Attached: ${file.name} (ready to post)`;
+      $('memUploadBtn').disabled = false;
+    };
+    img.onload = () => {
+      const maxW = 1280;
+      const scale = img.width > maxW ? maxW / img.width : 1;
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(img.width * scale);
+      canvas.height = Math.round(img.height * scale);
+      const ctx = canvas.getContext('2d');
+      if (ctx) {
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        pendingPhotoData = canvas.toDataURL('image/jpeg', 0.82);
+      } else {
+        pendingPhotoData = raw;
+      }
+      $('dropzone').textContent = `Attached: ${file.name} (ready to post)`;
+      $('memUploadBtn').disabled = false;
+    };
+    img.src = raw;
   };
   reader.readAsDataURL(file);
 }

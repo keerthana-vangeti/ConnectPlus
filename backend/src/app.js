@@ -19,14 +19,7 @@ export function createApp() {
   app.use('/app', express.static(eventsRoomDir));
 
   app.get('/', (_req, res) => {
-    res.json({
-      success: true,
-      data: {
-        name: 'Connect+ API',
-        docs: '/api/v1/health',
-        integrated_app: '/app/',
-      },
-    });
+    res.redirect('/app/');
   });
 
   app.use('/api/v1', apiRouter);
