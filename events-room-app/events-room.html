@@ -12,9 +12,11 @@ header{position:relative;z-index:3;padding:15px 22px;display:flex;align-items:ce
 header strong{font:700 19px 'Inter Tight';letter-spacing:-.03em;display:flex;align-items:center;gap:9px}
 .mark{width:28px;height:28px;border-radius:8px;background:#F3DCE6;color:#141414;display:grid;place-items:center;font-size:11px;font-weight:800}
 .nav-right{display:flex;align-items:center;gap:12px}
-header a{color:#F3DCE6;text-decoration:none;font-size:12px;font-weight:700}
-header a:hover{color:#fff}
-.layout{display:grid;grid-template-columns:minmax(0,1fr) 380px;min-height:calc(100vh - 59px)}
+header a, header button.hdr-btn{color:#F3DCE6;text-decoration:none;font-size:12px;font-weight:700;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);padding:7px 13px;border-radius:999px;cursor:pointer;font-family:inherit}
+header a:hover, header button.hdr-btn:hover{background:#F3DCE6;color:#141414}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 380px;min-height:calc(100vh - 59px);transition:grid-template-columns .2s ease}
+.layout.full{grid-template-columns:minmax(0,1fr)}
+.layout.full .panel{display:none}
 .preview{min-height:calc(100vh - 59px);position:relative;background:#150b24}
 .preview iframe{width:100%;height:100%;min-height:calc(100vh - 59px);border:0;display:block}
 .panel{padding:24px 20px;background:rgba(21,11,36,.9);border-left:1px solid rgba(255,255,255,.18);backdrop-filter:blur(18px);display:flex;flex-direction:column}
@@ -41,12 +43,12 @@ header a:hover{color:#fff}
 <header>
   <strong><span class="mark">C+</span> EVENTS ROOM</strong>
   <div class="nav-right">
-    <a href="events-room-original.html" target="_blank" rel="noopener">Open full view ↗</a>
+    <button type="button" class="hdr-btn" id="toggleFullBtn">Expand full view</button>
     <a href="calendar.html">← Back to calendar</a>
   </div>
 </header>
 
-<main class="layout">
+<main class="layout" id="roomLayout">
   <section class="preview">
     <!-- Preserved byte-for-byte original Events Room page -->
     <iframe title="Original Events Room experience" src="events-room-original.html"></iframe>
@@ -140,6 +142,12 @@ let allLiveEvents = [];
 document.getElementById('showAllBtn').onclick = (ev) => {
   ev.preventDefault();
   renderEvents(allLiveEvents, 'All live Connect+ events');
+};
+
+document.getElementById('toggleFullBtn').onclick = () => {
+  const layout = document.getElementById('roomLayout');
+  const isFull = layout.classList.toggle('full');
+  document.getElementById('toggleFullBtn').textContent = isFull ? 'Show events sidebar' : 'Expand full view';
 };
 </script>
 </body>

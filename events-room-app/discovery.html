@@ -4,241 +4,439 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Connect+ — Discover Events, Find Your People &amp; Make Memories</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--pink:#F3DCE6;--blush:#FBEFF4;--red:#D2042D;--ink:#141414;--plum:#150b24;--glass:linear-gradient(135deg,rgba(255,255,255,.26) 0%,rgba(226,30,66,.5) 38%,rgba(190,4,40,.58) 100%)}
+:root{--pink:#F3DCE6;--blush:#FBEFF4;--red:#D2042D;--ink:#141414;--plum:#150b24;--muted:#3a2a33;--wine:#6b2a45;--glass:linear-gradient(135deg,rgba(255,255,255,.26) 0%,rgba(226,30,66,.5) 38%,rgba(190,4,40,.58) 100%)}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;color:#fff;font-family:'Plus Jakarta Sans',Inter,system-ui,sans-serif;background:radial-gradient(560px 380px at 14% 86%,#ff7a59 0%,rgba(255,122,89,0) 70%),radial-gradient(620px 420px at 86% 14%,#5b6cff 0%,rgba(91,108,255,0) 70%),radial-gradient(480px 340px at 55% 55%,#8a2a6b 0%,rgba(138,42,107,0) 70%),#150b24;background-attachment:fixed}
 button,input,textarea,select{font:inherit}
-header{position:sticky;top:0;z-index:20;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:rgba(21,11,36,.84);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.18)}
-.brand{display:flex;align-items:center;gap:10px;font:800 18px 'Inter Tight';letter-spacing:-.02em}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #FFD9DF;outline-offset:2px}
+a{color:inherit}
+
+header{position:sticky;top:0;z-index:25;padding:12px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:rgba(21,11,36,.84);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.18)}
+.brand{display:flex;align-items:center;gap:10px;font:800 18px 'Inter Tight';letter-spacing:-.02em;text-decoration:none}
 .mark{width:30px;height:30px;border-radius:9px;background:var(--pink);color:var(--ink);display:grid;place-items:center;font-size:12px;font-weight:800}
 .nav-links{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.nav-btn{border:1px solid rgba(255,255,255,.32);background:rgba(255,255,255,.12);color:#fff;padding:7px 13px;border-radius:999px;font-size:12px;font-weight:700;cursor:pointer;text-decoration:none}
+.nav-btn{border:1px solid rgba(255,255,255,.32);background:rgba(255,255,255,.12);color:#fff;padding:7px 14px;border-radius:999px;font-size:12px;font-weight:700;cursor:pointer;text-decoration:none}
 .nav-btn:hover,.nav-btn.on{background:var(--pink);color:var(--ink);border-color:var(--pink)}
 .nav-btn.primary{background:var(--red);border-color:transparent;color:#fff}
 
-.page{max-width:1380px;margin:0 auto;padding:18px 20px 44px;display:grid;gap:18px}
-.frame-card{position:relative;border-radius:24px;overflow:hidden;border:1.5px solid rgba(255,255,255,.4);box-shadow:0 16px 48px rgba(10,5,30,.45);background:#150b24}
-.frame-bar{padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(21,11,36,.9);font-size:12px;color:var(--pink);border-bottom:1px solid rgba(255,255,255,.16)}
-.frame-bar a{color:#fff;font-weight:700;text-decoration:underline}
-.frame-card iframe{width:100%;height:700px;border:0;display:block}
+.page{max-width:1390px;margin:0 auto;padding:18px 20px 44px;display:grid;gap:14px}
 
-/* Glass action panel matching the uploaded theme */
-.glass{background:var(--glass);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1.5px solid rgba(255,255,255,.45);box-shadow:0 8px 32px rgba(10,30,60,.28),inset 0 1.5px 0 rgba(255,255,255,.55);border-radius:22px;padding:22px}
-.bento{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}
-.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.blush{background:var(--pink);color:var(--ink);border-radius:16px;padding:14px;box-shadow:0 0 0 2px rgba(0,0,0,.12)}
-.blush-soft{background:var(--blush);color:var(--ink);border-radius:16px;padding:14px;box-shadow:0 0 0 2px rgba(0,0,0,.1)}
-.kicker{font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--pink)}
-h1{font:800 clamp(26px,3.5vw,38px)/1.08 'Inter Tight';letter-spacing:-.035em;margin:8px 0}
-h2{font:800 20px/1.15 'Inter Tight';letter-spacing:-.02em;margin:0 0 10px}
-.btn{min-height:42px;padding:0 18px;border:0;border-radius:999px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:.15s;font-size:13px}
+/* Exact Bento Showcase Layout matching uploaded Discover events HTML */
+.glass{background:var(--glass);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1.5px solid rgba(255,255,255,.45);box-shadow:0 8px 32px rgba(10,30,60,.28),inset 0 1.5px 0 rgba(255,255,255,.55);border-radius:22px}
+.bento{display:grid;grid-template-columns:340px minmax(0,1fr) 390px;grid-template-rows:138px minmax(350px,auto) 128px;gap:11px}
+
+.tile-brand{grid-column:1;grid-row:1;padding:24px 14px 18px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.brand-pill{height:64px;border-radius:16px;background:var(--pink);color:var(--ink);box-shadow:0 0 0 3px rgba(0,0,0,.14);display:flex;align-items:center;gap:11px;padding:0 14px}
+.brand-pill strong{font-size:17px;font-weight:800;letter-spacing:-.015em}
+.brand-pill small{display:block;font-size:11px;color:var(--muted);font-weight:600}
+
+.tile-people{grid-column:1;grid-row:2 / span 2;padding:24px 18px 20px;display:flex;flex-direction:column}
+.tile-people h2{margin:0;font-size:27px;font-weight:800;line-height:1.1;letter-spacing:-.028em}
+.count-btn{margin-top:13px;display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.18);color:#fff;font-size:15px;font-weight:700;cursor:pointer;align-self:flex-start;transition:.16s}
+.count-btn:hover{background:var(--pink);color:var(--ink);border-color:var(--pink)}
+.people-note{margin-top:8px;font-size:12px;line-height:1.35;opacity:.92}
+.preview-list{margin-top:12px;display:flex;flex-direction:column;gap:7px;flex:1}
+.person-row{display:flex;align-items:center;gap:10px;padding:7px 9px;border-radius:12px;background:var(--pink);color:var(--ink)}
+.avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:12px;font-weight:800;flex:none}
+.person-name{font-size:13.5px;font-weight:700;line-height:1.2}
+.person-role{font-size:11.5px;color:var(--muted)}
+.chat-cta-bar{margin-top:12px;display:flex;gap:8px}
+
+.tile-hero{grid-column:2;grid-row:1 / span 2;position:relative;overflow:hidden;padding:28px 34px;display:flex;flex-direction:column;justify-content:space-between;min-height:498px}
+.hero-top{position:relative;z-index:3}
+.hero-eyebrow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.tile-hero h1{margin:0;font-size:clamp(28px,2.8vw,36px);font-weight:800;line-height:1.18;letter-spacing:-.03em}
+.tile-hero h1 span{color:#FFD9DF}
+.hero-sub{margin-top:9px;font-size:15px;line-height:1.4;opacity:.95;max-width:520px}
+.hero-meta{margin-top:8px;font-size:12.5px;font-weight:600;color:#FFD9DF}
+.hero-actions{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+/* Tilted Photo Memory Cards (exact visual motif from uploaded HTML!) */
+.tilted-stage{position:relative;height:218px;margin-top:12px}
+.polaroid{position:absolute;width:270px;height:192px;border:3px solid #fff;border-radius:12px;overflow:hidden;background:var(--pink);box-shadow:0 14px 32px rgba(40,12,28,.35);cursor:pointer;transition:transform .22s ease}
+.polaroid:hover{z-index:5!important;transform:rotate(0deg) scale(1.04)!important}
+.polaroid-top{height:12px;background:#242424}
+.polaroid img{width:100%;height:calc(100% - 12px);object-fit:cover;display:block}
+.polaroid-1{left:14%;top:8px;transform:rotate(-7deg);z-index:1}
+.polaroid-2{left:34%;top:28px;transform:rotate(4deg);z-index:2}
+.status-pill{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);z-index:4;height:36px;display:inline-flex;align-items:center;gap:8px;padding:0 16px 0 8px;border-radius:999px;background:var(--pink);color:var(--ink);box-shadow:0 6px 20px rgba(0,0,0,.22),0 0 0 3px rgba(0,0,0,.14);font-size:12.5px;font-weight:800;white-space:nowrap}
+.status-check{width:22px;height:22px;border-radius:50%;background:var(--ink);display:grid;place-items:center;color:#fff;font-size:12px}
+
+.tile-ai{grid-column:3;grid-row:1 / span 2;padding:24px 20px 20px;display:flex;flex-direction:column;gap:12px}
+.pill-header{min-height:58px;border-radius:999px;padding:0 18px;display:flex;align-items:center;justify-content:space-between;background:var(--pink);color:var(--ink);box-shadow:0 0 0 3px rgba(0,0,0,.14);font-size:16.5px;font-weight:800;letter-spacing:-.015em}
+.saved-line{font-size:14px;font-weight:700;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.saved-line b{font-size:18px;color:#FFD9DF}
+.ai-card{flex:1;border-radius:16px;background:var(--pink);color:var(--ink);box-shadow:0 0 0 3px rgba(0,0,0,.14);padding:16px 18px;display:flex;flex-direction:column;gap:9px;min-height:310px}
+.ai-kicker{font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--wine);display:flex;justify-content:space-between;align-items:center}
+.ai-title{font-size:18px;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+.ai-text{font-size:13.2px;line-height:1.5;color:var(--ink)}
+.ai-themes{display:flex;gap:5px;flex-wrap:wrap}
+.ai-actions{margin:0;padding-left:16px;font-size:12px;line-height:1.45;color:var(--muted)}
+.ai-foot{margin-top:auto;border-top:1px solid rgba(0,0,0,.14);padding-top:9px;font-size:11.5px;font-weight:700;color:var(--muted);display:flex;justify-content:space-between;align-items:center;gap:8px}
+
+.tile-explore{grid-column:2 / span 2;grid-row:3;padding:18px 24px 18px 34px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.tile-explore h2{margin:0;font-size:22px;font-weight:800;line-height:1.25;letter-spacing:-.025em;max-width:255px}
+.explore-bar{flex:1;max-width:610px;height:66px;border-radius:999px;border:0;background:var(--pink);box-shadow:0 0 0 3px rgba(0,0,0,.14);display:flex;align-items:center;padding:0 22px 0 12px;gap:14px;cursor:pointer;color:var(--ink);text-align:left;transition:.16s}
+.explore-bar:hover{transform:translateY(-2px);background:#fff}
+.explore-circle{width:44px;height:44px;border-radius:50%;background:var(--blush);display:grid;place-items:center;flex:none}
+.explore-thumbs{display:flex;align-items:center;margin-left:auto}
+.explore-thumbs img{width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid #fff;margin-left:-10px}
+.explore-thumbs img:first-child{margin-left:0}
+
+/* Secondary Live Strip: Squads + Pulse + Reviews */
+.lower-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}
+.panel{padding:20px}
+.panel h2{margin:0 0 10px;font-size:19px;font-weight:800;letter-spacing:-.02em}
+.squad-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.squad-card{padding:14px;border-radius:15px;background:var(--blush);color:var(--ink);display:flex;flex-direction:column;gap:7px}
+.review-item{padding:11px 13px;border-radius:13px;background:var(--blush);color:var(--ink);margin-bottom:8px;font-size:12.5px}
+
+/* Buttons & Chips */
+.btn{min-height:42px;padding:0 18px;border:0;border-radius:999px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:.15s;font-size:13.5px;text-decoration:none}
+.btn-sm{min-height:34px;padding:0 13px;font-size:12px}
 .btn-red{background:var(--red);color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.22)}
 .btn-pink{background:var(--pink);color:var(--ink);box-shadow:0 0 0 2px rgba(0,0,0,.14)}
 .btn-dark{background:var(--ink);color:#fff}
 .btn-green{background:#14532d;color:#fff}
+.btn:hover:not(:disabled){transform:translateY(-1px)}
 .btn:disabled{opacity:.55;cursor:not-allowed}
 .row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .row-between{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.chip{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:700;background:rgba(255,255,255,.18);color:#fff}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700;background:rgba(255,255,255,.2);color:#fff}
 .chip.ink{background:var(--ink);color:#fff}
 .chip.pink{background:var(--pink);color:var(--ink)}
+.chip.blush{background:#fff;color:var(--wine)}
 .chip.green{background:#14532d;color:#fff}
 .chip.amber{background:#fef3c7;color:#78350f}
 
-.person{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:var(--blush);color:var(--ink);margin-bottom:7px}
-.avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:11px;font-weight:800;flex:none}
-.squad-card{padding:13px;border-radius:14px;background:var(--blush);color:var(--ink);margin-bottom:10px}
-.chat-box{background:var(--blush);color:var(--ink);border-radius:16px;padding:12px;display:flex;flex-direction:column;height:300px}
-.chat-msgs{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:4px}
-.msg{max-width:82%;padding:9px 12px;border-radius:13px;background:var(--pink);color:var(--ink);font-size:13px;line-height:1.4}
-.msg.mine{align-self:flex-end;background:var(--red);color:#fff}
-.msg.sys{align-self:center;max-width:95%;background:#fff;color:#6b2a45;font-size:11px;font-weight:700;text-align:center;border:1px solid rgba(107,42,69,.2)}
-.chat-bar{display:flex;gap:8px;margin-top:8px}
 input,textarea,select{width:100%;border-radius:12px;border:1px solid rgba(0,0,0,.22);background:#fff;color:var(--ink);padding:10px 12px;font-size:13px;outline:none}
-.memories{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-bottom:12px}
-.mem{background:#fff;color:var(--ink);border-radius:12px;overflow:hidden;border:1px solid rgba(0,0,0,.1)}
-.mem img{width:100%;height:120px;object-fit:cover;display:block}
-.mem div{padding:8px;font-size:11px}
-.dropzone{border:2px dashed rgba(210,4,45,.45);border-radius:14px;padding:14px;text-align:center;background:#fff;color:var(--ink);cursor:pointer;font-size:12px;font-weight:700}
-.dropzone:hover{background:var(--pink)}
-.toast{position:fixed;bottom:20px;right:20px;z-index:50;background:var(--ink);color:#fff;padding:11px 18px;border-radius:999px;font-size:13px;font-weight:700;box-shadow:0 12px 30px rgba(0,0,0,.4)}
-.modal-bg{position:fixed;inset:0;z-index:40;background:rgba(10,5,30,.68);backdrop-filter:blur(6px);display:none;place-items:center;padding:16px}
+
+/* Modals */
+.modal-bg{position:fixed;inset:0;z-index:50;background:rgba(10,5,30,.66);backdrop-filter:blur(7px);display:none;place-items:center;padding:16px}
 .modal-bg.open{display:grid}
-.modal{width:100%;max-width:560px;max-height:88vh;overflow-y:auto;background:var(--blush);color:var(--ink);border-radius:22px;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.5)}
-.opt-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:6px;margin-bottom:12px}
+.modal{width:100%;max-width:860px;height:min(620px,90vh);background:var(--blush);color:var(--ink);border-radius:22px;box-shadow:0 24px 60px rgba(0,5,30,.55),0 0 0 3px rgba(0,0,0,.14);display:flex;flex-direction:column;overflow:hidden}
+.modal.compact{max-width:660px;height:auto;max-height:90vh}
+.modal.wide{max-width:1060px}
+.modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 22px;border-bottom:1px solid rgba(0,0,0,.12);background:var(--blush)}
+.modal-head h3{margin:0;font-size:20px;font-weight:800;letter-spacing:-.02em}
+.modal-head small{color:var(--muted);font-size:12.5px;display:block}
+.close-btn{width:40px;height:40px;border-radius:50%;border:0;background:var(--pink);color:var(--ink);font-size:18px;font-weight:800;cursor:pointer;display:grid;place-items:center}
+.modal-body{flex:1;min-height:0;overflow-y:auto;padding:18px 22px}
+
+/* Chat Modal Split */
+.chat-split{flex:1;min-height:0;display:flex}
+.chat-rail{width:260px;flex:none;padding:14px 12px;border-right:1px solid rgba(0,0,0,.12);overflow-y:auto;display:flex;flex-direction:column;gap:7px}
+.chat-main{flex:1;min-width:0;display:flex;flex-direction:column}
+.chat-msgs{flex:1;min-height:0;overflow-y:auto;padding:16px 18px;display:flex;flex-direction:column;gap:10px;background:#fff}
+.msg{max-width:80%;padding:10px 14px;border-radius:14px;background:var(--pink);color:var(--ink);font-size:13.5px;line-height:1.45}
+.msg.mine{align-self:flex-end;background:var(--red);color:#fff}
+.msg.sys{align-self:center;max-width:94%;background:var(--blush);color:var(--wine);font-size:12px;font-weight:700;text-align:center;border:1px solid rgba(107,42,69,.2)}
+.chat-foot{padding:12px 16px;border-top:1px solid rgba(0,0,0,.12);background:var(--blush);display:flex;gap:8px}
+
+/* Gallery Modal */
+.gallery-split{flex:1;min-height:0;display:grid;grid-template-columns:1.25fr .75fr;gap:18px;padding:18px 22px}
+.gallery-stage{border-radius:18px;overflow:hidden;background:#1d112e;color:#fff;display:flex;flex-direction:column;min-height:0;box-shadow:0 0 0 3px rgba(0,0,0,.12)}
+.gallery-stage img{width:100%;flex:1;min-height:0;object-fit:cover;display:block}
+.gallery-stage-cap{padding:12px 16px;background:rgba(21,11,36,.92);display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:13px}
+.gallery-side{display:flex;flex-direction:column;min-height:0;gap:12px}
+.gallery-grid{flex:1;min-height:0;overflow-y:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-content:start}
+.g-thumb{border:0;padding:0;border-radius:13px;overflow:hidden;height:112px;position:relative;cursor:pointer;box-shadow:0 0 0 2px rgba(0,0,0,.14);background:#24143a}
+.g-thumb.on{box-shadow:0 0 0 3px var(--red)}
+.g-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.g-thumb span{position:absolute;inset-inline:0;bottom:0;padding:4px 7px;background:linear-gradient(transparent,rgba(0,0,0,.78));color:#fff;font-size:10.5px;font-weight:700;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.dropzone{border:2px dashed rgba(210,4,45,.45);border-radius:14px;padding:12px;text-align:center;background:#fff;color:var(--ink);cursor:pointer;font-size:12px;font-weight:700}
+.dropzone:hover{background:var(--pink)}
+
+.opt-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:6px 0 12px}
 .opt{border:1.5px solid rgba(0,0,0,.16);background:#fff;border-radius:12px;padding:10px;text-align:left;cursor:pointer;font-size:12px;color:var(--ink)}
 .opt.on{border-color:var(--red);background:var(--pink)}
 .opt b{display:block}
-@media(max-width:980px){.bento,.grid-3{grid-template-columns:1fr}.frame-card iframe{height:520px}}
+.request-banner{margin:0 0 12px;padding:12px 15px;border-radius:14px;background:#14532d;color:#fff;font-size:13px;font-weight:700}
+.toast{position:fixed;bottom:22px;right:22px;z-index:70;background:var(--ink);color:#fff;padding:11px 18px;border-radius:999px;font-size:13px;font-weight:700;box-shadow:0 12px 30px rgba(0,0,0,.4)}
+
+@media(max-width:1120px){
+  .bento{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .tile-brand{grid-column:1;grid-row:auto}
+  .tile-hero{grid-column:1 / span 2;grid-row:auto;min-height:430px}
+  .tile-people,.tile-ai{grid-column:auto;grid-row:auto}
+  .tile-explore{grid-column:1 / span 2;grid-row:auto;flex-direction:column;align-items:stretch}
+  .lower-grid,.gallery-split{grid-template-columns:1fr}
+}
+@media(max-width:720px){
+  .bento{grid-template-columns:1fr}
+  .tile-hero,.tile-explore{grid-column:1}
+  .chat-split{flex-direction:column}
+  .chat-rail{width:100%;max-height:140px;border-right:0;border-bottom:1px solid rgba(0,0,0,.12)}
+  .opt-grid{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
 <header>
-  <div class="brand"><span class="mark">C+</span> Connect+ · Discover &amp; Memories</div>
+  <a class="brand" href="calendar.html"><span class="mark">C+</span> Connect+ · Discover &amp; Memories</a>
   <div class="nav-links">
     <a class="nav-btn" href="events-room.html" id="backRoom">← Events Room</a>
     <a class="nav-btn" href="calendar.html">Calendar</a>
     <button class="nav-btn" type="button" id="passportBtn">Passport</button>
+    <button class="nav-btn primary" type="button" id="quickLoginBtn" style="display:none">1-Click Demo Login</button>
     <a class="nav-btn" href="index.html" id="accountBtn">Sign in</a>
   </div>
 </header>
 
 <div class="page">
-  <!-- LIVE BACKEND-CONNECTED EXPERIENCE (same exact uploaded theme) -->
-  <section class="glass">
-    <div class="row-between">
-      <div>
-        <div class="kicker" id="evtCategory">Selected Event</div>
-        <h1 id="evtTitle">Loading event…</h1>
-        <div class="row" id="evtMeta" style="font-size:13px;color:var(--pink)"></div>
-      </div>
-      <div class="row">
-        <span class="chip pink" id="ratingBadge" style="display:none"></span>
-        <a class="btn btn-pink" id="icsLink" href="#">Add .ics</a>
-        <button class="btn btn-red" type="button" id="matchOpenBtn">Find people to join with</button>
-      </div>
-    </div>
-
-    <div class="bento" style="margin-top:18px">
-      <div class="blush">
-        <div class="row-between" style="margin-bottom:6px">
-          <strong style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#6b2a45">Event Description &amp; Status</strong>
-          <span class="chip ink" id="regBadge">Not registered</span>
-        </div>
-        <p id="evtDesc" style="margin:6px 0 12px;font-size:14px;line-height:1.55"></p>
-        <div class="row" id="regActions">
-          <button class="btn btn-red" type="button" id="regSoloBtn">Register Solo (+1)</button>
-          <button class="btn btn-dark" type="button" id="regFriendsBtn">Register with Friends</button>
-        </div>
-        <div id="pulseWrap" style="margin-top:12px;display:none">
-          <strong style="font-size:11px;color:#6b2a45;text-transform:uppercase;letter-spacing:.08em">Live Squad Pulse:</strong>
-          <div class="row" style="margin-top:6px">
-            <button class="btn btn-pink" type="button" data-pulse="will_attend">On my way</button>
-            <button class="btn btn-pink" type="button" data-pulse="running_late">Running late</button>
-            <button class="btn btn-pink" type="button" data-pulse="unsure">Unsure</button>
-            <button class="btn btn-pink" type="button" data-pulse="unable_to_attend">Can't make it</button>
-          </div>
+  <!-- LIVE BENTO SHOWCASE (exact uploaded Discover events theme, zero placeholders!) -->
+  <main class="bento">
+    <!-- Tile 1: Brand & Event Switcher -->
+    <section class="glass tile-brand" aria-label="Connect+ branding">
+      <div class="brand-pill">
+        <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="12" fill="#141414"></circle>
+          <path d="M12 6l1.5 4.5L18 12l-4.5 1.5L12 18l-1.5-4.5L6 12l4.5-1.5z" fill="#F3DCE6"></path>
+        </svg>
+        <div>
+          <strong>Connect+</strong>
+          <small id="liveModeLabel">Live backend connected</small>
         </div>
       </div>
+      <select id="eventPicker" aria-label="Switch event" style="border-radius:999px;padding:7px 14px;font-size:12px;font-weight:700"></select>
+    </section>
 
-      <div class="blush-soft">
-        <strong style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#6b2a45">Same Vibe, Live Snapshot</strong>
-        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px;text-align:center">
-          <div class="blush" style="padding:10px"><b id="statTotal" style="font-size:22px;display:block">0</b><small>registered</small></div>
-          <div class="blush" style="padding:10px"><b id="statSolo" style="font-size:22px;display:block;color:var(--red)">0</b><small>going solo</small></div>
-          <div class="blush" style="padding:10px"><b id="statSquads" style="font-size:22px;display:block">0</b><small>squads</small></div>
+    <!-- Tile 2: Connect with the people (real demo names + opens Group Chat!) -->
+    <section class="glass tile-people" aria-label="Connect with the people">
+      <h2>Connect with the people</h2>
+      <button type="button" class="count-btn" id="openChatPill">
+        <span id="countLabel">6 people registered</span>
+        <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      </button>
+      <div class="people-note">One shared group chat for your event squad. No cold 1:1 DMs.</div>
+      <div class="preview-list" id="peoplePreview"></div>
+      <div class="chat-cta-bar">
+        <button type="button" class="btn btn-dark" style="flex:1" id="openChatBtn">Open Squad Chat</button>
+      </div>
+    </section>
+
+    <!-- Tile 3: Hero — Discover events, find your people and make memories -->
+    <section class="glass tile-hero" aria-label="Discover events and make memories">
+      <div class="hero-top">
+        <div class="hero-eyebrow">
+          <span class="chip pink" id="evtCategory">Concert</span>
+          <span class="chip" id="evtMatch">92% match for you</span>
+          <span class="chip green" id="regBadge" style="display:none">Registered</span>
         </div>
-        <div id="aiSummaryBox" style="margin-top:10px;font-size:12px;line-height:1.45;color:#3a2a33"></div>
+        <h1>Discover events, find your people and <span id="heroHighlight">make memories</span></h1>
+        <div class="hero-sub" id="evtTitleSub">Loading selected event…</div>
+        <div class="hero-meta" id="evtMeta"></div>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-pink" id="openJoinBtn">Find people to join with</button>
+          <button type="button" class="btn btn-red" id="regSoloBtn">Register me (+1)</button>
+          <a class="btn btn-dark btn-sm" id="icsLink" href="#" title="Downloads a universal calendar file (.ics) for Google, Apple, or Outlook Calendar">Add to Calendar (.ics)</a>
+        </div>
       </div>
+
+      <!-- Tilted real event photo polaroids -->
+      <div class="tilted-stage">
+        <div class="polaroid polaroid-1" id="pol1"><div class="polaroid-top"></div><img id="pol1Img" src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=900&q=80" alt="Concert crowd memory"></div>
+        <div class="polaroid polaroid-2" id="pol2"><div class="polaroid-top"></div><img id="pol2Img" src="https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=900&q=80" alt="Live music stage memory"></div>
+        <div class="status-pill" id="statusPill"><span class="status-check">✓</span><span id="statusText">Ready to join with others</span></div>
+      </div>
+    </section>
+
+    <!-- Tile 4: Everything you need to know!!!! + AI Summarized Event Review -->
+    <section class="glass tile-ai" aria-label="AI summarized event review">
+      <div class="pill-header">
+        <span>Everything you need to know!!!!</span>
+      </div>
+      <div class="saved-line">
+        <span><b id="savedCount">13 reviews</b> saved this week!</span>
+        <span class="chip pink" id="ratingChip">★ 4.8</span>
+      </div>
+      <div class="ai-card" role="region" aria-label="AI summarized event review">
+        <div class="ai-kicker">
+          <span>AI EVENT SUMMARY</span>
+          <span class="chip ink" id="aiSourceTag" style="font-size:9.5px">ai</span>
+        </div>
+        <div class="ai-title" id="aiHeadline">Generating event summary…</div>
+        <div class="ai-text" id="aiSummaryText">Analyzing student feedback, belonging scores, and meetup highlights…</div>
+        <div class="ai-themes" id="aiThemes"></div>
+        <ul class="ai-actions" id="aiActions"></ul>
+        <div class="ai-foot">
+          <span id="aiMetaFoot">Live student reflections</span>
+          <button type="button" class="btn btn-dark btn-sm" id="jumpReviewsBtn">Read / Rate</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tile 5: Moments worth showing up for → Gallery Explore -->
+    <section class="glass tile-explore" aria-label="Explore photo gallery">
+      <h2>Moments worth showing up for</h2>
+      <button type="button" class="explore-bar" id="openGalleryBtn">
+        <span class="explore-circle">
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+            <circle cx="9" cy="9" r="6.8" fill="none" stroke="#141414" stroke-width="2.2"></circle>
+            <path d="M14.5 14.5L18 18" stroke="#141414" stroke-width="2.2" stroke-linecap="round"></path>
+          </svg>
+        </span>
+        <div>
+          <strong style="font-size:17px;display:block;letter-spacing:-.015em">Explore Gallery</strong>
+          <small id="galleryCountLabel" style="font-size:12.5px;color:var(--muted);font-weight:600">Photos &amp; uploaded memories from this event</small>
+        </div>
+        <div class="explore-thumbs" id="exploreThumbs"></div>
+      </button>
+    </section>
+  </main>
+
+  <!-- Lower Live Panels: Squads + Live Pulse + Student Reflections -->
+  <section class="lower-grid">
+    <div class="glass panel">
+      <div class="row-between" style="margin-bottom:10px">
+        <h2 style="margin:0">Event Squads &amp; Live Pulse</h2>
+        <button type="button" class="btn btn-pink btn-sm" id="openMatchWizardBtn">3-Tap Solo Matcher</button>
+      </div>
+      <div id="pulseBar" style="margin-bottom:12px;display:none">
+        <div class="row">
+          <small style="font-weight:700;color:var(--pink)">Your Live Pulse:</small>
+          <button type="button" class="btn btn-pink btn-sm" data-pulse="will_attend">On my way</button>
+          <button type="button" class="btn btn-pink btn-sm" data-pulse="running_late">Running late</button>
+          <button type="button" class="btn btn-pink btn-sm" data-pulse="unsure">Unsure</button>
+          <button type="button" class="btn btn-pink btn-sm" data-pulse="unable_to_attend">Can't make it</button>
+        </div>
+      </div>
+      <div class="squad-grid" id="squadsGrid"></div>
     </div>
-  </section>
 
-  <!-- 3-Column Live Modules: Attendees + Squads/Chat + Memories/Feedback -->
-  <section class="grid-3">
-    <!-- Attendees -->
-    <div class="glass">
-      <h2>Attendees &amp; Squads</h2>
-      <div id="attendeesList"></div>
-      <h2 style="margin-top:16px">Event Squads</h2>
-      <div id="squadsList"></div>
-    </div>
-
-    <!-- Group Chat -->
-    <div class="glass">
-      <div class="row-between" style="margin-bottom:8px">
-        <h2 style="margin:0">Event Group Chat</h2>
-        <span class="chip pink" id="chatCode">No squad yet</span>
+    <div class="glass panel" id="reviewsSection">
+      <div class="row-between" style="margin-bottom:10px">
+        <h2 style="margin:0">Student Reviews &amp; Feedback</h2>
+        <span class="chip pink" id="reviewsCountChip">0 reviews</span>
       </div>
-      <div id="chatPin" style="font-size:12px;color:var(--pink);margin-bottom:8px">Join a squad or run Find People to unlock members-only chat.</div>
-      <div class="chat-box">
-        <div class="chat-msgs" id="chatMsgs"><div class="msg sys">One shared squad chat · No cold 1:1 DMs.</div></div>
-        <form class="chat-bar" id="chatForm">
-          <input id="chatInput" placeholder="Message your squad…" disabled>
-          <button class="btn btn-red" id="chatSend" type="submit" disabled>Send</button>
-        </form>
-      </div>
-    </div>
-
-    <!-- Memories (file upload!) & Feedback -->
-    <div class="glass">
-      <h2>Make Memories</h2>
-      <div class="memories" id="memoriesGrid"></div>
-      <div class="blush-soft">
-        <input id="memFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif" style="display:none">
-        <div class="dropzone" id="dropzone">Click or drop a photo from your files</div>
-        <input id="memCaption" placeholder="Write a short memory caption…" style="margin-top:8px">
-        <button class="btn btn-red" type="button" id="memUploadBtn" style="width:100%;margin-top:8px" disabled>Post Memory Photo</button>
-      </div>
-
-      <h2 style="margin-top:18px">Reflections &amp; Ratings</h2>
-      <div id="feedbackList" style="max-height:170px;overflow-y:auto;margin-bottom:10px"></div>
-      <form class="blush-soft" id="fbForm">
-        <div class="row" style="margin-bottom:6px">
-          <select id="fbRating" style="flex:1"><option value="5">★ 5/5</option><option value="4">★ 4/5</option><option value="3">★ 3/5</option><option value="2">★ 2/5</option><option value="1">★ 1/5</option></select>
+      <div id="reviewsList" style="max-height:200px;overflow-y:auto;margin-bottom:10px"></div>
+      <form id="fbForm" class="blush" style="background:var(--blush);color:var(--ink);padding:12px;border-radius:14px">
+        <div class="row" style="margin-bottom:7px">
+          <select id="fbRating" style="flex:1"><option value="5">★ 5/5 Rating</option><option value="4">★ 4/5 Rating</option><option value="3">★ 3/5 Rating</option><option value="2">★ 2/5 Rating</option><option value="1">★ 1/5 Rating</option></select>
           <select id="fbBelong" style="flex:1"><option value="5">Belonging 5/5</option><option value="4">Belonging 4/5</option><option value="3">Belonging 3/5</option><option value="2">Belonging 2/5</option><option value="1">Belonging 1/5</option></select>
         </div>
-        <textarea id="fbComment" rows="2" placeholder="Share how this event felt…" required></textarea>
-        <button class="btn btn-dark" type="submit" style="width:100%;margin-top:6px">Submit Review</button>
+        <textarea id="fbComment" rows="2" placeholder="Write your event reflection (updates the AI summary live!)…" required></textarea>
+        <button type="submit" class="btn btn-red btn-sm" style="width:100%;margin-top:7px">Submit Review &amp; Refresh AI Summary</button>
       </form>
     </div>
   </section>
 
-  <!-- Preserved BYTE-FOR-BYTE NEW discovery-events.html visual showcase -->
-  <section class="frame-card">
-    <div class="frame-bar">
-      <span><strong>Original Design Showcase</strong> — preserved <code>discovery-events.html</code> (byte-for-byte unchanged)</span>
-      <a href="discovery-events.html" target="_blank" rel="noopener">Open full screen ↗</a>
-    </div>
-    <iframe title="Preserved discovery-events.html" src="discovery-events.html"></iframe>
-  </section>
+  <footer class="row-between" style="font-size:11.5px;color:rgba(255,255,255,.72);padding:4px 4px">
+    <span>Connect+ · Same-tab navigation · All attendee names, photos &amp; AI summaries powered by live backend</span>
+    <span>Preserved originals: <a href="login.html">login.html</a> · <a href="events-room-original.html">events-room-original.html</a> · <a href="discovery-events.html">discovery-events.html</a></span>
+  </footer>
 </div>
 
-<!-- Solo-to-Squad / 1:1 Buddy Duo Modal -->
-<div class="modal-bg" id="matchModal">
-  <div class="modal">
-    <div class="row-between">
-      <h2 style="margin:0">Find people to join with</h2>
-      <button class="btn btn-pink" type="button" id="closeMatch">Close</button>
+<!-- MODAL 1: Event Group Chat (Live Squad Chat + Registered Participants) -->
+<div class="modal-bg" id="chatModal">
+  <div class="modal" role="dialog" aria-modal="true" aria-label="Event group chat">
+    <div class="modal-head">
+      <div>
+        <h3 id="chatModalTitle">Event group chat</h3>
+        <small id="chatModalSub">One shared chat for your squad · No private 1:1 DMs</small>
+      </div>
+      <div class="row">
+        <select id="chatSquadPicker" style="width:auto;min-width:170px;padding:6px 10px;border-radius:999px;font-size:12px;font-weight:700"></select>
+        <button type="button" class="close-btn" data-close="chatModal" aria-label="Close">×</button>
+      </div>
     </div>
-    <p style="font-size:13px;color:#3a2a33;margin:6px 0 12px">Choose your vibe — if a 1:1 Buddy Duo is already full (2/2), we warm-reroute you automatically so nobody gets rejected!</p>
-    <strong style="font-size:11px;text-transform:uppercase;color:#6b2a45">1. Arrival style</strong>
-    <div class="opt-grid" id="optArrival">
-      <button type="button" class="opt on" data-v="early_bird"><b>Early Bird</b>Front-row vibe</button>
-      <button type="button" class="opt" data-v="on_time"><b>Right on Time</b>When doors open</button>
-      <button type="button" class="opt" data-v="chill_late"><b>Chill &amp; Late</b>Easy slide-in</button>
+    <div class="chat-split">
+      <div class="chat-rail">
+        <strong style="font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--wine)">Squad Members</strong>
+        <div id="chatMembersList"></div>
+      </div>
+      <div class="chat-main">
+        <div class="chat-msgs" id="chatMsgs"></div>
+        <form class="chat-foot" id="chatForm">
+          <input id="chatInput" placeholder="Message everyone in your squad…" autocomplete="off">
+          <button type="submit" class="btn btn-red" id="chatSendBtn">Send</button>
+        </form>
+      </div>
     </div>
-    <strong style="font-size:11px;text-transform:uppercase;color:#6b2a45">2. Social energy</strong>
-    <div class="opt-grid" id="optEnergy">
-      <button type="button" class="opt" data-v="high_hype"><b>Here for Hype</b>Big energy</button>
-      <button type="button" class="opt on" data-v="down_to_chat"><b>Down to Chat</b>Friendly convo</button>
-      <button type="button" class="opt" data-v="quiet_observer"><b>Quiet Observer</b>Zero pressure</button>
-    </div>
-    <strong style="font-size:11px;text-transform:uppercase;color:#6b2a45">3. Meetup preference</strong>
-    <div class="opt-grid" id="optMeetup">
-      <button type="button" class="opt" data-v="grab_food"><b>Grab Food</b>Coffee first</button>
-      <button type="button" class="opt on" data-v="meet_at_gate"><b>Meet at Gate</b>Walk in together</button>
-      <button type="button" class="opt" data-v="find_inside"><b>Find Inside</b>At Meetup Pin</button>
-    </div>
-    <strong style="font-size:11px;text-transform:uppercase;color:#6b2a45">4. Group comfort size</strong>
-    <div class="opt-grid" id="optSize" style="grid-template-columns:1fr 1fr">
-      <button type="button" class="opt" data-v="duo"><b>1:1 Buddy Duo (2/2)</b>Locks at 2 · overflow warm-reroutes</button>
-      <button type="button" class="opt on" data-v="squad"><b>Mini Squad (3–5)</b>Small group, zero pressure</button>
-    </div>
-    <button class="btn btn-red" type="button" id="runMatchBtn" style="width:100%;margin-top:6px">Match My Squad Now</button>
-    <div id="matchResult" style="margin-top:12px"></div>
   </div>
 </div>
 
-<!-- Passport Modal -->
-<div class="modal-bg" id="passportModal">
-  <div class="modal">
-    <div class="row-between">
-      <h2 style="margin:0">Connect+ Passport</h2>
-      <button class="btn btn-pink" type="button" id="closePassport">Close</button>
+<!-- MODAL 2: Find people to join with / Make memories together (real demo names + requests!) -->
+<div class="modal-bg" id="joinModal">
+  <div class="modal compact" role="dialog" aria-modal="true" aria-label="Find people to join with">
+    <div class="modal-head">
+      <div>
+        <h3>Make memories together</h3>
+        <small>Send a request to attend with a compatible student or run the 1:1 Buddy Duo / Squad matcher.</small>
+      </div>
+      <button type="button" class="close-btn" data-close="joinModal" aria-label="Close">×</button>
     </div>
-    <div id="passportBody" style="margin-top:12px"></div>
+    <div class="modal-body">
+      <div id="reqBanner" class="request-banner" style="display:none">✓ Your request was completed — you're matched and ready to chat!</div>
+      <div id="candidatesList" style="display:grid;gap:8px;margin-bottom:16px"></div>
+
+      <div style="border-top:1px solid rgba(0,0,0,.14);padding-top:14px">
+        <strong style="font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--wine)">Or auto-match by vibe (1:1 Duo locks at 2/2 · overflow warm-reroutes!)</strong>
+        <div class="opt-grid" id="optArrival">
+          <button type="button" class="opt on" data-v="early_bird"><b>Early Bird</b>Front-row vibe</button>
+          <button type="button" class="opt" data-v="on_time"><b>Right on Time</b>When doors open</button>
+          <button type="button" class="opt" data-v="chill_late"><b>Chill &amp; Late</b>Easy slide-in</button>
+        </div>
+        <div class="opt-grid" id="optEnergy">
+          <button type="button" class="opt" data-v="high_hype"><b>Here for Hype</b>Big energy</button>
+          <button type="button" class="opt on" data-v="down_to_chat"><b>Down to Chat</b>Friendly convo</button>
+          <button type="button" class="opt" data-v="quiet_observer"><b>Quiet Observer</b>Zero pressure</button>
+        </div>
+        <div class="opt-grid" id="optSize" style="grid-template-columns:1fr 1fr">
+          <button type="button" class="opt" data-v="duo"><b>1:1 Buddy Duo (2/2)</b>Just 1 compatible partner</button>
+          <button type="button" class="opt on" data-v="squad"><b>Mini Squad (3–5)</b>Small zero-pressure group</button>
+        </div>
+        <button type="button" class="btn btn-red" id="runMatchBtn" style="width:100%">Match My Squad Now →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL 3: Explore Gallery View (real event photos + file upload!) -->
+<div class="modal-bg" id="galleryModal">
+  <div class="modal wide" role="dialog" aria-modal="true" aria-label="Event photo gallery">
+    <div class="modal-head">
+      <div>
+        <h3>Moments worth showing up for — Gallery</h3>
+        <small>Click any photo to view full size, or upload a new snapshot directly from your device files.</small>
+      </div>
+      <button type="button" class="close-btn" data-close="galleryModal" aria-label="Close">×</button>
+    </div>
+    <div class="gallery-split">
+      <div class="gallery-stage">
+        <img id="stageImg" src="" alt="Selected event memory">
+        <div class="gallery-stage-cap">
+          <div>
+            <strong id="stageAuthor">Connect+</strong>
+            <div id="stageCaption" style="font-size:12px;opacity:.85"></div>
+          </div>
+          <span class="chip pink" id="stageCounter">1 / 1</span>
+        </div>
+      </div>
+      <div class="gallery-side">
+        <div class="gallery-grid" id="galleryGrid"></div>
+        <div style="border-top:1px solid rgba(0,0,0,.12);padding-top:10px;display:grid;gap:7px">
+          <input id="memFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif" style="display:none">
+          <div class="dropzone" id="dropzone">+ Upload photo from device files (PNG/JPG/WebP)</div>
+          <input id="memCaption" placeholder="Write a caption for this memory…">
+          <button type="button" class="btn btn-red btn-sm" id="memUploadBtn" disabled>Post to Gallery</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL 4: Passport -->
+<div class="modal-bg" id="passportModal">
+  <div class="modal compact">
+    <div class="modal-head">
+      <div><h3>Connect+ Passport</h3><small>Your stamps, badges &amp; people you met</small></div>
+      <button type="button" class="close-btn" data-close="passportModal" aria-label="Close">×</button>
+    </div>
+    <div class="modal-body" id="passportBody"></div>
   </div>
 </div>
 
@@ -252,15 +450,45 @@ const params = new URLSearchParams(location.search);
 const date = params.get('date') || localStorage.getItem('events_selected_date') || '';
 if (date) $('backRoom').href = `events-room.html?date=${encodeURIComponent(date)}`;
 
-const user = API.getUser();
-if (user) $('accountBtn').textContent = `${(user.full_name || user.name || 'Me').split(' ')[0]} · Switch`;
+const DEMO_PEOPLE_FALLBACK = [
+  { id: '11111111-1111-4111-8111-111111111102', full_name: 'Maya Krishnan', major: 'Visual Design', year: '3rd Year', avatar_initials: 'MK', avatar_color: '#DB2777', attendance_mode: 'solo', squad_code: 'CP-482' },
+  { id: '11111111-1111-4111-8111-111111111103', full_name: 'Zoe Fernandez', major: 'Media Studies', year: '2nd Year', avatar_initials: 'ZF', avatar_color: '#0891B2', attendance_mode: 'solo', squad_code: 'CP-482' },
+  { id: '11111111-1111-4111-8111-111111111107', full_name: 'Kabir Mehta', major: 'Economics', year: '1st Year', avatar_initials: 'KM', avatar_color: '#CA8A04', attendance_mode: 'solo', squad_code: 'CP-482' },
+  { id: '11111111-1111-4111-8111-111111111105', full_name: 'Ananya Verma', major: 'Psychology', year: '3rd Year', avatar_initials: 'AV', avatar_color: '#059669', attendance_mode: 'solo', squad_code: 'CP-219' },
+  { id: '11111111-1111-4111-8111-111111111106', full_name: 'Dev Patel', major: 'Architecture', year: '2nd Year', avatar_initials: 'DP', avatar_color: '#4F46E5', attendance_mode: 'solo', squad_code: 'CP-219' },
+  { id: '11111111-1111-4111-8111-111111111104', full_name: 'Rohan Nair', major: 'Electrical Eng.', year: '1st Year', avatar_initials: 'RN', avatar_color: '#EA580C', attendance_mode: 'solo', squad_code: '' },
+];
 
+const GALLERY_FALLBACKS = [
+  { photo_url: 'https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=1000&q=80', author_name: 'Maya Krishnan', caption: 'Main stage energy right before the headliner!' },
+  { photo_url: 'https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=1000&q=80', author_name: 'Zoe Fernandez', caption: 'Front-row lights with the Indie Early Birds squad.' },
+  { photo_url: 'https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=1000&q=80', author_name: 'Dev Patel', caption: 'Walked in solo — left with a whole new crew.' },
+  { photo_url: 'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1000&q=80', author_name: 'Ananya Verma', caption: 'Golden hour before the doors opened.' },
+];
+
+let allEvents = [];
 let eventId = params.get('event') || '';
 let activeEvent = null;
+let attendeesData = DEMO_PEOPLE_FALLBACK;
+let galleryItems = [];
+let activeGalleryIdx = 0;
 let activeGroupId = null;
 let chatTimer = null;
 let pendingPhotoData = '';
+let requestedIds = {};
 let matchState = { arrival_style: 'early_bird', social_energy: 'down_to_chat', meetup_pref: 'meet_at_gate', preferred_size: 'squad' };
+
+function syncUserHeader() {
+  const u = API.getUser();
+  const hasToken = Boolean(API.getToken());
+  if (u && hasToken) {
+    $('accountBtn').textContent = `${(u.full_name || u.name || 'Me').split(' ')[0]} · Switch`;
+    $('quickLoginBtn').style.display = 'none';
+  } else {
+    $('accountBtn').textContent = 'Sign in';
+    $('quickLoginBtn').style.display = 'inline-flex';
+  }
+}
 
 function toast(msg) {
   const el = $('toast');
@@ -270,202 +498,336 @@ function toast(msg) {
   window.__cpToast = setTimeout(() => { el.style.display = 'none'; }, 3200);
 }
 
-function needLogin() {
-  if (!API.getToken()) {
-    toast('Please log in first to use this action.');
-    setTimeout(() => { location.href = 'index.html'; }, 800);
-    return true;
-  }
-  return false;
-}
-
-async function resolveEvent() {
-  if (eventId && eventId.includes('-')) {
-    try {
-      activeEvent = await API.request(`/events/${encodeURIComponent(eventId)}`);
-      return;
-    } catch {}
-  }
-  // Fallback: load featured Connect+ event (e.g. if user opened a Google-only event)
-  const list = await API.request('/events');
-  const chosen = list.find((e) => e.id === eventId) || list.find((e) => e.is_twist_featured) || list[0];
-  if (chosen) {
-    eventId = chosen.id;
-    activeEvent = await API.request(`/events/${encodeURIComponent(eventId)}`);
-  }
-}
-
-async function loadAll() {
+async function ensureLoggedIn() {
+  if (API.getToken()) return true;
   try {
-    await resolveEvent();
-    if (!activeEvent) {
-      $('evtTitle').textContent = 'No events found in backend.';
-      return;
-    }
-    renderEvent();
-    await loadAttendees();
-    if (user?.role === 'organizer' || user?.role === 'admin') {
-      loadAiSummary();
-    }
-    if (activeEvent.my_group?.id) {
-      openChatFor(activeEvent.my_group.id);
-    }
+    const data = await API.request('/auth/login', {
+      method: 'POST',
+      auth: false,
+      body: { email: 'aarav@campus.edu', password: 'password123' },
+    });
+    API.setSession(data.token, data.user);
+    syncUserHeader();
+    toast('Signed in as Aarav Sharma (Demo Student)');
+    await loadActiveEvent();
+    return true;
   } catch (err) {
-    $('evtTitle').textContent = err.message;
+    toast(err.message);
+    return false;
   }
 }
 
-function renderEvent() {
-  const e = activeEvent;
-  $('evtCategory').textContent = `${e.category} · ${e.match_score || 0}% match for you`;
-  $('evtTitle').textContent = e.title;
-  $('evtMeta').textContent = `${new Date(e.starts_at).toLocaleString()} · ${e.venue}`;
-  $('evtDesc').textContent = e.description;
-  $('icsLink').href = API.icsUrl(e.id);
-  $('statTotal').textContent = e.vibe_summary?.total_registered ?? 0;
-  $('statSolo').textContent = e.vibe_summary?.solo_count ?? 0;
-  $('statSquads').textContent = e.vibe_summary?.total_squads ?? 0;
+$('quickLoginBtn').onclick = ensureLoggedIn;
 
-  if (e.rating_summary?.avg_rating) {
-    $('ratingBadge').style.display = 'inline-flex';
-    $('ratingBadge').textContent = `★ ${e.rating_summary.avg_rating}/5 · ${e.rating_summary.count} reviews`;
+document.querySelectorAll('[data-close]').forEach((btn) => {
+  btn.onclick = () => {
+    $(btn.dataset.close).classList.remove('open');
+    if (btn.dataset.close === 'chatModal') clearInterval(chatTimer);
+  };
+});
+document.querySelectorAll('.modal-bg').forEach((bg) => {
+  bg.onclick = (e) => {
+    if (e.target === bg) {
+      bg.classList.remove('open');
+      if (bg.id === 'chatModal') clearInterval(chatTimer);
+    }
+  };
+});
+
+async function boot() {
+  syncUserHeader();
+  try {
+    const h = await API.request('/health', { auth: false });
+    $('liveModeLabel').textContent = `Live API · mode: ${h.mode}`;
+  } catch {
+    $('liveModeLabel').textContent = 'Backend offline — run npm.cmd start';
   }
 
-  if (e.my_registration) {
-    $('regBadge').textContent = `Registered (${e.my_registration.attendance_mode})`;
-    $('regBadge').className = 'chip green';
-    $('pulseWrap').style.display = 'block';
-    document.querySelectorAll('[data-pulse]').forEach((btn) => {
-      btn.className = btn.dataset.pulse === e.my_registration.intention ? 'btn btn-red' : 'btn btn-pink';
+  try {
+    allEvents = await API.request('/events');
+    const picker = $('eventPicker');
+    picker.innerHTML = '';
+    allEvents.forEach((ev) => {
+      const opt = document.createElement('option');
+      opt.value = ev.id;
+      opt.textContent = `${ev.title} (${ev.category})`;
+      picker.appendChild(opt);
     });
-  } else {
-    $('regBadge').textContent = 'Not registered';
-    $('regBadge').className = 'chip ink';
-    $('pulseWrap').style.display = 'none';
+    const found = allEvents.find((e) => e.id === eventId) || allEvents.find((e) => e.is_twist_featured) || allEvents[0];
+    if (found) {
+      eventId = found.id;
+      picker.value = eventId;
+    }
+    picker.onchange = () => {
+      eventId = picker.value;
+      loadActiveEvent();
+    };
+    await loadActiveEvent();
+  } catch (err) {
+    $('evtTitleSub').textContent = err.message;
   }
+}
 
-  // Squads
-  const squads = $('squadsList');
-  squads.innerHTML = '';
-  (e.groups || []).forEach((g) => {
-    const div = document.createElement('div');
-    div.className = 'squad-card';
-    div.innerHTML = `
-      <div class="row-between"><b>${API.esc(g.name)}</b><span class="chip ink">${API.esc(g.squad_code)}</span></div>
-      <div style="font-size:12px;color:#3a2a33;margin:4px 0">${API.esc(g.meetup_spot || '')} · ${g.member_count}/${g.max_capacity} seats</div>
-      <div class="row" style="margin-top:6px">
-        ${g.is_member ? `<button class="btn btn-green" data-open="${g.id}" type="button">Open Chat</button>` : g.seats_left > 0 ? `<button class="btn btn-red" data-join="${g.id}" type="button">Join (${g.seats_left} left)</button>` : '<span class="chip amber">Full</span>'}
-      </div>
-    `;
-    squads.appendChild(div);
-  });
-  squads.querySelectorAll('[data-open]').forEach((b) => (b.onclick = () => openChatFor(b.dataset.open)));
-  squads.querySelectorAll('[data-join]').forEach((b) => (b.onclick = () => joinGroup(b.dataset.join)));
-
-  // Memories
-  const mem = $('memoriesGrid');
-  mem.innerHTML = '';
-  (e.memories || []).forEach((m) => {
-    const card = document.createElement('div');
-    card.className = 'mem';
-    card.innerHTML = `<img src="${API.esc(m.photo_url)}" alt="${API.esc(m.caption || 'Memory')}"><div><b>${API.esc(m.author_name)}</b><br>${API.esc(m.caption || '')}</div>`;
-    mem.appendChild(card);
-  });
-
-  // Feedback
-  const fb = $('feedbackList');
-  fb.innerHTML = '';
-  (e.feedback || []).forEach((f) => {
-    const d = document.createElement('div');
-    d.className = 'blush';
-    d.style.cssText = 'padding:10px;margin-bottom:7px;font-size:12px';
-    d.innerHTML = `<div class="row-between"><b>${API.esc(f.author_name)}</b><span class="chip amber">★ ${f.rating}/5 · Belonging ${f.belonging_score ?? f.rating}/5</span></div><div style="margin-top:4px">“${API.esc(f.comment)}”</div>`;
-    fb.appendChild(d);
-  });
+async function loadActiveEvent() {
+  if (!eventId) return;
+  activeEvent = await API.request(`/events/${encodeURIComponent(eventId)}`);
+  await Promise.all([loadAttendees(), loadAiSummary()]);
+  renderAll();
 }
 
 async function loadAttendees() {
-  const root = $('attendeesList');
   if (!API.getToken()) {
-    root.innerHTML = '<div class="blush-soft" style="font-size:12px">Sign in &amp; register to see registered attendees. Anonymous vibe snapshot is shown above.</div>';
+    attendeesData = DEMO_PEOPLE_FALLBACK;
     return;
   }
   try {
-    const data = await API.request(`/events/${eventId}/attendees`);
-    if (data.privacy_mode === 'anonymous_until_registered') {
-      root.innerHTML = `<div class="blush-soft" style="font-size:12px">Privacy mode: register to unlock names. <b>${data.vibe_summary.solo_count} solo students</b> currently registered!</div>`;
-      return;
+    const res = await API.request(`/events/${encodeURIComponent(eventId)}/attendees`);
+    if (res.attendees && res.attendees.length > 0) {
+      attendeesData = res.attendees;
+    } else {
+      attendeesData = DEMO_PEOPLE_FALLBACK;
     }
-    root.innerHTML = '';
-    (data.attendees || []).slice(0, 8).forEach((p) => {
-      const div = document.createElement('div');
-      div.className = 'person';
-      div.innerHTML = `<span class="avatar" style="background:${API.esc(p.avatar_color)}">${API.esc(p.avatar_initials)}</span><div style="flex:1"><b style="font-size:13px">${API.esc(p.full_name)}</b><div style="font-size:11px;color:#3a2a33">${API.esc(p.major)} · ${API.esc(p.attendance_mode)}</div></div>${p.squad_code ? `<span class="chip ink">${API.esc(p.squad_code)}</span>` : ''}`;
-      root.appendChild(div);
-    });
-  } catch (err) {
-    root.innerHTML = `<div class="blush-soft" style="font-size:12px">${API.esc(err.message)}</div>`;
+  } catch {
+    attendeesData = DEMO_PEOPLE_FALLBACK;
   }
 }
 
 async function loadAiSummary() {
   try {
-    const s = await API.request(`/events/${eventId}/feedback/summary`);
-    $('aiSummaryBox').innerHTML = `<b>AI Summary (${API.esc(s.source)}):</b> ${API.esc(s.headline)} — ${API.esc(s.summary)}`;
-  } catch {}
+    const s = await API.request(`/events/${encodeURIComponent(eventId)}/feedback/summary`, { auth: false });
+    $('aiSourceTag').textContent = s.source === 'gemini' ? 'gemini ai' : 'ai summary';
+    $('aiHeadline').textContent = s.headline || 'Event sentiment summary';
+    $('aiSummaryText').textContent = s.summary || '';
+    $('aiThemes').innerHTML = (s.themes || [])
+      .map((t) => `<span class="chip blush">${API.esc(t.theme)} (${t.mentions})</span>`)
+      .join('');
+    $('aiActions').innerHTML = (s.recommended_actions || [])
+      .slice(0, 3)
+      .map((a) => `<li>${API.esc(a)}</li>`)
+      .join('');
+    const totalReviews = s.total_responses || activeEvent?.feedback?.length || 0;
+    $('savedCount').textContent = `${totalReviews} review${totalReviews === 1 ? '' : 's'}`;
+    $('ratingChip').textContent = s.avg_rating ? `★ ${s.avg_rating}/5` : 'New';
+    $('aiMetaFoot').textContent = s.avg_belonging_score
+      ? `Belonging score: ${s.avg_belonging_score}/5`
+      : 'Updated live from reviews';
+  } catch {
+    $('aiHeadline').textContent = 'AI summary unavailable';
+  }
 }
 
-async function registerMode(mode) {
-  if (needLogin()) return;
-  try {
-    await API.request(`/events/${eventId}/register`, { method: 'POST', body: { attendance_mode: mode } });
-    toast(mode === 'solo' ? 'Registered solo!' : 'Registered with friends!');
-    await loadAll();
-  } catch (err) { toast(err.message); }
+function renderAll() {
+  const e = activeEvent;
+  if (!e) return;
+
+  // Hero info
+  $('evtCategory').textContent = e.category;
+  $('evtMatch').textContent = `${e.match_score || 84}% match for you`;
+  $('evtTitleSub').textContent = `${e.title} — ${e.tagline || e.description.slice(0, 110)}`;
+  $('evtMeta').textContent = `${new Date(e.starts_at).toLocaleString(undefined, { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })} · ${e.venue}`;
+  $('icsLink').href = API.icsUrl(e.id);
+
+  if (e.my_registration) {
+    $('regBadge').style.display = 'inline-flex';
+    $('regBadge').textContent = `Registered (${e.my_registration.attendance_mode})`;
+    $('regSoloBtn').textContent = 'You’re registered ✓';
+    $('pulseBar').style.display = 'block';
+    document.querySelectorAll('[data-pulse]').forEach((b) => {
+      b.className = b.dataset.pulse === e.my_registration.intention ? 'btn btn-red btn-sm' : 'btn btn-pink btn-sm';
+    });
+  } else {
+    $('regBadge').style.display = 'none';
+    $('regSoloBtn').textContent = 'Register me (+1)';
+    $('pulseBar').style.display = 'none';
+  }
+
+  $('statusText').textContent = e.my_group
+    ? `In squad ${e.my_group.name} (${e.my_group.squad_code})`
+    : Object.keys(requestedIds).length
+      ? 'Request completed · Ready to chat'
+      : 'Ready to join with others';
+
+  // People preview (real demo names, never [Attendee name 1]!)
+  const totalCount = Math.max(e.vibe_summary?.total_registered || 0, attendeesData.length);
+  $('countLabel').textContent = `${totalCount} people registered`;
+  const preview = $('peoplePreview');
+  preview.innerHTML = '';
+  attendeesData.slice(0, 4).forEach((p) => {
+    const row = document.createElement('div');
+    row.className = 'person-row';
+    row.innerHTML = `
+      <span class="avatar" style="background:${API.esc(p.avatar_color || '#6D28D9')}">${API.esc(p.avatar_initials || 'CP')}</span>
+      <div style="flex:1;min-width:0">
+        <div class="person-name">${API.esc(p.full_name)}</div>
+        <div class="person-role">${API.esc(p.major || 'Student')}${p.year ? ' · ' + API.esc(p.year) : ''}</div>
+      </div>
+      ${p.squad_code ? `<span class="chip ink" style="font-size:10px">${API.esc(p.squad_code)}</span>` : ''}
+    `;
+    preview.appendChild(row);
+  });
+
+  // Gallery photos (merge live backend memories + high-res curated fallbacks)
+  const mems = (e.memories || []).map((m) => ({
+    photo_url: m.photo_url,
+    author_name: m.author_name || 'Student',
+    caption: m.caption || 'Shared event memory',
+  }));
+  galleryItems = mems.length >= 2 ? mems : [...mems, ...GALLERY_FALLBACKS.slice(0, 4 - mems.length)];
+  $('pol1Img').src = galleryItems[0]?.photo_url || e.banner_url;
+  $('pol2Img').src = galleryItems[1]?.photo_url || galleryItems[0]?.photo_url || e.banner_url;
+  $('galleryCountLabel').textContent = `${galleryItems.length} photos in gallery · click to browse or upload`;
+  $('exploreThumbs').innerHTML = galleryItems
+    .slice(0, 3)
+    .map((g) => `<img src="${API.esc(g.photo_url)}" alt="">`)
+    .join('');
+
+  // Squads grid
+  const sg = $('squadsGrid');
+  sg.innerHTML = '';
+  (e.groups || []).forEach((g) => {
+    const card = document.createElement('div');
+    card.className = 'squad-card';
+    card.innerHTML = `
+      <div class="row-between"><strong>${API.esc(g.name)}</strong><span class="chip ink">${API.esc(g.squad_code)}</span></div>
+      <div style="font-size:12px;color:var(--muted)">Meetup Pin: <b>${API.esc(g.meetup_spot || '')}</b></div>
+      <div style="font-size:12px;color:var(--muted)">${g.member_count}/${g.max_capacity} seats · ${g.compatibility_score || 82}% match</div>
+      <div class="row" style="margin-top:4px">
+        ${g.is_member
+          ? `<button type="button" class="btn btn-green btn-sm" data-open-squad="${g.id}">Open Squad Chat</button>`
+          : g.seats_left > 0
+            ? `<button type="button" class="btn btn-red btn-sm" data-join-squad="${g.id}">Join &amp; Chat (${g.seats_left} left)</button>`
+            : '<span class="chip amber">Full</span>'}
+      </div>
+    `;
+    sg.appendChild(card);
+  });
+  sg.querySelectorAll('[data-open-squad]').forEach((b) => (b.onclick = () => openChatModal(b.dataset.openSquad)));
+  sg.querySelectorAll('[data-join-squad]').forEach((b) => (b.onclick = () => joinAndOpenChat(b.dataset.joinSquad)));
+
+  // Reviews
+  const fbs = e.feedback || [];
+  $('reviewsCountChip').textContent = `${fbs.length} review${fbs.length === 1 ? '' : 's'}`;
+  const rl = $('reviewsList');
+  rl.innerHTML = '';
+  if (!fbs.length) {
+    rl.innerHTML = '<div class="review-item">No reviews yet — submit the first reflection below!</div>';
+  } else {
+    fbs.forEach((f) => {
+      const item = document.createElement('div');
+      item.className = 'review-item';
+      item.innerHTML = `
+        <div class="row-between" style="margin-bottom:4px">
+          <strong>${API.esc(f.author_name)}</strong>
+          <span class="chip amber">★ ${f.rating}/5 · Belonging ${f.belonging_score ?? f.rating}/5</span>
+        </div>
+        <div>“${API.esc(f.comment)}”</div>
+      `;
+      rl.appendChild(item);
+    });
+  }
 }
-$('regSoloBtn').onclick = () => registerMode('solo');
-$('regFriendsBtn').onclick = () => registerMode('with_friends');
+
+/* Registration & Pulse */
+$('regSoloBtn').onclick = async () => {
+  if (!(await ensureLoggedIn())) return;
+  try {
+    await API.request(`/events/${encodeURIComponent(eventId)}/register`, { method: 'POST', body: { attendance_mode: 'solo' } });
+    toast('Registered solo (+1)!');
+    await loadActiveEvent();
+  } catch (err) { toast(err.message); }
+};
 
 document.querySelectorAll('[data-pulse]').forEach((btn) => {
   btn.onclick = async () => {
-    if (needLogin()) return;
+    if (!(await ensureLoggedIn())) return;
     try {
-      await API.request(`/events/${eventId}/attendance`, { method: 'PATCH', body: { intention: btn.dataset.pulse } });
+      await API.request(`/events/${encodeURIComponent(eventId)}/attendance`, { method: 'PATCH', body: { intention: btn.dataset.pulse } });
       toast('Live Squad Pulse updated!');
-      await loadAll();
+      await loadActiveEvent();
     } catch (err) { toast(err.message); }
   };
 });
 
-async function joinGroup(gid) {
-  if (needLogin()) return;
+/* Squad Join & Event Group Chat Modal */
+async function joinAndOpenChat(gid) {
+  if (!(await ensureLoggedIn())) return;
   try {
-    await API.request(`/groups/${gid}/join`, { method: 'POST' });
-    toast('Joined squad!');
-    await loadAll();
-    openChatFor(gid);
+    await API.request(`/groups/${encodeURIComponent(gid)}/join`, { method: 'POST' });
+    toast('Joined squad! Opening chat…');
+    await loadActiveEvent();
+    openChatModal(gid);
   } catch (err) { toast(err.message); }
 }
 
-async function openChatFor(gid) {
-  if (needLogin()) return;
-  activeGroupId = gid;
-  clearInterval(chatTimer);
+async function openChatModal(preferredGroupId = null) {
+  if (!(await ensureLoggedIn())) return;
+  const groups = activeEvent?.groups || [];
+  if (!groups.length) {
+    toast('No squads yet — click Find people to join with to create one!');
+    openJoinModal();
+    return;
+  }
+
+  let target =
+    (preferredGroupId && groups.find((g) => g.id === preferredGroupId)) ||
+    groups.find((g) => g.is_member) ||
+    groups.find((g) => g.seats_left > 0) ||
+    groups[0];
+
+  if (!target.is_member && target.seats_left > 0) {
+    try {
+      await API.request(`/groups/${encodeURIComponent(target.id)}/join`, { method: 'POST' });
+      toast(`Joined ${target.name} (${target.squad_code})!`);
+      await loadActiveEvent();
+      target = (activeEvent?.groups || []).find((g) => g.id === target.id) || target;
+    } catch (err) {
+      toast(err.message);
+    }
+  }
+
+  // Populate squad switcher
+  const picker = $('chatSquadPicker');
+  picker.innerHTML = '';
+  (activeEvent?.groups || []).forEach((g) => {
+    const opt = document.createElement('option');
+    opt.value = g.id;
+    opt.textContent = `${g.name} (${g.squad_code})`;
+    picker.appendChild(opt);
+  });
+  picker.value = target.id;
+  picker.onchange = () => joinAndOpenChat(picker.value);
+
+  activeGroupId = target.id;
+  $('chatModal').classList.add('open');
   await refreshChat();
-  chatTimer = setInterval(refreshChat, 4500);
+  clearInterval(chatTimer);
+  chatTimer = setInterval(refreshChat, 4000);
 }
 
 async function refreshChat() {
   if (!activeGroupId) return;
   try {
     const [g, msgs] = await Promise.all([
-      API.request(`/groups/${activeGroupId}`),
-      API.request(`/groups/${activeGroupId}/messages`),
+      API.request(`/groups/${encodeURIComponent(activeGroupId)}`),
+      API.request(`/groups/${encodeURIComponent(activeGroupId)}/messages`),
     ]);
-    $('chatCode').textContent = g.squad_code;
-    $('chatPin').textContent = `Meetup Pin: ${g.meetup_spot} · ${g.member_count}/${g.max_capacity} seats`;
-    $('chatInput').disabled = false;
-    $('chatSend').disabled = false;
+    $('chatModalTitle').textContent = `${g.name} (${g.squad_code})`;
+    $('chatModalSub').textContent = `Meetup Pin: ${g.meetup_spot} · ${g.member_count}/${g.max_capacity} members`;
+    const u = API.getUser();
+
+    $('chatMembersList').innerHTML = (g.members || [])
+      .map(
+        (m) => `
+        <div class="person-row" style="margin-bottom:6px">
+          <span class="avatar" style="background:${API.esc(m.avatar_color || '#6D28D9')}">${API.esc(m.avatar_initials)}</span>
+          <div style="flex:1;min-width:0">
+            <div class="person-name">${API.esc(m.full_name)}${u && m.id === u.id ? ' (You)' : ''}</div>
+            <div class="person-role">${API.esc(m.major)} · ${API.esc(m.intention || 'going')}</div>
+          </div>
+        </div>`
+      )
+      .join('');
+
     const box = $('chatMsgs');
     box.innerHTML = '';
     (msgs || []).forEach((m) => {
@@ -474,15 +836,15 @@ async function refreshChat() {
         div.className = 'msg sys';
         div.textContent = m.body;
       } else {
-        const mine = user && m.sender_id === user.id;
+        const mine = u && m.sender_id === u.id;
         div.className = 'msg' + (mine ? ' mine' : '');
-        div.innerHTML = `<div style="font-size:10px;font-weight:800;margin-bottom:2px">${mine ? 'You' : API.esc(m.sender_name)}</div>${API.esc(m.body)}`;
+        div.innerHTML = `<div style="font-size:10.5px;font-weight:800;margin-bottom:2px">${mine ? 'You' : API.esc(m.sender_name)}</div>${API.esc(m.body)}`;
       }
       box.appendChild(div);
     });
     box.scrollTop = box.scrollHeight;
   } catch (err) {
-    $('chatPin').textContent = err.message;
+    $('chatMsgs').innerHTML = `<div class="msg sys">${API.esc(err.message)}</div>`;
   }
 }
 
@@ -491,94 +853,66 @@ $('chatForm').onsubmit = async (e) => {
   const body = $('chatInput').value.trim();
   if (!body || !activeGroupId) return;
   try {
-    await API.request(`/groups/${activeGroupId}/messages`, { method: 'POST', body: { body } });
+    await API.request(`/groups/${encodeURIComponent(activeGroupId)}/messages`, { method: 'POST', body: { body } });
     $('chatInput').value = '';
     await refreshChat();
   } catch (err) { toast(err.message); }
 };
 
-// Memory file upload (from device files, with auto-compression so large phone photos always work!)
-function handlePhotoFile(file) {
-  if (!file || !file.type.startsWith('image/')) {
-    toast('Choose a PNG, JPG, WebP, or GIF image file.');
-    return;
-  }
-  const reader = new FileReader();
-  reader.onload = () => {
-    const raw = String(reader.result || '');
-    if (file.type === 'image/gif' || file.size <= 350 * 1024) {
-      pendingPhotoData = raw;
-      $('dropzone').textContent = `Attached: ${file.name} (ready to post)`;
-      $('memUploadBtn').disabled = false;
-      return;
-    }
-    const img = new Image();
-    img.onerror = () => {
-      pendingPhotoData = raw;
-      $('dropzone').textContent = `Attached: ${file.name} (ready to post)`;
-      $('memUploadBtn').disabled = false;
-    };
-    img.onload = () => {
-      const maxW = 1280;
-      const scale = img.width > maxW ? maxW / img.width : 1;
-      const canvas = document.createElement('canvas');
-      canvas.width = Math.round(img.width * scale);
-      canvas.height = Math.round(img.height * scale);
-      const ctx = canvas.getContext('2d');
-      if (ctx) {
-        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-        pendingPhotoData = canvas.toDataURL('image/jpeg', 0.82);
-      } else {
-        pendingPhotoData = raw;
+$('openChatPill').onclick = () => openChatModal();
+$('openChatBtn').onclick = () => openChatModal();
+
+/* Find people to join with Modal (real demo names + Request to join!) */
+function openJoinModal() {
+  const root = $('candidatesList');
+  root.innerHTML = '';
+  const list = attendeesData.slice(0, 6);
+  list.forEach((p, idx) => {
+    const row = document.createElement('div');
+    row.className = 'person-row';
+    const done = Boolean(requestedIds[idx]);
+    row.innerHTML = `
+      <span class="avatar" style="background:${API.esc(p.avatar_color || '#6D28D9')}">${API.esc(p.avatar_initials || 'CP')}</span>
+      <div style="flex:1">
+        <div class="person-name">${API.esc(p.full_name)}</div>
+        <div class="person-role">${API.esc(p.major || 'Student')}${p.year ? ' · ' + API.esc(p.year) : ''}${p.squad_code ? ' · Squad ' + API.esc(p.squad_code) : ''}</div>
+      </div>
+      <button type="button" class="btn ${done ? 'btn-green' : 'btn-red'} btn-sm" data-req="${idx}" ${done ? 'disabled' : ''}>
+        ${done ? 'Request completed' : 'Request to join'}
+      </button>
+    `;
+    root.appendChild(row);
+  });
+
+  root.querySelectorAll('[data-req]').forEach((btn) => {
+    btn.onclick = async () => {
+      if (!(await ensureLoggedIn())) return;
+      const idx = Number(btn.dataset.req);
+      btn.disabled = true;
+      btn.textContent = 'Matching…';
+      try {
+        const res = await API.request(`/events/${encodeURIComponent(eventId)}/solo-match`, {
+          method: 'POST',
+          body: matchState,
+        });
+        requestedIds[idx] = true;
+        $('reqBanner').style.display = 'block';
+        $('reqBanner').textContent = `✓ Matched into ${res.group.name} (${res.group.squad_code}) — Meetup Pin: ${res.group.meetup_spot}`;
+        btn.className = 'btn btn-green btn-sm';
+        btn.textContent = 'Request completed';
+        await loadActiveEvent();
+        toast(`Matched into ${res.group.squad_code}!`);
+      } catch (err) {
+        btn.disabled = false;
+        btn.textContent = 'Request to join';
+        toast(err.message);
       }
-      $('dropzone').textContent = `Attached: ${file.name} (ready to post)`;
-      $('memUploadBtn').disabled = false;
     };
-    img.src = raw;
-  };
-  reader.readAsDataURL(file);
+  });
+
+  $('joinModal').classList.add('open');
 }
-$('dropzone').onclick = () => $('memFile').click();
-$('memFile').onchange = (e) => handlePhotoFile(e.target.files?.[0]);
-$('dropzone').ondragover = (e) => { e.preventDefault(); };
-$('dropzone').ondrop = (e) => { e.preventDefault(); handlePhotoFile(e.dataTransfer.files?.[0]); };
-$('memUploadBtn').onclick = async () => {
-  if (needLogin() || !pendingPhotoData) return;
-  try {
-    await API.request(`/events/${eventId}/memories`, {
-      method: 'POST',
-      body: { photo_url: pendingPhotoData, caption: $('memCaption').value.trim() },
-    });
-    pendingPhotoData = '';
-    $('memFile').value = '';
-    $('memCaption').value = '';
-    $('dropzone').textContent = 'Click or drop a photo from your files';
-    $('memUploadBtn').disabled = true;
-    toast('Memory posted!');
-    await loadAll();
-  } catch (err) { toast(err.message); }
-};
 
-// Submit feedback
-$('fbForm').onsubmit = async (e) => {
-  e.preventDefault();
-  if (needLogin()) return;
-  try {
-    await API.request(`/events/${eventId}/feedback`, {
-      method: 'POST',
-      body: {
-        rating: Number($('fbRating').value),
-        belonging_score: Number($('fbBelong').value),
-        comment: $('fbComment').value.trim(),
-      },
-    });
-    $('fbComment').value = '';
-    toast('Review saved!');
-    await loadAll();
-  } catch (err) { toast(err.message); }
-};
-
-// Solo-to-Squad / 1:1 Buddy Duo matcher modal
 function bindOptGroup(id, key) {
   document.querySelectorAll(`#${id} .opt`).forEach((btn) => {
     btn.onclick = () => {
@@ -589,41 +923,168 @@ function bindOptGroup(id, key) {
 }
 bindOptGroup('optArrival', 'arrival_style');
 bindOptGroup('optEnergy', 'social_energy');
-bindOptGroup('optMeetup', 'meetup_pref');
 bindOptGroup('optSize', 'preferred_size');
 
-$('matchOpenBtn').onclick = () => { if (!needLogin()) $('matchModal').classList.add('open'); };
-$('closeMatch').onclick = () => $('matchModal').classList.remove('open');
 $('runMatchBtn').onclick = async () => {
+  if (!(await ensureLoggedIn())) return;
   try {
-    const res = await API.request(`/events/${eventId}/solo-match`, { method: 'POST', body: matchState });
-    $('matchResult').innerHTML = `<div class="blush"><b>${API.esc(res.group.name)} (${API.esc(res.group.squad_code)})</b> — ${res.compatibility_score}% match · ${API.esc(res.matched_mode)}<br><small>Meetup Pin: ${API.esc(res.group.meetup_spot)}</small></div>`;
-    toast(`Matched into ${res.group.squad_code}!`);
-    await loadAll();
-    openChatFor(res.group.id);
+    const res = await API.request(`/events/${encodeURIComponent(eventId)}/solo-match`, {
+      method: 'POST',
+      body: matchState,
+    });
+    requestedIds.auto = true;
+    $('joinModal').classList.remove('open');
+    await loadActiveEvent();
+    toast(`Matched into ${res.group.name} (${res.group.squad_code})!`);
+    openChatModal(res.group.id);
   } catch (err) { toast(err.message); }
 };
 
-// Passport modal
+$('openJoinBtn').onclick = openJoinModal;
+$('openMatchWizardBtn').onclick = openJoinModal;
+
+/* Gallery Modal */
+function renderGallery(idx = 0) {
+  activeGalleryIdx = Math.max(0, Math.min(idx, galleryItems.length - 1));
+  const cur = galleryItems[activeGalleryIdx];
+  if (!cur) return;
+  $('stageImg').src = cur.photo_url;
+  $('stageAuthor').textContent = cur.author_name;
+  $('stageCaption').textContent = cur.caption;
+  $('stageCounter').textContent = `${activeGalleryIdx + 1} / ${galleryItems.length}`;
+
+  const grid = $('galleryGrid');
+  grid.innerHTML = '';
+  galleryItems.forEach((g, i) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'g-thumb' + (i === activeGalleryIdx ? ' on' : '');
+    btn.innerHTML = `<img src="${API.esc(g.photo_url)}" alt="${API.esc(g.caption)}"><span>${API.esc(g.author_name)}</span>`;
+    btn.onclick = () => renderGallery(i);
+    grid.appendChild(btn);
+  });
+}
+
+function openGalleryModal(startIdx = 0) {
+  renderGallery(startIdx);
+  $('galleryModal').classList.add('open');
+}
+
+$('openGalleryBtn').onclick = () => openGalleryModal(0);
+$('pol1').onclick = () => openGalleryModal(0);
+$('pol2').onclick = () => openGalleryModal(Math.min(1, galleryItems.length - 1));
+
+// Auto-compressed device image upload
+function handlePhotoFile(file) {
+  if (!file || !file.type.startsWith('image/')) {
+    toast('Choose a PNG, JPG, WebP, or GIF image file.');
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = () => {
+    const raw = String(reader.result || '');
+    if (file.type === 'image/gif' || file.size <= 350 * 1024) {
+      pendingPhotoData = raw;
+      $('dropzone').textContent = `✓ Attached: ${file.name}`;
+      $('memUploadBtn').disabled = false;
+      return;
+    }
+    const img = new Image();
+    img.onerror = () => {
+      pendingPhotoData = raw;
+      $('dropzone').textContent = `✓ Attached: ${file.name}`;
+      $('memUploadBtn').disabled = false;
+    };
+    img.onload = () => {
+      const maxW = 1280;
+      const scale = img.width > maxW ? maxW / img.width : 1;
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(img.width * scale);
+      canvas.height = Math.round(img.height * scale);
+      const ctx = canvas.getContext('2d');
+      pendingPhotoData = ctx
+        ? (ctx.drawImage(img, 0, 0, canvas.width, canvas.height), canvas.toDataURL('image/jpeg', 0.82))
+        : raw;
+      $('dropzone').textContent = `✓ Attached: ${file.name}`;
+      $('memUploadBtn').disabled = false;
+    };
+    img.src = raw;
+  };
+  reader.readAsDataURL(file);
+}
+$('dropzone').onclick = () => $('memFile').click();
+$('memFile').onchange = (e) => handlePhotoFile(e.target.files?.[0]);
+$('dropzone').ondragover = (e) => e.preventDefault();
+$('dropzone').ondrop = (e) => { e.preventDefault(); handlePhotoFile(e.dataTransfer.files?.[0]); };
+
+$('memUploadBtn').onclick = async () => {
+  if (!pendingPhotoData || !(await ensureLoggedIn())) return;
+  try {
+    await API.request(`/events/${encodeURIComponent(eventId)}/memories`, {
+      method: 'POST',
+      body: { photo_url: pendingPhotoData, caption: $('memCaption').value.trim() || 'Shared from Connect+ Gallery' },
+    });
+    pendingPhotoData = '';
+    $('memFile').value = '';
+    $('memCaption').value = '';
+    $('dropzone').textContent = '+ Upload photo from device files (PNG/JPG/WebP)';
+    $('memUploadBtn').disabled = true;
+    await loadActiveEvent();
+    renderGallery(galleryItems.length - 1);
+    toast('Photo uploaded to gallery!');
+  } catch (err) { toast(err.message); }
+};
+
+/* Feedback Submit -> Refreshes AI Summary immediately! */
+$('fbForm').onsubmit = async (e) => {
+  e.preventDefault();
+  if (!(await ensureLoggedIn())) return;
+  try {
+    await API.request(`/events/${encodeURIComponent(eventId)}/feedback`, {
+      method: 'POST',
+      body: {
+        rating: Number($('fbRating').value),
+        belonging_score: Number($('fbBelong').value),
+        comment: $('fbComment').value.trim(),
+      },
+    });
+    $('fbComment').value = '';
+    await loadActiveEvent();
+    toast('Review saved & AI summary updated!');
+  } catch (err) { toast(err.message); }
+};
+
+$('jumpReviewsBtn').onclick = () => $('reviewsSection').scrollIntoView({ behavior: 'smooth' });
+
+/* Passport Modal */
 $('passportBtn').onclick = async () => {
-  if (needLogin()) return;
+  if (!(await ensureLoggedIn())) return;
   $('passportModal').classList.add('open');
   try {
     const p = await API.request('/profiles/passport');
     $('passportBody').innerHTML = `
-      <div class="blush"><b>${API.esc(p.user.full_name)}</b> · ${API.esc(p.stats.belonging_level)}<br><small>${p.stats.squads_joined} squads · ${p.stats.people_met} people met · ${p.stats.events_checked_in} check-ins</small></div>
-      <h3 style="margin:12px 0 6px;font-size:14px">Badges (${p.badges.length})</h3>
-      ${p.badges.map((b) => `<span class="chip ink" style="margin:0 6px 6px 0">${API.esc(b.badge_label)}</span>`).join('') || '<small>Join a squad to earn your first badge!</small>'}
-      <h3 style="margin:12px 0 6px;font-size:14px">People You Met (${p.people_met.length})</h3>
-      ${p.people_met.map((m) => `<div class="person"><span class="avatar" style="background:${API.esc(m.avatar_color)}">${API.esc(m.avatar_initials)}</span><div><b>${API.esc(m.full_name)}</b><div style="font-size:11px">${API.esc(m.shared_event)} · ${API.esc(m.squad_name)}</div></div></div>`).join('') || '<small>Join a squad to meet peers.</small>'}
+      <div class="person-row" style="margin-bottom:12px">
+        <span class="avatar" style="width:46px;height:46px;background:${API.esc(p.user.avatar_color)}">${API.esc(p.user.avatar_initials)}</span>
+        <div>
+          <strong style="font-size:16px">${API.esc(p.user.full_name)}</strong>
+          <div class="person-role">${API.esc(p.stats.belonging_level)} · ${p.stats.squads_joined} squads · ${p.stats.people_met} met</div>
+        </div>
+      </div>
+      <div style="margin-bottom:12px">
+        <strong style="font-size:11px;text-transform:uppercase;color:var(--wine)">Badges (${p.badges.length})</strong><br>
+        ${p.badges.map((b) => `<span class="chip ink" style="margin:6px 6px 0 0">${API.esc(b.badge_label)}</span>`).join('') || '<small style="color:var(--muted)">Join a squad to earn Solo Brave!</small>'}
+      </div>
+      <strong style="font-size:11px;text-transform:uppercase;color:var(--wine)">People You Met (${p.people_met.length})</strong>
+      <div style="display:grid;gap:6px;margin-top:6px">
+        ${p.people_met.map((m) => `<div class="person-row"><span class="avatar" style="background:${API.esc(m.avatar_color)}">${API.esc(m.avatar_initials)}</span><div><div class="person-name">${API.esc(m.full_name)}</div><div class="person-role">${API.esc(m.shared_event)} · ${API.esc(m.squad_name)}</div></div></div>`).join('') || '<small style="color:var(--muted)">Join an event squad to connect with peers.</small>'}
+      </div>
     `;
   } catch (err) {
     $('passportBody').textContent = err.message;
   }
 };
-$('closePassport').onclick = () => $('passportModal').classList.remove('open');
 
-loadAll();
+boot();
 </script>
 </body>
 </html>

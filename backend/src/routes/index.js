@@ -174,7 +174,7 @@ router.get('/calendar/google/status', requireAuth, googleCalendarStatus);
 // 8. Feedback, Memories & AI Summary
 router.get('/events/:id/feedback', optionalAuth, listFeedback);
 router.post('/events/:id/feedback', requireAuth, validateBody(feedbackSchema), submitFeedback);
-router.get('/events/:id/feedback/summary', requireAuth, requireRole('organizer', 'admin'), asyncHandler(getFeedbackSummary));
+router.get('/events/:id/feedback/summary', optionalAuth, asyncHandler(getFeedbackSummary));
 router.get('/events/:id/memories', optionalAuth, listMemories);
 router.post('/events/:id/memories', requireAuth, validateBody(memorySchema), addMemory);
 

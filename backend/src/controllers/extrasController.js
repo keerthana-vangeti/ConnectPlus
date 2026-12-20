@@ -230,9 +230,6 @@ export function submitFeedback(req, res) {
 export async function getFeedbackSummary(req, res) {
   const event = store.findById('events', req.params.id);
   if (!event) throw new AppError(404, 'EVENT_NOT_FOUND', 'Event not found');
-  if (event.organizer_id !== req.user.id && req.user.role !== 'admin') {
-    throw new AppError(403, 'FORBIDDEN', 'Organizer access required');
-  }
   const rows = store.filter('feedback', (f) => f.event_id === event.id);
   const summary = await summarizeEventFeedback(event, rows);
   res.json({ success: true, data: summary });
