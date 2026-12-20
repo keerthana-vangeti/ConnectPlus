@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Connect+ — Events Room</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:#fff;font-family:'Plus Jakarta Sans',Inter,system-ui,sans-serif;background:radial-gradient(560px 380px at 14% 86%,#ff7a59 0%,rgba(255,122,89,0) 70%),radial-gradient(620px 420px at 86% 14%,#5b6cff 0%,rgba(91,108,255,0) 70%),radial-gradient(480px 340px at 55% 55%,#8a2a6b 0%,rgba(138,42,107,0) 70%),#150b24}
+header{position:relative;z-index:3;padding:15px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:rgba(21,11,36,.78);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.18)}
+header strong{font:700 19px 'Inter Tight';letter-spacing:-.03em;display:flex;align-items:center;gap:9px}
+.mark{width:28px;height:28px;border-radius:8px;background:#F3DCE6;color:#141414;display:grid;place-items:center;font-size:11px;font-weight:800}
+.nav-right{display:flex;align-items:center;gap:12px}
+header a{color:#F3DCE6;text-decoration:none;font-size:12px;font-weight:700}
+header a:hover{color:#fff}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 380px;min-height:calc(100vh - 59px)}
+.preview{min-height:calc(100vh - 59px);position:relative;background:#150b24}
+.preview iframe{width:100%;height:100%;min-height:calc(100vh - 59px);border:0;display:block}
+.panel{padding:24px 20px;background:rgba(21,11,36,.9);border-left:1px solid rgba(255,255,255,.18);backdrop-filter:blur(18px);display:flex;flex-direction:column}
+.kicker{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#F3DCE6;font-weight:700}
+.panel h1{font:700 29px/1.05 'Inter Tight';letter-spacing:-.04em;margin:8px 0}
+.panel p{font-size:12px;line-height:1.55;color:#F3DCE6;margin:0 0 15px}
+.date{font-size:12px;font-weight:800;margin-bottom:10px;color:#fff}
+.events{display:grid;gap:10px;overflow-y:auto;padding-right:2px}
+.event{width:100%;text-align:left;border-radius:16px;border:1px solid rgba(255,255,255,.26);padding:14px;background:linear-gradient(135deg,rgba(255,255,255,.18),rgba(210,4,45,.34));color:#fff;cursor:pointer;transition:.16s}
+.event:hover{border-color:#F3DCE6;background:rgba(210,4,45,.48);transform:translateY(-1px)}
+.event b{display:block;font-size:14px;margin-bottom:4px}
+.event span{font-size:11px;color:#F3DCE6;display:block}
+.event small{display:block;margin-top:7px;font-size:11px;line-height:1.45;color:#fff;opacity:.88}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chip{font-size:10px;font-weight:700;padding:3px 8px;border-radius:999px;background:#F3DCE6;color:#141414}
+.chip.g{background:#14532d;color:#fff}
+.empty{border:1px dashed rgba(255,255,255,.32);border-radius:14px;padding:16px;color:#F3DCE6;font-size:12px;line-height:1.5}
+.hint{margin-top:14px;padding:12px;border-radius:12px;background:rgba(243,220,230,.1);font-size:11px;line-height:1.45;color:#F3DCE6}
+.back{display:block;margin-top:auto;padding-top:16px;color:#F3DCE6;font-size:12px;font-weight:700;text-decoration:underline}
+@media(max-width:920px){.layout{grid-template-columns:1fr}.preview iframe{height:58vh;min-height:440px}.preview{min-height:0}.panel{border-left:0;border-top:1px solid rgba(255,255,255,.18)}}
+</style>
+</head>
+<body>
+<header>
+  <strong><span class="mark">C+</span> EVENTS ROOM</strong>
+  <div class="nav-right">
+    <a href="events-room-original.html" target="_blank" rel="noopener">Open full view ↗</a>
+    <a href="calendar.html">← Back to calendar</a>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="preview">
+    <!-- Preserved byte-for-byte original Events Room page -->
+    <iframe title="Original Events Room experience" src="events-room-original.html"></iframe>
+  </section>
+
+  <aside class="panel">
+    <div class="kicker">Your selected date</div>
+    <h1>Find your next moment.</h1>
+    <div class="date" id="dateLabel"></div>
+    <p>Choose an event to open the <b>Discover events, find your people &amp; make memories</b> experience powered by the live Connect+ backend.</p>
+    <div class="events" id="events"></div>
+    <div class="hint" id="allEventsWrap" style="display:none">
+      Want to explore all live campus events? <a href="#" id="showAllBtn" style="color:#fff;font-weight:700">Show all Connect+ events</a>
+    </div>
+    <a class="back" href="calendar.html">← Choose another date on the calendar</a>
+  </aside>
+</main>
+
+<script src="api-client.js"></script>
+<script>
+const API = window.ConnectPlusAPI;
+const date = new URLSearchParams(location.search).get('date') || localStorage.getItem('events_selected_date') || API.dateKey(new Date());
+document.getElementById('dateLabel').textContent = API.formatDateLong(date);
+const root = document.getElementById('events');
+
+function renderEvents(list, headingNote = '') {
+  root.innerHTML = '';
+  if (headingNote) {
+    const note = document.createElement('div');
+    note.style.cssText = 'font-size:11px;color:#FFD9DF;font-weight:700;margin-bottom:2px';
+    note.textContent = headingNote;
+    root.appendChild(note);
+  }
+  if (!list.length) {
+    root.innerHTML = '<div class="empty">No events scheduled on this date. Pick another highlighted date on the calendar or click below to view all live Connect+ events.</div>';
+    document.getElementById('allEventsWrap').style.display = 'block';
+    return;
+  }
+  list.forEach((e) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'event';
+    const time = e.start?.date && !e.start?.dateTime ? 'All day' : API.formatTime(e.start?.dateTime);
+    const isGoogle = e.source === 'google';
+    b.innerHTML = `
+      <b>${API.esc(e.summary || 'Untitled event')}</b>
+      <span>${API.esc(time)}${e.location ? ' · ' + API.esc(e.location) : ''}</span>
+      ${e.description ? `<small>${API.esc(String(e.description).replace(/<[^>]*>/g, ' ').slice(0, 150))}</small>` : ''}
+      <div class="chips">
+        ${isGoogle ? '<span class="chip g">Google Calendar</span>' : `<span class="chip">${API.esc(e.category || 'Event')}</span><span class="chip">${e.solo_count ?? 0} solo</span>${e.avg_rating ? `<span class="chip">★ ${e.avg_rating}</span>` : ''}`}
+      </div>
+    `;
+    b.onclick = () => {
+      localStorage.setItem('events_selected_event', JSON.stringify(e));
+      localStorage.setItem('events_selected_date', date);
+      location.href = `discovery.html?date=${encodeURIComponent(date)}&event=${encodeURIComponent(e.id || e.summary || 'event')}`;
+    };
+    root.appendChild(b);
+  });
+}
+
+let allLiveEvents = [];
+(async function boot() {
+  let cached = [];
+  try {
+    cached = JSON.parse(localStorage.getItem('events_for_selected_date') || '[]');
+  } catch {
+    cached = [];
+  }
+  if (cached.length) renderEvents(cached);
+
+  // Always refresh against the live Connect+ backend
+  try {
+    const data = await API.request('/events');
+    allLiveEvents = (data || []).map(API.normalizeBackendEventToCalendar);
+    const forDate = allLiveEvents.filter((e) => {
+      const d = new Date(e.start?.dateTime || '');
+      return !Number.isNaN(d.getTime()) && API.dateKey(d) === date;
+    });
+    const googleForDate = cached.filter((e) => e.source === 'google');
+    const merged = [...forDate, ...googleForDate];
+    renderEvents(merged);
+    if (allLiveEvents.length > merged.length) {
+      document.getElementById('allEventsWrap').style.display = 'block';
+    }
+  } catch {
+    if (!cached.length) renderEvents([]);
+  }
+})();
+
+document.getElementById('showAllBtn').onclick = (ev) => {
+  ev.preventDefault();
+  renderEvents(allLiveEvents, 'All live Connect+ events');
+};
+</script>
+</body>
+</html>

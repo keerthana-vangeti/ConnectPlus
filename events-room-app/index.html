@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Connect+ — Log in</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:'Plus Jakarta Sans',Inter,system-ui,sans-serif;color:#fff;background:radial-gradient(560px 380px at 14% 86%,#ff7a59 0%,rgba(255,122,89,0) 70%),radial-gradient(620px 420px at 86% 14%,#5b6cff 0%,rgba(91,108,255,0) 70%),radial-gradient(480px 340px at 55% 55%,#8a2a6b 0%,rgba(138,42,107,0) 70%),#150b24;background-attachment:fixed}
+.glass{background:linear-gradient(135deg,rgba(255,255,255,.26) 0%,rgba(226,30,66,.5) 38%,rgba(190,4,40,.58) 100%);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1.5px solid rgba(255,255,255,.45);box-shadow:0 8px 32px rgba(10,30,60,.28),inset 0 1.5px 0 rgba(255,255,255,.55);border-radius:22px}
+.pink{background:#F3DCE6;color:#141414;box-shadow:0 0 0 3px rgba(0,0,0,.14)}
+button,input{font:inherit}
+.btn{min-height:46px;border:0;border-radius:999px;padding:0 22px;font-weight:700;cursor:pointer;background:#D2042D;color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.25);transition:.16s}
+.btn:hover:not(:disabled){transform:translateY(-1px);filter:brightness(1.06)}
+.btn:disabled{opacity:.6;cursor:wait}
+.wrap{min-height:100vh;display:grid;place-items:center;padding:24px}
+.card{width:100%;max-width:460px;padding:34px}
+.brand-row{display:flex;align-items:center;gap:11px;margin-bottom:16px}
+.brand-pill{width:38px;height:38px;border-radius:12px;background:#F3DCE6;color:#141414;display:grid;place-items:center;font-weight:800;font-size:15px;box-shadow:0 0 0 3px rgba(0,0,0,.14)}
+.brand-meta b{display:block;font-size:17px;letter-spacing:-.02em}
+.brand-meta small{display:block;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#F3DCE6}
+h1{font:700 32px/1.05 'Inter Tight',sans-serif;letter-spacing:-.04em;margin:0 0 6px}
+.sub{margin:0 0 18px;color:#F3DCE6;font-size:14px}
+label{display:block;font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;margin:13px 0 6px;color:#F3DCE6}
+input{width:100%;min-height:46px;border-radius:14px;border:0;padding:0 16px;background:#F3DCE6;color:#141414;box-shadow:0 0 0 3px rgba(0,0,0,.14);outline:none}
+input:focus{box-shadow:0 0 0 3px #FFD9DF}
+.seg{display:flex;gap:4px;padding:4px;border-radius:999px;margin-bottom:10px}
+.seg button{flex:1;min-height:38px;border:0;border-radius:999px;background:transparent;color:#141414;font-weight:700;cursor:pointer}
+.seg button.on{background:#D2042D;color:#fff}
+.err{min-height:20px;margin:12px 0 6px;font-size:13px;font-weight:700;color:#fff}
+.status-bar{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:600;color:#F3DCE6;background:rgba(20,11,36,.38);padding:5px 11px;border-radius:999px;margin-bottom:14px}
+.dot{width:8px;height:8px;border-radius:50%;background:#fbbf24}
+.dot.ok{background:#4ade80}
+.demo-box{margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,.22)}
+.demo-title{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#F3DCE6;margin-bottom:8px}
+.demo-list{display:grid;gap:8px}
+.demo-btn{width:100%;border:1px solid rgba(255,255,255,.28);background:rgba(20,11,36,.34);color:#fff;border-radius:14px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;text-align:left;transition:.16s}
+.demo-btn:hover{background:#F3DCE6;color:#141414}
+.demo-btn small{display:block;font-size:11px;opacity:.82}
+.tag{font-size:10px;font-weight:800;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:#D2042D;color:#fff}
+.links{margin-top:16px;text-align:center;font-size:12px;color:#F3DCE6}
+.links a{color:#fff;font-weight:700;text-decoration:underline;cursor:pointer}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <form class="card glass" id="authForm" novalidate>
+    <div class="brand-row">
+      <span class="brand-pill">C+</span>
+      <div class="brand-meta">
+        <b>Connect+</b>
+        <small>Events Room · Calendar Flow</small>
+      </div>
+    </div>
+
+    <div class="status-bar"><span class="dot" id="apiDot"></span><span id="apiStatus">Checking backend connection…</span></div>
+
+    <h1 id="title">Welcome back</h1>
+    <p class="sub" id="subtitle">Log in with your college email to open your digital events calendar.</p>
+
+    <div class="seg pink">
+      <button type="button" id="tabLogin" class="on">Log in</button>
+      <button type="button" id="tabSignup">Register</button>
+    </div>
+
+    <div id="nameWrap" class="hide">
+      <label for="fullName">Student name</label>
+      <input id="fullName" autocomplete="name" placeholder="Full name">
+    </div>
+
+    <div id="majorWrap" class="hide">
+      <label for="major">Department / Major (optional)</label>
+      <input id="major" placeholder="e.g. Computer Science, Design">
+    </div>
+
+    <label for="email">College email</label>
+    <input id="email" type="email" autocomplete="email" placeholder="aarav@campus.edu" value="aarav@campus.edu">
+
+    <label for="password">Password</label>
+    <input id="password" type="password" autocomplete="current-password" placeholder="password123" value="password123">
+
+    <div class="err" id="errMsg" role="alert"></div>
+
+    <button class="btn" style="width:100%" id="submitBtn" type="submit">Log in &amp; Open Calendar →</button>
+
+    <div class="demo-box" id="demoBox">
+      <div class="demo-title">One-Click Demo Personas (Password: password123)</div>
+      <div class="demo-list" id="demoList"></div>
+    </div>
+
+    <div class="links">
+      Public signups always start as <b>student</b> role server-side.<br>
+      <a href="login.html">View preserved original login.html</a> · <a href="calendar.html">Skip to calendar</a>
+    </div>
+  </form>
+</div>
+
+<script src="api-client.js"></script>
+<script>
+const API = window.ConnectPlusAPI;
+const $ = (id) => document.getElementById(id);
+let mode = 'login';
+
+function setMode(next) {
+  mode = next;
+  const isSignup = mode === 'signup';
+  $('tabLogin').classList.toggle('on', !isSignup);
+  $('tabSignup').classList.toggle('on', isSignup);
+  $('nameWrap').classList.toggle('hide', !isSignup);
+  $('majorWrap').classList.toggle('hide', !isSignup);
+  $('title').textContent = isSignup ? 'Create student account' : 'Welcome back';
+  $('subtitle').textContent = isSignup
+    ? 'Register with your campus email — verified securely on the Express backend.'
+    : 'Log in with your college email to open your digital events calendar.';
+  $('submitBtn').textContent = isSignup ? 'Register & Open Calendar →' : 'Log in & Open Calendar →';
+  $('demoBox').classList.toggle('hide', isSignup);
+  $('errMsg').textContent = '';
+}
+
+$('tabLogin').onclick = () => setMode('login');
+$('tabSignup').onclick = () => setMode('signup');
+
+async function boot() {
+  try {
+    const h = await API.request('/health', { auth: false });
+    $('apiDot').classList.add('ok');
+    $('apiStatus').textContent = `Connected to backend · mode: ${h.mode}`;
+  } catch (err) {
+    $('apiStatus').textContent = err.message;
+  }
+
+  try {
+    const demo = await API.request('/auth/demo-accounts', { auth: false });
+    const list = $('demoList');
+    list.innerHTML = '';
+    (demo.accounts || []).forEach((acc) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'demo-btn';
+      btn.innerHTML = `<div><b>${API.esc(acc.full_name)}</b><small>${API.esc(acc.email)} · ${API.esc(acc.demo_story || '')}</small></div><span class="tag">${API.esc(acc.role)}</span>`;
+      btn.onclick = () => doLogin(acc.email, demo.demo_password || 'password123');
+      list.appendChild(btn);
+    });
+  } catch {
+    $('demoBox').classList.add('hide');
+  }
+}
+
+async function doLogin(email, password) {
+  $('errMsg').textContent = '';
+  $('submitBtn').disabled = true;
+  try {
+    const data = await API.request('/auth/login', {
+      method: 'POST',
+      auth: false,
+      body: { email, password },
+    });
+    API.setSession(data.token, data.user);
+    location.href = 'calendar.html';
+  } catch (err) {
+    $('errMsg').textContent = err.message;
+  } finally {
+    $('submitBtn').disabled = false;
+  }
+}
+
+$('authForm').onsubmit = async (e) => {
+  e.preventDefault();
+  const email = $('email').value.trim().toLowerCase();
+  const password = $('password').value;
+  if (mode === 'login') {
+    if (!email || !password) {
+      $('errMsg').textContent = 'Enter both your college email and password.';
+      return;
+    }
+    return doLogin(email, password);
+  }
+  const full_name = $('fullName').value.trim();
+  const major = $('major').value.trim();
+  if (!full_name || !email || password.length < 6) {
+    $('errMsg').textContent = 'Enter name, valid email, and password (6+ characters).';
+    return;
+  }
+  $('errMsg').textContent = '';
+  $('submitBtn').disabled = true;
+  try {
+    const data = await API.request('/auth/signup', {
+      method: 'POST',
+      auth: false,
+      body: { full_name, email, password, major: major || 'Student' },
+    });
+    API.setSession(data.token, data.user);
+    location.href = 'calendar.html';
+  } catch (err) {
+    $('errMsg').textContent = err.message;
+  } finally {
+    $('submitBtn').disabled = false;
+  }
+};
+
+boot();
+</script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Events Room — Log in</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Inter,system-ui,sans-serif;color:#fff;background:radial-gradient(560px 380px at 14% 86%,#ff7a59 0%,rgba(255,122,89,0) 70%),radial-gradient(620px 420px at 86% 14%,#5b6cff 0%,rgba(91,108,255,0) 70%),radial-gradient(480px 340px at 55% 55%,#8a2a6b 0%,rgba(138,42,107,0) 70%),#150b24;background-attachment:fixed}
+.glass{background:linear-gradient(135deg,rgba(255,255,255,.26) 0%,rgba(226,30,66,.5) 38%,rgba(190,4,40,.58) 100%);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1.5px solid rgba(255,255,255,.45);box-shadow:0 8px 32px rgba(10,30,60,.28),inset 0 1.5px 0 rgba(255,255,255,.55);border-radius:22px}
+.pink{background:#F3DCE6;color:#141414;box-shadow:0 0 0 3px rgba(0,0,0,.14)}
+button,input{font:inherit}.btn{min-height:44px;border:0;border-radius:999px;padding:0 22px;font-weight:600;cursor:pointer;background:#D2042D;color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.25)}
+.btn.alt{background:#F3DCE6;color:#141414;box-shadow:0 0 0 3px rgba(0,0,0,.14)}
+</style>
+<style>.wrap{min-height:100vh;display:grid;place-items:center;padding:20px}.card{width:100%;max-width:440px;padding:34px}
+h1{font:700 34px/1.05 'Inter Tight';letter-spacing:-.04em;margin:0 0 6px}.sub{margin:0 0 22px;color:#F3DCE6;font-size:14px}
+label{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin:14px 0 6px;color:#F3DCE6}
+input{width:100%;min-height:46px;border-radius:14px;border:0;padding:0 16px;background:#F3DCE6;color:#141414;box-shadow:0 0 0 3px rgba(0,0,0,.14)}
+.seg{display:flex;gap:4px;padding:4px;border-radius:999px}.seg button{flex:1;min-height:38px;border:0;border-radius:999px;background:transparent;color:#141414;font-weight:600;cursor:pointer}.seg button.on{background:#D2042D;color:#fff}
+.err{min-height:20px;margin:12px 0 4px;font-size:13px;font-weight:600;color:#fff}.row{margin-top:18px;text-align:center;font-size:14px}.row a{color:#fff;font-weight:700;cursor:pointer;text-decoration:underline}.hide{display:none}</style></head><body>
+<div class="wrap"><form class="card glass" id="f" novalidate>
+<h1 id="t">Welcome back</h1><p class="sub" id="s">Log in with your college email.</p>
+<label for="n">Student name</label><input id="n" autocomplete="name" placeholder="Full name">
+<label for="e">College email</label><input id="e" type="email" autocomplete="email" placeholder="you@yourcollege.edu">
+<label>I am a</label><div class="seg pink" id="r"><button type="button" data-r="student" class="on">Student</button><button type="button" data-r="organizer">Organizer</button></div>
+<div id="cs" class="hide"><label for="c">6-digit verification code</label><input id="c" inputmode="numeric" maxlength="6" placeholder="••••••"></div>
+<div class="err" id="m" role="alert"></div>
+<button class="btn" style="width:100%" id="go">Log in</button>
+<div class="row" id="sw">Don't have an account? <a id="lnk">Register now</a></div></form></div>
+<script>
+// College domains accepted for verification. Add your college's domain here.
+const COLLEGE_DOMAINS=['.edu','.edu.in','.ac.in','.ac.uk'];
+let mode='login',role='student',pend=null;const $=i=>document.getElementById(i);
+const U=()=>{try{return JSON.parse(localStorage.getItem('mosaic_users')||'{}')}catch(e){return{}}};
+const save=u=>localStorage.setItem('mosaic_users',JSON.stringify(u));
+const msg=t=>$('m').textContent=t;
+document.querySelectorAll('#r button').forEach(b=>b.onclick=()=>{role=b.dataset.r;document.querySelectorAll('#r button').forEach(x=>x.classList.toggle('on',x===b))});
+function setMode(m){mode=m;pend=null;msg('');$('cs').classList.add('hide');$('t').textContent=m==='login'?'Welcome back':'Create account';$('s').textContent=m==='login'?'Log in with your college email.':'Register with your college email to get a verification code.';$('go').textContent=m==='login'?'Log in':'Register';$('sw').innerHTML=m==='login'?'Don\'t have an account? <a id="lnk">Register now</a>':'Already registered? <a id="lnk">Log in</a>';$('lnk').onclick=()=>setMode(m==='login'?'register':'login')}
+$('lnk').onclick=()=>setMode('register');
+function enter(u){localStorage.setItem('mosaic_user',JSON.stringify({name:u.name,email:u.email,role:u.role}));location.href='calendar.html'}
+$('f').onsubmit=e=>{e.preventDefault();const name=$('n').value.trim(),email=$('e').value.trim().toLowerCase(),users=U();
+ if(pend){if($('c').value.trim()!==pend.code)return msg('That code is not correct.');users[email]={...pend.u,verified:true};save(users);return enter(users[email])}
+ if(!name)return msg('Please enter your name.');
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return msg('Enter a valid email address.');
+ if(!COLLEGE_DOMAINS.some(d=>email.endsWith(d)))return msg('Use your college email address.');
+ if(mode==='login'){const u=users[email];if(!u)return msg('No account found. Tap Register now.');if(!u.verified)return msg('Email not verified yet. Register again to get a code.');
+  if(u.name.toLowerCase()!==name.toLowerCase()||u.role!==role)return msg('Name or role does not match this account.');return enter(u)}
+ const code=String(Math.floor(100000+Math.random()*900000));pend={code,u:{name,email,role}};$('cs').classList.remove('hide');$('go').textContent='Verify & continue';
+ msg('Demo mode: no mail server is connected, so your code is '+code+'.')};
+</script></body></html>

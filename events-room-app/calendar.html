@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Connect+ — Digital Calendar</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#F3DCE6;--red:#D2042D;--ink:#141414;--glass:linear-gradient(135deg,rgba(255,255,255,.26),rgba(226,30,66,.5) 38%,rgba(190,4,40,.58))}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:'Plus Jakarta Sans',Inter,system-ui,sans-serif;color:#fff;background:radial-gradient(560px 380px at 14% 86%,#ff7a59 0%,rgba(255,122,89,0) 70%),radial-gradient(620px 420px at 86% 14%,#5b6cff 0%,rgba(91,108,255,0) 70%),radial-gradient(480px 340px at 55% 55%,#8a2a6b 0%,rgba(138,42,107,0) 70%),#150b24;background-attachment:fixed}
+button{font:inherit;cursor:pointer}
+.top{max-width:1200px;margin:auto;padding:24px 24px 6px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px;font:700 22px 'Inter Tight';letter-spacing:-.04em}
+.brand-mark{width:34px;height:34px;border-radius:10px;background:#F3DCE6;color:#141414;display:grid;place-items:center;font-size:13px;font-weight:800;box-shadow:0 0 0 2px rgba(0,0,0,.14)}
+.brand small{display:block;font:600 10px Inter;letter-spacing:.18em;text-transform:uppercase;color:var(--pink);margin-top:2px}
+.user-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.user{font-size:13px;color:var(--pink);font-weight:600}
+.pill-link{border:1px solid rgba(255,255,255,.35);background:rgba(20,11,36,.35);color:#fff;padding:7px 13px;border-radius:999px;font-size:12px;font-weight:700;text-decoration:none}
+.pill-link:hover{background:var(--pink);color:var(--ink)}
+.wrap{max-width:1200px;margin:auto;padding:20px 24px 28px;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(290px,.78fr);gap:22px}
+.glass{background:var(--glass);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1.5px solid rgba(255,255,255,.45);box-shadow:0 8px 32px rgba(10,30,60,.28),inset 0 1.5px 0 rgba(255,255,255,.55);border-radius:22px}
+.calendar{padding:24px}
+.heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.heading h1{font:700 clamp(25px,4vw,36px)/1.05 'Inter Tight';letter-spacing:-.04em;margin:0}
+.nav{display:flex;gap:8px;align-items:center}
+.nav button,.connect,.open-room{border:0;border-radius:999px;padding:11px 16px;font-weight:700;background:var(--pink);color:var(--ink);box-shadow:0 0 0 3px rgba(0,0,0,.14)}
+.nav button.icon{width:42px;height:42px;padding:0;font-size:20px}
+.status{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 16px;font-size:12px;color:var(--pink);font-weight:600}
+.dot{width:8px;height:8px;border-radius:50%;background:#ffc1d0;display:inline-block}
+.dot.ok{background:#4ade80}
+.connect{background:rgba(20,11,36,.42);color:#fff;border:1px solid rgba(255,255,255,.45);box-shadow:none;padding:12px 18px}
+.connect:hover{background:var(--pink);color:var(--ink)}
+.week,.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}
+.week div{text-align:center;color:var(--pink);font-size:11px;font-weight:700;letter-spacing:.08em;padding:8px 0}
+.day{min-height:82px;border:1px solid rgba(255,255,255,.2);border-radius:14px;background:rgba(20,11,36,.28);color:#fff;text-align:left;padding:9px;position:relative;transition:.18s}
+.day:hover{background:rgba(243,220,230,.2);transform:translateY(-1px)}
+.day.out{opacity:.34}
+.day.today{outline:2px solid var(--pink)}
+.day.selected{background:var(--pink);color:var(--ink);border-color:#fff}
+.num{font-size:13px;font-weight:800}
+.count{display:inline-flex;margin-top:8px;padding:3px 7px;border-radius:999px;background:var(--red);color:#fff;font-size:10px;font-weight:700}
+.selected .count{background:var(--ink)}
+.google-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#4ade80;margin-left:5px;vertical-align:middle}
+.legend{margin-top:14px;color:var(--pink);font-size:11px;display:flex;gap:16px;flex-wrap:wrap}
+.side{padding:24px;display:flex;flex-direction:column;min-height:100%}
+.eyebrow{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--pink);font-weight:700}
+.side h2{font:700 26px/1.08 'Inter Tight';letter-spacing:-.04em;margin:9px 0 8px}
+.side p{font-size:13px;line-height:1.55;color:#f7dce6;margin:0 0 14px}
+.event-list{display:grid;gap:10px;margin:4px 0 18px;max-height:360px;overflow-y:auto}
+.event{width:100%;text-align:left;padding:13px;border-radius:14px;background:rgba(20,11,36,.32);border:1px solid rgba(255,255,255,.22);color:#fff;transition:.16s;cursor:pointer}
+.event:hover{background:rgba(210,4,45,.42);border-color:var(--pink)}
+.event strong{display:block;font-size:13px;margin-bottom:4px}
+.event span{font-size:11px;color:var(--pink);display:block}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.mini-chip{font-size:10px;font-weight:700;padding:2px 7px;border-radius:999px;background:rgba(255,255,255,.16);color:#fff}
+.mini-chip.g{background:#14532d}
+.empty{font-size:12px;color:var(--pink);padding:16px;border:1px dashed rgba(255,255,255,.32);border-radius:14px}
+.open-room{margin-top:auto;background:var(--red);color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.24);width:100%;padding:14px}
+.open-room:hover:not(:disabled){transform:translateY(-1px)}
+.foot{max-width:1200px;margin:0 auto;padding:0 24px 24px;color:rgba(255,255,255,.74);font-size:11px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+@media(max-width:860px){.wrap{grid-template-columns:1fr}.side{min-height:unset}.open-room{margin-top:10px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="brand-mark">C+</span>
+    <div>CONNECT+<small>Discover · Find Your People · Make Memories</small></div>
+  </div>
+  <div class="user-row">
+    <span class="user" id="userLabel">Guest</span>
+    <a class="pill-link" href="events-room.html" id="topRoomLink">Events Room</a>
+    <a class="pill-link" href="index.html" id="authLink">Switch account</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="calendar glass">
+    <div class="heading">
+      <h1 id="monthTitle">Calendar</h1>
+      <div class="nav">
+        <button id="todayBtn" type="button" style="font-size:12px;padding:9px 14px">Today</button>
+        <button id="prev" class="icon" type="button" aria-label="Previous month">‹</button>
+        <button id="next" class="icon" type="button" aria-label="Next month">›</button>
+      </div>
+    </div>
+    <div class="status">
+      <span class="dot" id="connDot"></span>
+      <span id="connectionText">Loading live Connect+ events…</span>
+    </div>
+    <div class="week"><div>MON</div><div>TUE</div><div>WED</div><div>THU</div><div>FRI</div><div>SAT</div><div>SUN</div></div>
+    <div class="days" id="days"></div>
+    <div class="legend">
+      <span>Numbers on dates show total events (Connect+ + Google Calendar).</span>
+      <span><span class="google-dot" style="margin-left:0;margin-right:4px"></span>Synced from Google Calendar</span>
+    </div>
+  </section>
+
+  <aside class="side glass">
+    <div class="eyebrow">Your selected date</div>
+    <h2 id="selectionTitle">Choose a date</h2>
+    <p id="selectionHint">Press any date on the calendar to preview its events, then open the Events Room.</p>
+    <div class="event-list" id="eventList"><div class="empty">Loading events…</div></div>
+    <button class="open-room" id="openRoom" type="button">Open Events Room →</button>
+    <div style="margin-top:12px">
+      <button class="connect" id="connectGoogle" type="button" style="width:100%">Connect Google Calendar</button>
+    </div>
+  </aside>
+</main>
+
+<footer class="foot">
+  <span>Google Calendar uses read-only permission (<code>calendar.events.readonly</code>).</span>
+  <span>Connect+ live backend events are always shown on their scheduled dates.</span>
+</footer>
+
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script src="google-calendar-config.js"></script>
+<script src="api-client.js"></script>
+<script>
+const API = window.ConnectPlusAPI;
+const $ = (id) => document.getElementById(id);
+const today = new Date(); today.setHours(0, 0, 0, 0);
+
+let shown = new Date(today.getFullYear(), today.getMonth(), 1);
+let selected = API.dateKey(today);
+let backendEvents = [];
+let googleEvents = [];
+let tokenClient = null;
+let accessToken = null;
+
+function allEvents() {
+  return [...backendEvents, ...googleEvents];
+}
+
+function eventDateKey(e) {
+  const v = e.start?.dateTime || e.start?.date;
+  if (!v) return null;
+  if (e.start.date && !e.start.dateTime) return e.start.date;
+  const d = new Date(v);
+  return Number.isNaN(d.getTime()) ? null : API.dateKey(d);
+}
+
+function monthBounds() {
+  return {
+    start: new Date(shown.getFullYear(), shown.getMonth(), 1),
+    end: new Date(shown.getFullYear(), shown.getMonth() + 1, 1),
+  };
+}
+
+function updateStatus(extra = '') {
+  const gText = accessToken
+    ? `Google Calendar synced (${googleEvents.length} this month)`
+    : 'Google Calendar optional (add OAuth Client ID in google-calendar-config.js)';
+  $('connectionText').textContent = `Connect+ live: ${backendEvents.length} events · ${gText}${extra ? ' · ' + extra : ''}`;
+  $('connDot').classList.toggle('ok', backendEvents.length > 0 || Boolean(accessToken));
+}
+
+function render() {
+  $('monthTitle').textContent = shown.toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
+  const first = monthBounds().start;
+  const offset = (first.getDay() + 6) % 7;
+  const gridStart = new Date(first);
+  gridStart.setDate(first.getDate() - offset);
+
+  const countMap = {};
+  const googleDateSet = new Set();
+  allEvents().forEach((e) => {
+    const k = eventDateKey(e);
+    if (!k) return;
+    countMap[k] = (countMap[k] || 0) + 1;
+    if (e.source === 'google') googleDateSet.add(k);
+  });
+
+  $('days').innerHTML = '';
+  for (let i = 0; i < 42; i += 1) {
+    const d = new Date(gridStart);
+    d.setDate(gridStart.getDate() + i);
+    const k = API.dateKey(d);
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className =
+      'day' +
+      (d.getMonth() !== shown.getMonth() ? ' out' : '') +
+      (k === API.dateKey(today) ? ' today' : '') +
+      (k === selected ? ' selected' : '');
+    const count = countMap[k] || 0;
+    const gDot = googleDateSet.has(k) ? '<span class="google-dot" title="Includes Google Calendar event"></span>' : '';
+    btn.innerHTML = `<span class="num">${d.getDate()}</span>${gDot}${count ? `<br><span class="count">${count} event${count === 1 ? '' : 's'}</span>` : ''}`;
+    btn.onclick = () => {
+      selected = k;
+      render();
+    };
+    $('days').appendChild(btn);
+  }
+  showSelected();
+}
+
+function showSelected() {
+  const list = allEvents().filter((e) => eventDateKey(e) === selected);
+  $('selectionTitle').textContent = API.formatDateLong(selected);
+  $('selectionHint').textContent = list.length
+    ? `${list.length} event${list.length === 1 ? '' : 's'} on this date. Click Open Events Room or tap any event below.`
+    : 'No events scheduled on this date — you can still open the Events Room preview.';
+
+  const root = $('eventList');
+  root.innerHTML = '';
+  if (!list.length) {
+    root.innerHTML = '<div class="empty">No events found on this date. Try highlighted dates with event counts!</div>';
+    return;
+  }
+
+  list.forEach((e) => {
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'event';
+    const isGoogle = e.source === 'google';
+    card.innerHTML = `
+      <strong>${API.esc(e.summary || 'Untitled event')}</strong>
+      <span>${API.esc(e.start?.date && !e.start?.dateTime ? 'All day' : API.formatTime(e.start?.dateTime))}${e.location ? ' · ' + API.esc(e.location) : ''}</span>
+      <div class="chips">
+        ${isGoogle ? '<span class="mini-chip g">Google Calendar</span>' : `<span class="mini-chip">${API.esc(e.category)}</span><span class="mini-chip">${e.solo_count} solo</span>${e.avg_rating ? `<span class="mini-chip">★ ${e.avg_rating}</span>` : ''}`}
+      </div>
+    `;
+    card.onclick = () => {
+      localStorage.setItem('events_selected_date', selected);
+      localStorage.setItem('events_selected_event', JSON.stringify(e));
+      localStorage.setItem('events_for_selected_date', JSON.stringify(list));
+      location.href = `discovery.html?date=${encodeURIComponent(selected)}&event=${encodeURIComponent(e.id)}`;
+    };
+    root.appendChild(card);
+  });
+
+  $('topRoomLink').href = `events-room.html?date=${encodeURIComponent(selected)}`;
+}
+
+function openEventsRoom() {
+  const list = allEvents().filter((e) => eventDateKey(e) === selected);
+  localStorage.setItem('events_selected_date', selected);
+  localStorage.setItem('events_for_selected_date', JSON.stringify(list));
+  location.href = `events-room.html?date=${encodeURIComponent(selected)}`;
+}
+
+$('openRoom').onclick = openEventsRoom;
+$('todayBtn').onclick = () => {
+  shown = new Date(today.getFullYear(), today.getMonth(), 1);
+  selected = API.dateKey(today);
+  if (accessToken) loadGoogleEvents();
+  render();
+};
+$('prev').onclick = () => {
+  shown = new Date(shown.getFullYear(), shown.getMonth() - 1, 1);
+  if (accessToken) loadGoogleEvents();
+  render();
+};
+$('next').onclick = () => {
+  shown = new Date(shown.getFullYear(), shown.getMonth() + 1, 1);
+  if (accessToken) loadGoogleEvents();
+  render();
+};
+
+async function loadBackendEvents() {
+  try {
+    const data = await API.request('/events');
+    backendEvents = (data || []).map(API.normalizeBackendEventToCalendar);
+    // Jump selection to the featured Concert date if today has no events
+    const hasToday = allEvents().some((e) => eventDateKey(e) === selected);
+    if (!hasToday && backendEvents.length) {
+      const featured = backendEvents.find((e) => e.raw?.is_twist_featured) || backendEvents[0];
+      const fk = eventDateKey(featured);
+      if (fk) {
+        selected = fk;
+        const fd = new Date(`${fk}T12:00:00`);
+        shown = new Date(fd.getFullYear(), fd.getMonth(), 1);
+      }
+    }
+    updateStatus();
+  } catch (err) {
+    updateStatus(err.message);
+  }
+  render();
+}
+
+function initGoogle() {
+  const cfg = window.GOOGLE_CALENDAR_CONFIG || {};
+  if (!cfg.clientId || cfg.clientId.includes('PASTE_')) return;
+  if (!window.google?.accounts?.oauth2) {
+    setTimeout(initGoogle, 300);
+    return;
+  }
+  tokenClient = google.accounts.oauth2.initTokenClient({
+    client_id: cfg.clientId,
+    scope: cfg.scope || 'https://www.googleapis.com/auth/calendar.events.readonly',
+    callback: async (response) => {
+      if (response.error) {
+        updateStatus('Google connection failed: ' + response.error);
+        return;
+      }
+      accessToken = response.access_token;
+      await loadGoogleEvents();
+    },
+  });
+}
+
+async function loadGoogleEvents() {
+  const { start, end } = monthBounds();
+  try {
+    const url = new URL('https://www.googleapis.com/calendar/v3/calendars/primary/events');
+    url.searchParams.set('timeMin', start.toISOString());
+    url.searchParams.set('timeMax', end.toISOString());
+    url.searchParams.set('singleEvents', 'true');
+    url.searchParams.set('orderBy', 'startTime');
+    url.searchParams.set('maxResults', '2500');
+    const r = await fetch(url, { headers: { Authorization: 'Bearer ' + accessToken } });
+    if (!r.ok) throw new Error('Calendar API returned ' + r.status);
+    const data = await r.json();
+    googleEvents = (data.items || []).map((g) => ({ ...g, source: 'google' }));
+    updateStatus();
+    render();
+  } catch (err) {
+    updateStatus('Google error: ' + err.message);
+  }
+}
+
+$('connectGoogle').onclick = () => {
+  const cfg = window.GOOGLE_CALENDAR_CONFIG || {};
+  if (!cfg.clientId || cfg.clientId.includes('PASTE_')) {
+    alert(
+      'To sync your real Google Calendar, paste your Google OAuth Web Client ID into google-calendar-config.js.\n\nMeanwhile, all live Connect+ backend events are already displayed on this calendar!'
+    );
+    return;
+  }
+  initGoogle();
+  if (tokenClient) tokenClient.requestAccessToken({ prompt: accessToken ? '' : 'consent' });
+  else setTimeout(() => tokenClient?.requestAccessToken({ prompt: 'consent' }), 600);
+};
+
+const user = API.getUser();
+if (user) {
+  $('userLabel').textContent = `Hi, ${user.full_name || user.name} (${user.role || 'student'})`;
+  $('authLink').textContent = 'Log out / Switch';
+}
+
+loadBackendEvents();
+initGoogle();
+</script>
+</body>
+</html>
