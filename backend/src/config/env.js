@@ -16,7 +16,7 @@ export const config = {
   supabaseUrl,
   supabaseAnonKey,
   supabaseServiceKey,
-  dataMode: supabaseUrl && supabaseServiceKey ? 'supabase' : 'demo',
+  dataMode: process.env.CONNECT_STORE_MODE === 'd1' ? 'd1' : supabaseUrl && supabaseServiceKey ? 'supabase' : 'demo',
   googleClientId: (process.env.GOOGLE_CLIENT_ID || '').trim(),
   googleClientSecret: (process.env.GOOGLE_CLIENT_SECRET || '').trim(),
   googleRedirectUri: (process.env.GOOGLE_REDIRECT_URI || 'http://localhost:5000/api/v1/calendar/google/callback').trim(),

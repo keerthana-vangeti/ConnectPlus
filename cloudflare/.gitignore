@@ -1,0 +1,5 @@
+node_modules/
+public/
+seed.generated.js
+.wrangler/
+.wrangler-config/

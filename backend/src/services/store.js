@@ -3,11 +3,12 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import bcrypt from 'bcryptjs';
 import { fileURLToPath } from 'node:url';
+import { AsyncLocalStorage } from 'node:async_hooks';
 import { config } from '../config/env.js';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const DATA_DIR = path.resolve(__dirname, '../../data');
-const STORE_PATH = path.join(DATA_DIR, 'store.json');
+function localStorePath() {
+  return path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../data/store.json');
+}
 
 export function uid() {
   return crypto.randomUUID();
@@ -752,14 +753,14 @@ export function buildSeedData() {
 }
 
 class LocalJsonStore {
-  constructor() {
-    this.data = this._load();
+  constructor(data) {
+    this.data = data ?? this._load();
   }
 
   _load() {
     try {
-      if (fs.existsSync(STORE_PATH)) {
-        const raw = fs.readFileSync(STORE_PATH, 'utf-8');
+      if (fs.existsSync(localStorePath())) {
+        const raw = fs.readFileSync(localStorePath(), 'utf-8');
         const parsed = JSON.parse(raw);
         if (parsed && Array.isArray(parsed.events) && Array.isArray(parsed.profiles)) {
           return parsed;
@@ -774,8 +775,8 @@ class LocalJsonStore {
   }
 
   _save(nextData = this.data) {
-    fs.mkdirSync(DATA_DIR, { recursive: true });
-    fs.writeFileSync(STORE_PATH, JSON.stringify(nextData, null, 2), 'utf-8');
+    fs.mkdirSync(path.dirname(localStorePath()), { recursive: true });
+    fs.writeFileSync(localStorePath(), JSON.stringify(nextData, null, 2), 'utf-8');
   }
 
   persist() {
@@ -832,4 +833,27 @@ class LocalJsonStore {
   }
 }
 
-export const store = new LocalJsonStore();
+class RequestStore extends LocalJsonStore {
+  persist() {
+    this.dirty = true;
+  }
+}
+
+const requestStores = new AsyncLocalStorage();
+let localStore;
+
+export function createRequestStore(data) {
+  return new RequestStore(data);
+}
+
+export function runWithStore(requestStore, callback) {
+  return requestStores.run(requestStore, callback);
+}
+
+export const store = new Proxy({}, {
+  get(_target, property) {
+    const active = requestStores.getStore() ?? (localStore ??= new LocalJsonStore());
+    const value = active[property];
+    return typeof value === 'function' ? value.bind(active) : value;
+  },
+});

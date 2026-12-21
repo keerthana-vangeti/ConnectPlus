@@ -1,0 +1,13 @@
+{
+  "name": "connect-plus",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-21",
+  "vars": { "CONNECT_STORE_MODE": "d1" },
+  "alias": { "iconv-lite": "./utf8-codec.cjs" },
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "d1_databases": [{ "binding": "DB", "database_name": "connect-plus" }]
+}
