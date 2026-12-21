@@ -1,6 +1,6 @@
 import { handleAsNodeRequest } from 'cloudflare:node';
 import { createApp } from '../backend/src/app.js';
-import { createRequestStore, runWithStore } from '../backend/src/services/store.js';
+import { createRequestStore, runWithStore, ensureCalendarSamples } from '../backend/src/services/store.js';
 import { loadState, saveState } from './d1-store.js';
 import seed from './seed.generated.js';
 
@@ -23,6 +23,7 @@ export default {
       const previous = await loadState(env.DB, seed);
       const data = structuredClone(previous.data);
       const store = createRequestStore(data);
+      if (ensureCalendarSamples(data)) store.persist();
       const response = await runWithStore(store, () => handleAsNodeRequest(3000, request));
       if (previous.initial || store.dirty) {
         if (!await saveState(env.DB, previous, store.data)) {

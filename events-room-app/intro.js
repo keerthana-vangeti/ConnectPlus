@@ -10,7 +10,7 @@
 
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const originalOverflow = document.body.style.overflow;
-  let animation, overlay, timer, fallback, finished = false, exiting = false;
+  let animation, overlay, timer, fallback, gentleZoom = false, finished = false, exiting = false;
 
   function showWelcome() {
     if (finished) return;
@@ -25,38 +25,21 @@
     overlay?.remove();
   }
 
-  function zoomIntoPlus(gentle = false) {
-    if (finished || exiting) return;
+  function positionZoom(gentle) {
     const rect = plus.getBoundingClientRect();
-    if (!rect.width || !rect.height || !plus.querySelector('svg') || !plus.animate) {
-      showWelcome();
-      return;
-    }
-
-    try {
+    if (!rect.width || !rect.height) return null;
       const x = rect.left + rect.width / 2;
       const y = rect.top + rect.height / 2;
       const centerX = innerWidth / 2;
       const centerY = innerHeight / 2;
-      overlay = plus.cloneNode(true);
-      overlay.removeAttribute('id');
-      overlay.className = 'sequence-zoom-plus';
-      overlay.setAttribute('aria-hidden', 'true');
-      const gradient = overlay.querySelector('linearGradient');
-      gradient.id = 'sequenceCameraGradient';
-      overlay.querySelector('path').setAttribute('fill', 'url(#sequenceCameraGradient)');
       Object.assign(overlay.style, {
         left: x + 'px', top: y + 'px',
         width: rect.width + 'px', height: rect.height + 'px',
       });
-      sequence.appendChild(overlay);
-      plus.style.visibility = 'hidden';
-      sequence.classList.add('is-zooming');
-
       // The camera approaches the symbol's center, then passes through its
       // vertical stroke as the next screen fades in behind it.
       const target = gentle ? 1.3 : Math.max(innerWidth / (rect.width * .2), innerHeight / (rect.height * .2)) * 1.25;
-      const frames = Array.from({ length: 61 }, (_, i) => {
+      return Array.from({ length: 61 }, (_, i) => {
         const t = i / 60;
         const smooth = t * t * (3 - 2 * t);
         const focus = Math.min(1, smooth / .38);
@@ -72,6 +55,24 @@
           offset: t,
         };
       });
+  }
+
+  function zoomIntoPlus(gentle = false) {
+    if (finished || exiting) return;
+    if (!plus.querySelector('svg') || !plus.animate) { showWelcome(); return; }
+    try {
+      gentleZoom = gentle;
+      overlay = plus.cloneNode(true);
+      overlay.removeAttribute('id');
+      overlay.className = 'sequence-zoom-plus';
+      overlay.setAttribute('aria-hidden', 'true');
+      overlay.querySelector('linearGradient').id = 'sequenceCameraGradient';
+      overlay.querySelector('path').setAttribute('fill', 'url(#sequenceCameraGradient)');
+      const frames = positionZoom(gentle);
+      if (!frames) { showWelcome(); return; }
+      sequence.appendChild(overlay);
+      plus.style.visibility = 'hidden';
+      sequence.classList.add('is-zooming');
       animation = overlay.animate(frames, { duration: gentle ? 900 : 2200, easing: 'linear', fill: 'forwards' });
       timer = setTimeout(() => {
         sequence.classList.add('is-welcome');
@@ -125,7 +126,10 @@
     if (document.hidden) showWelcome();
   });
   addEventListener('resize', () => {
-    if (overlay && !finished) showWelcome();
+    if (overlay && animation && !finished) {
+      const frames = positionZoom(gentleZoom);
+      if (frames) animation.effect?.setKeyframes(frames);
+    }
   });
   reduced.addEventListener('change', () => {
     if (reduced.matches) showWelcome();

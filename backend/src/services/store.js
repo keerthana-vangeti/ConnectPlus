@@ -21,6 +21,39 @@ function isoOffset(daysFromNow, hour = 18, minute = 30) {
   return d.toISOString();
 }
 
+export function ensureCalendarSamples(data) {
+  if (data.seed_versions?.includes('calendar-samples-v1')) return false;
+  const organizer = '11111111-1111-4111-8111-111111111199';
+  const samples = [
+    {
+      id: '22222222-2222-4222-8222-222222222207', title: 'Canvas & Chai Workshop',
+      tagline: 'Paint, sip chai and meet the artists around you.',
+      description: 'A beginner-friendly painting session with shared supplies and a relaxed exhibition at the end.',
+      category: 'Art', venue: 'Creative Studio 101', starts_at: isoOffset(12, 16, 0), ends_at: isoOffset(12, 18, 0),
+      fee_type: 'free', sponsors: ['Art Collective'], capacity: 45, tags: ['Art', 'Design'],
+      accent_gradient: 'linear-gradient(135deg, #831843, #db2777, #f9a8d4)',
+      default_meetup_spot: 'Creative Studio entrance', default_icebreaker: 'What would you paint today?',
+    },
+    {
+      id: '22222222-2222-4222-8222-222222222208', title: 'City Lights Quiz Night',
+      tagline: 'Trivia, team rounds and a little friendly competition.',
+      description: 'Join a welcoming team quiz covering films, music, technology and general knowledge.',
+      category: 'Quiz', venue: 'Community Hall', starts_at: isoOffset(15, 18, 0), ends_at: isoOffset(15, 20, 0),
+      fee_type: 'paid', sponsors: ['Quiz Society'], capacity: 90, tags: ['Trivia', 'Social'],
+      accent_gradient: 'linear-gradient(135deg, #1e1b4b, #4f46e5, #38bdf8)',
+      default_meetup_spot: 'Community Hall foyer', default_icebreaker: 'Which trivia category is your strongest?',
+    },
+  ];
+  data.events ??= [];
+  for (const event of samples) {
+    if (!data.events.some((existing) => existing.id === event.id)) {
+      data.events.push({ organizer_id: organizer, status: 'published', is_post_event: false, created_at: new Date().toISOString(), ...event });
+    }
+  }
+  data.seed_versions = [...(data.seed_versions || []), 'calendar-samples-v1'];
+  return true;
+}
+
 export function buildSeedData() {
   const demoHash = bcrypt.hashSync(config.demoPassword, 8);
 
@@ -763,6 +796,7 @@ class LocalJsonStore {
         const raw = fs.readFileSync(localStorePath(), 'utf-8');
         const parsed = JSON.parse(raw);
         if (parsed && Array.isArray(parsed.events) && Array.isArray(parsed.profiles)) {
+          if (ensureCalendarSamples(parsed)) this._save(parsed);
           return parsed;
         }
       }
@@ -770,6 +804,7 @@ class LocalJsonStore {
       console.warn('[store] Failed to read store.json, regenerating seed data:', err.message);
     }
     const seed = buildSeedData();
+    ensureCalendarSamples(seed);
     this._save(seed);
     return seed;
   }
@@ -785,6 +820,7 @@ class LocalJsonStore {
 
   reset() {
     this.data = buildSeedData();
+    ensureCalendarSamples(this.data);
     this.persist();
     return this.data;
   }
