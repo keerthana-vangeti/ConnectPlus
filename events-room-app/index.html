@@ -59,7 +59,12 @@ input:focus{box-shadow:0 0 0 3px #FFD9DF}
         <circle cx="27" cy="22" r="7" fill="#ff4f8b"/>
       </svg>
       <span class="sequence-word"><span style="animation-delay:.5s">o</span><span style="animation-delay:.59s">n</span><span style="animation-delay:.68s">n</span><span style="animation-delay:.77s">e</span><span style="animation-delay:.86s">c</span><span style="animation-delay:.95s">t</span></span>
-      <span class="sequence-plus" id="sequencePlus">+</span>
+      <span class="sequence-plus" id="sequencePlus" aria-hidden="true">
+        <svg viewBox="0 0 100 100" focusable="false">
+          <defs><linearGradient id="sequencePlusGradient" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff4f8b"/><stop offset="1" stop-color="#ff9a3d"/></linearGradient></defs>
+          <path d="M40 10H60V40H90V60H60V90H40V60H10V40H40Z" fill="url(#sequencePlusGradient)"/>
+        </svg>
+      </span>
     </div>
     <span class="sequence-tag">Stay Connected</span>
   </div>
@@ -67,6 +72,7 @@ input:focus{box-shadow:0 0 0 3px #FFD9DF}
     <h2>Welcome to Connect+</h2>
     <p>Everything you need, in one place.</p>
     <button class="sequence-start" type="button">Get Started</button>
+    <button class="sequence-replay" type="button" hidden>Play full + zoom</button>
   </section>
 </div>
 <noscript><style>.connect-sequence{display:none!important}</style></noscript>

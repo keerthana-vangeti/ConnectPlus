@@ -4,93 +4,96 @@
   const plus = document.getElementById('sequencePlus');
   const welcome = sequence?.querySelector('.sequence-welcome');
   const start = sequence?.querySelector('.sequence-start');
+  const replay = sequence?.querySelector('.sequence-replay');
   const login = document.querySelector('.wrap');
   if (!sequence || !stage || !plus || !welcome || !start || !login) return;
 
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const originalOverflow = document.body.style.overflow;
-  let focus, zoom, clone, finished = false, exiting = false;
-  const timers = [];
-  const later = (fn, ms) => {
-    const id = setTimeout(fn, ms);
-    timers.push(id);
-    return id;
-  };
+  let animation, overlay, timer, fallback, finished = false, exiting = false;
+
   function showWelcome() {
     if (finished) return;
     finished = true;
-    timers.forEach(clearTimeout);
+    clearTimeout(timer);
+    clearTimeout(fallback);
     sequence.classList.add('is-welcome');
     welcome.inert = false;
     welcome.removeAttribute('aria-hidden');
     stage.style.visibility = 'hidden';
-    focus?.cancel();
-    zoom?.cancel();
-    clone?.remove();
+    animation?.cancel();
+    overlay?.remove();
   }
-  function zoomIntoPlus() {
-    if (finished) return;
-    try {
-      const p = plus.getBoundingClientRect();
-      const style = getComputedStyle(plus);
-      if (!p.width || !p.height) { showWelcome(); return; }
-      const cx = p.left + p.width / 2, cy = p.top + p.height / 2;
-      const dx = innerWidth / 2 - cx, dy = innerHeight / 2 - cy;
-      clone = document.createElement('span');
-      clone.className = 'sequence-zoom-plus';
-      clone.textContent = '+';
-      clone.setAttribute('aria-hidden', 'true');
-      Object.assign(clone.style, {
-        left: cx + 'px', top: cy + 'px',
-        fontFamily: style.fontFamily, fontSize: style.fontSize,
-        fontWeight: style.fontWeight, lineHeight: style.lineHeight,
-        background: style.backgroundImage
-      });
-      clone.style.backgroundClip = 'text';
-      clone.style.webkitBackgroundClip = 'text';
-      sequence.appendChild(clone);
-      plus.style.visibility = 'hidden';
-      const pose = (x, y, scale) =>
-        'translate(-50%,-50%) translate(' + x + 'px,' + y + 'px) scale(' + (1.2 * scale) + ')';
 
-      // Fade the stationary wordmark while bringing the plus into focus.
-      stage.style.opacity = '0';
-      focus = clone.animate([
-        { transform: pose(0, 0, 1) },
-        { transform: pose(dx, dy, 1) }
-      ], { duration: 700, easing: 'cubic-bezier(.35,0,.25,1)', fill: 'forwards' });
-      later(() => {
-        if (finished) return;
-        const target = Math.max(2, Math.max(innerWidth, innerHeight) * 1.8 /
-          (Math.min(p.width, p.height) * .16));
-        const frames = Array.from({ length: 41 }, (_, i) => {
-          const z = i / 40, ease = z * z * (3 - 2 * z);
-          const fade = Math.max(0, Math.min(1, (z - .76) / .24));
-          return {
-            transform: pose(dx, dy, 1 + (target - 1) * Math.pow(ease, 3)),
-            opacity: 1 - fade * fade * (3 - 2 * fade),
-            offset: z
-          };
-        });
-        zoom = clone.animate(frames, { duration: 1700, easing: 'linear', fill: 'forwards' });
-        focus.cancel();
-        later(() => sequence.classList.add('is-welcome'), 1400);
-        later(showWelcome, 2400);
-      }, 700);
+  function zoomIntoPlus(gentle = false) {
+    if (finished || exiting) return;
+    const rect = plus.getBoundingClientRect();
+    if (!rect.width || !rect.height || !plus.querySelector('svg') || !plus.animate) {
+      showWelcome();
+      return;
+    }
+
+    try {
+      const x = rect.left + rect.width / 2;
+      const y = rect.top + rect.height / 2;
+      const centerX = innerWidth / 2;
+      const centerY = innerHeight / 2;
+      overlay = plus.cloneNode(true);
+      overlay.removeAttribute('id');
+      overlay.className = 'sequence-zoom-plus';
+      overlay.setAttribute('aria-hidden', 'true');
+      const gradient = overlay.querySelector('linearGradient');
+      gradient.id = 'sequenceCameraGradient';
+      overlay.querySelector('path').setAttribute('fill', 'url(#sequenceCameraGradient)');
+      Object.assign(overlay.style, {
+        left: x + 'px', top: y + 'px',
+        width: rect.width + 'px', height: rect.height + 'px',
+      });
+      sequence.appendChild(overlay);
+      plus.style.visibility = 'hidden';
+      sequence.classList.add('is-zooming');
+
+      // The camera approaches the symbol's center, then passes through its
+      // vertical stroke as the next screen fades in behind it.
+      const target = gentle ? 1.3 : Math.max(innerWidth / (rect.width * .2), innerHeight / (rect.height * .2)) * 1.25;
+      const frames = Array.from({ length: 61 }, (_, i) => {
+        const t = i / 60;
+        const smooth = t * t * (3 - 2 * t);
+        const focus = Math.min(1, smooth / .38);
+        const travel = focus * focus * (3 - 2 * focus);
+        const scale = Math.exp(Math.log(target) * Math.pow(smooth, 1.45));
+        const dx = gentle ? 0 : (centerX - x) * travel;
+        const dy = gentle ? 0 : (centerY - y) * travel;
+        const fadeStart = gentle ? .4 : .76;
+        const fade = Math.max(0, Math.min(1, (t - fadeStart) / (1 - fadeStart)));
+        return {
+          transform: `translate(-50%,-50%) translate(${dx}px,${dy}px) scale(${scale})`,
+          opacity: 1 - fade * fade * (3 - 2 * fade),
+          offset: t,
+        };
+      });
+      animation = overlay.animate(frames, { duration: gentle ? 900 : 2200, easing: 'linear', fill: 'forwards' });
+      timer = setTimeout(() => {
+        sequence.classList.add('is-welcome');
+        welcome.inert = false;
+        welcome.removeAttribute('aria-hidden');
+      }, gentle ? 400 : 1550);
+      animation.finished.then(showWelcome, showWelcome);
+      fallback = setTimeout(showWelcome, gentle ? 1600 : 3000);
     } catch {
       showWelcome();
     }
   }
+
   function openLogin() {
     if (exiting) return;
     exiting = true;
-    timers.forEach(clearTimeout);
-    focus?.cancel();
-    zoom?.cancel();
-    clone?.remove();
+    clearTimeout(timer);
+    clearTimeout(fallback);
+    animation?.cancel();
+    overlay?.remove();
     sequence.classList.add('is-exiting');
     welcome.inert = true;
-    const delay = reduced.matches ? 20 : 600;
     setTimeout(() => {
       sequence.remove();
       login.inert = false;
@@ -100,28 +103,40 @@
         title.tabIndex = -1;
         title.focus({ preventScroll: true });
       }
-    }, delay);
+    }, reduced.matches ? 20 : 600);
+  }
+
+  function playFullZoom() {
+    if (exiting) return;
+    finished = false;
+    stage.style.visibility = '';
+    plus.style.visibility = '';
+    sequence.classList.remove('is-welcome', 'is-zooming');
+    welcome.inert = true;
+    welcome.setAttribute('aria-hidden', 'true');
+    requestAnimationFrame(() => zoomIntoPlus());
   }
 
   login.inert = true;
   document.body.style.overflow = 'hidden';
   start.addEventListener('click', openLogin);
+  replay?.addEventListener('click', playFullZoom);
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) showWelcome();
+  });
+  addEventListener('resize', () => {
+    if (overlay && !finished) showWelcome();
   });
   reduced.addEventListener('change', () => {
     if (reduced.matches) showWelcome();
   });
   if (reduced.matches) {
-    // Keep the brand visible while avoiding the large camera zoom.
-    later(() => {
-      stage.style.opacity = '0';
-      later(showWelcome, 500);
-    }, 1100);
+    if (replay) replay.hidden = false;
+    timer = setTimeout(() => zoomIntoPlus(true), 1200);
+    fallback = setTimeout(showWelcome, 3500);
   }
   else {
-    later(zoomIntoPlus, 2700);
-    // A suspended animation must never leave the login entry stuck.
-    later(showWelcome, 6500);
+    timer = setTimeout(zoomIntoPlus, 2700);
+    fallback = setTimeout(showWelcome, 6500);
   }
 })();

@@ -66,14 +66,14 @@
 @keyframes sequence-letter { from { opacity: 0; transform: translateY(.35em); filter: blur(6px); } to { opacity: 1; transform: none; filter: blur(0); } }
 .sequence-plus, .sequence-zoom-plus {
   display: inline-block;
-  font-weight: 700;
-  background: linear-gradient(135deg,#ff4f8b,#ff9a3d);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  width: .64em;
+  height: .64em;
+  flex: none;
 }
+.sequence-plus svg, .sequence-zoom-plus svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .sequence-plus { margin-left: .05em; animation: sequence-plus-in .8s cubic-bezier(.2,1.4,.4,1) 1.3s both; }
-@keyframes sequence-plus-in { from { opacity: 0; transform: scale(0) rotate(-90deg); } to { opacity: 1; transform: scale(1.2); } }
+@keyframes sequence-plus-in { from { opacity: 0; transform: scale(0) rotate(-90deg); } to { opacity: 1; transform: scale(1) rotate(0); } }
+.connect-sequence.is-zooming .sequence-stage { opacity: 0; }
 .sequence-tag {
   margin-top: 1.2rem;
   color: #ffffffcc;
@@ -83,7 +83,13 @@
   animation: sequence-fade .8s ease-out 2.1s both;
 }
 @keyframes sequence-fade { from { opacity: 0; } to { opacity: 1; } }
-.sequence-zoom-plus { position: fixed; z-index: 3; pointer-events: none; transform-origin: center; }
+.sequence-zoom-plus {
+  position: fixed;
+  z-index: 3;
+  pointer-events: none;
+  transform-origin: center;
+  transform: translate(-50%,-50%);
+}
 .sequence-welcome {
   position: absolute;
   inset: 0;
@@ -117,6 +123,19 @@
   cursor: pointer;
 }
 .sequence-start:focus-visible { outline: 3px solid white; outline-offset: 4px; }
+.sequence-replay {
+  margin-top: 1rem;
+  padding: .35rem .65rem;
+  border: 0;
+  background: transparent;
+  color: #ffffffcc;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  font: 500 14px "Segoe UI", Helvetica, Arial, sans-serif;
+  cursor: pointer;
+}
+.sequence-replay[hidden] { display: none; }
+.sequence-replay:focus-visible { outline: 2px solid white; outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) {
   .connect-sequence *, .connect-sequence *::before, .connect-sequence *::after {
     animation-duration: .01ms !important;
@@ -124,5 +143,5 @@
     animation-iteration-count: 1 !important;
   }
   .connect-sequence, .sequence-welcome { transition-duration: .01ms; }
-  .sequence-plus { transform: scale(1.2); }
+  .sequence-plus { transform: none; }
 }
