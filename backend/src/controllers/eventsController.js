@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { store, uid } from '../services/store.js';
+import { withEventDetails } from '../services/eventDetails.js';
 import { computeEventMatchScore, computeVibeBreakdown, computeGroupCompatibility, awardBadge } from '../services/matchingService.js';
 import { detectOverlaps } from '../services/calendarService.js';
 import { AppError } from '../middleware/errorHandler.js';
@@ -10,6 +11,8 @@ export const createEventSchema = z.object({
   description: z.string().trim().min(10).max(1200),
   category: z.string().trim().min(2).max(40),
   venue: z.string().trim().min(2).max(120),
+  fee_type: z.enum(['free', 'paid']).default('free'),
+  sponsors: z.array(z.string().trim().min(1).max(80)).max(12).default([]),
   starts_at: z.string().min(10),
   ends_at: z.string().min(10),
   capacity: z.coerce.number().int().min(5).max(5000).default(100),
@@ -82,7 +85,7 @@ function formatEventCard(event, currentUser) {
     : null;
 
   return {
-    ...event,
+    ...withEventDetails(event),
     match_score: score,
     shared_tags,
     vibe_summary: vibe,
@@ -254,7 +257,7 @@ export function getEventDetail(req, res) {
 
 export function createEvent(req, res) {
   const payload = req.validated;
-  if (new Date(payload.ends_at) <= new Date(payload.starts_at)) {
+  if (!Number.isFinite(Date.parse(payload.starts_at)) || !Number.isFinite(Date.parse(payload.ends_at)) || new Date(payload.ends_at) <= new Date(payload.starts_at)) {
     throw new AppError(400, 'INVALID_DATES', 'End time must be after start time');
   }
 
@@ -266,6 +269,8 @@ export function createEvent(req, res) {
     description: payload.description,
     category: payload.category,
     venue: payload.venue,
+    fee_type: payload.fee_type,
+    sponsors: payload.sponsors,
     starts_at: new Date(payload.starts_at).toISOString(),
     ends_at: new Date(payload.ends_at).toISOString(),
     capacity: payload.capacity,

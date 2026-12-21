@@ -61,6 +61,7 @@ button{font:inherit;cursor:pointer}
 .foot{max-width:1200px;margin:0 auto;padding:0 24px 24px;color:rgba(255,255,255,.74);font-size:11px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 @media(max-width:860px){.wrap{grid-template-columns:1fr}.side{min-height:unset}.open-room{margin-top:10px}}
 </style>
+<link rel="stylesheet" href="experience.css">
 </head>
 <body>
 <header class="top">
@@ -227,7 +228,7 @@ function showSelected() {
       localStorage.setItem('events_selected_date', selected);
       localStorage.setItem('events_selected_event', JSON.stringify(e));
       localStorage.setItem('events_for_selected_date', JSON.stringify(list));
-      location.href = `discovery.html?date=${encodeURIComponent(selected)}&event=${encodeURIComponent(e.id)}`;
+      location.href = `events-room.html?date=${encodeURIComponent(selected)}&event=${encodeURIComponent(e.id)}`;
     };
     root.appendChild(card);
   });

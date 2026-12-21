@@ -16,6 +16,7 @@ export default function Navbar() {
 
   const navItems = [
     { to: '/', label: 'Discover', icon: Compass, end: true },
+    { to: '/events-room', label: 'Events Room', icon: Calendar },
     { to: '/schedule', label: 'Schedule', icon: Calendar },
     { to: '/passport', label: 'Passport', icon: Sparkles },
     ...(user?.role === 'organizer' || user?.role === 'admin'

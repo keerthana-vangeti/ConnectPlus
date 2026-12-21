@@ -49,6 +49,7 @@ label{display:block;font-size:10.5px;font-weight:800;text-transform:uppercase;le
 .toast{position:fixed;bottom:20px;right:20px;background:var(--ink);color:#fff;padding:11px 18px;border-radius:999px;font-size:13px;font-weight:700;display:none}
 @media(max-width:940px){.kpis{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}}
 </style>
+<link rel="stylesheet" href="experience.css">
 </head>
 <body>
 <header>
@@ -68,7 +69,7 @@ label{display:block;font-size:10.5px;font-weight:800;text-transform:uppercase;le
     <button type="button" class="btn btn-red" id="loginPriyaBtn">Sign in as Priya Menon (Demo Organizer)</button>
   </div>
 
-  <div id="dashRoot" style="display:none;display:grid;gap:16px">
+  <div id="dashRoot" style="display:none;gap:16px">
     <div class="kpis">
       <div class="kpi"><b id="kReg">0</b><small>Total Registrations</small></div>
       <div class="kpi"><b id="kSquads">0</b><small>Active Squads</small></div>
@@ -81,7 +82,7 @@ label{display:block;font-size:10.5px;font-weight:800;text-transform:uppercase;le
 
     <div class="grid">
       <!-- Check-in Attendance Table (Organizer ONLY) -->
-      <section class="glass">
+      <section class="glass" id="attendance-check-in" style="scroll-margin-top:76px">
         <div class="row-between" style="margin-bottom:10px">
           <h2 style="margin:0;font-size:19px">Check-In Attendance (Organizer Only)</h2>
           <span class="chip">Unchecked-in ≠ No-show</span>
@@ -137,8 +138,12 @@ label{display:block;font-size:10.5px;font-weight:800;text-transform:uppercase;le
               <input id="cTags" value="Live Music, Indie Rock">
             </div>
           </div>
+          <div class="row">
+            <div style="flex:1"><label for="cFee">Entry fee</label><select id="cFee"><option value="free">Free</option><option value="paid">Paid</option></select></div>
+            <div style="flex:2"><label for="cSponsors">Sponsors (comma-separated)</label><input id="cSponsors" placeholder="Optional"></div>
+          </div>
           <label for="cDesc">Description</label>
-          <textarea id="cDesc" rows="3" required placeholder="Describe the event, pass/fee, and sponsors…"></textarea>
+          <textarea id="cDesc" rows="3" required placeholder="Describe the event…"></textarea>
           <input id="cFile" type="file" accept="image/png,image/jpeg,image/webp" style="display:none">
           <div class="dropzone" id="cDrop">+ Optional cover image from device files</div>
           <button type="submit" class="btn btn-red" style="width:100%;margin-top:12px">Publish Event Live →</button>
@@ -154,7 +159,7 @@ label{display:block;font-size:10.5px;font-weight:800;text-transform:uppercase;le
 <script>
 const API = window.ConnectPlusAPI;
 const $ = (id) => document.getElementById(id);
-let selectedId = '';
+let selectedId = new URLSearchParams(location.search).get('event') || '';
 let coverData = '';
 
 function toast(m) {
@@ -225,7 +230,7 @@ async function loadEvent() {
   const [sum, att, ai] = await Promise.all([
     API.request(`/events/${encodeURIComponent(selectedId)}/attendance-summary`),
     API.request(`/events/${encodeURIComponent(selectedId)}/attendees`),
-    API.request(`/events/${encodeURIComponent(selectedId)}/feedback/summary`, { auth: false }),
+    API.request(`/events/${encodeURIComponent(selectedId)}/feedback/summary`, { auth: false }).catch(() => null),
   ]);
 
   const alert = $('riskAlert');
@@ -246,6 +251,9 @@ async function loadEvent() {
 
   const tbody = $('attBody');
   tbody.innerHTML = '';
+  if (!att.attendees?.length) {
+    tbody.innerHTML = '<tr><td colspan="5">No registrations yet for this event.</td></tr>';
+  }
   (att.attendees || []).forEach((a) => {
     const tr = document.createElement('tr');
     tr.innerHTML = `
@@ -260,16 +268,22 @@ async function loadEvent() {
   tbody.querySelectorAll('[data-uid]').forEach((btn) => {
     btn.onclick = async () => {
       const nextState = btn.dataset.ci !== '1';
-      await API.request(`/events/${encodeURIComponent(selectedId)}/check-in`, {
-        method: 'POST',
-        body: { user_id: btn.dataset.uid, checked_in: nextState },
-      });
-      toast(nextState ? 'Checked in!' : 'Check-in undone');
-      boot();
+      btn.disabled = true;
+      try {
+        await API.request(`/events/${encodeURIComponent(selectedId)}/check-in`, {
+          method: 'POST',
+          body: { user_id: btn.dataset.uid, checked_in: nextState },
+        });
+        toast(nextState ? 'Checked in!' : 'Check-in undone');
+        await boot();
+      } catch (err) {
+        toast(err.message);
+        btn.disabled = false;
+      }
     };
   });
 
-  $('aiBox').innerHTML = `<b>${API.esc(ai.headline)}</b><br>${API.esc(ai.summary)}`;
+  $('aiBox').innerHTML = ai ? `<b>${API.esc(ai.headline)}</b><br>${API.esc(ai.summary)}` : 'Feedback summary unavailable.';
 }
 
 // Cover upload
@@ -298,6 +312,8 @@ $('createEvtForm').onsubmit = async (e) => {
         title: $('cTitle').value.trim(),
         category: $('cCat').value,
         venue: $('cVenue').value.trim(),
+        fee_type: $('cFee').value,
+        sponsors: $('cSponsors').value.split(',').map((s) => s.trim()).filter(Boolean),
         starts_at: new Date($('cStart').value).toISOString(),
         ends_at: new Date($('cEnd').value).toISOString(),
         capacity: Number($('cCap').value) || 120,
@@ -309,6 +325,8 @@ $('createEvtForm').onsubmit = async (e) => {
     selectedId = res.event.id;
     $('cTitle').value = '';
     $('cVenue').value = '';
+    $('cFee').value = 'free';
+    $('cSponsors').value = '';
     $('cDesc').value = '';
     coverData = '';
     $('cDrop').textContent = '+ Optional cover image from device files';

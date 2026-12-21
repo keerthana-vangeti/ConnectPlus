@@ -173,8 +173,9 @@ input,textarea,select{width:100%;border-radius:12px;border:1px solid rgba(0,0,0,
   .opt-grid{grid-template-columns:1fr}
 }
 </style>
+<link rel="stylesheet" href="experience.css">
 </head>
-<body>
+<body class="cp-discover-theme">
 <header>
   <a class="brand" href="calendar.html"><span class="mark">C+</span> Connect+ · Discover &amp; Memories</a>
   <div class="nav-links">
@@ -229,9 +230,10 @@ input,textarea,select{width:100%;border-radius:12px;border:1px solid rgba(0,0,0,
         <h1>Discover events, find your people and <span id="heroHighlight">make memories</span></h1>
         <div class="hero-sub" id="evtTitleSub">Loading selected event…</div>
         <div class="hero-meta" id="evtMeta"></div>
+        <div class="hero-meta" id="feeLabel"></div>
         <div class="hero-actions">
           <button type="button" class="btn btn-pink" id="openJoinBtn">Find people to join with</button>
-          <button type="button" class="btn btn-red" id="regSoloBtn">Register me (+1)</button>
+          <button type="button" class="btn btn-red" id="regSoloBtn">Book your slot</button>
           <a class="btn btn-dark btn-sm" id="icsLink" href="#" title="Downloads a universal calendar file (.ics) for Google, Apple, or Outlook Calendar">Add to Calendar (.ics)</a>
         </div>
       </div>
@@ -326,7 +328,6 @@ input,textarea,select{width:100%;border-radius:12px;border:1px solid rgba(0,0,0,
 
   <footer class="row-between" style="font-size:11.5px;color:rgba(255,255,255,.72);padding:4px 4px">
     <span>Connect+ · Same-tab navigation · All attendee names, photos &amp; AI summaries powered by live backend</span>
-    <span>Preserved originals: <a href="login.html">login.html</a> · <a href="events-room-original.html">events-room-original.html</a> · <a href="discovery-events.html">discovery-events.html</a></span>
   </footer>
 </div>
 
@@ -564,7 +565,8 @@ async function boot() {
     };
     await loadActiveEvent();
   } catch (err) {
-    $('evtTitleSub').textContent = err.message;
+    $('feeLabel').textContent = e.fee_type === 'free' ? 'Free entry' : '₹149';
+  $('evtTitleSub').textContent = err.message;
   }
 }
 
@@ -622,6 +624,7 @@ function renderAll() {
 
   // Hero info
   $('evtCategory').textContent = e.category;
+  $('regSoloBtn').title = e.fee_label || 'Free entry';
   $('evtMatch').textContent = `${e.match_score || 84}% match for you`;
   $('evtTitleSub').textContent = `${e.title} — ${e.tagline || e.description.slice(0, 110)}`;
   $('evtMeta').textContent = `${new Date(e.starts_at).toLocaleString(undefined, { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })} · ${e.venue}`;
@@ -637,7 +640,7 @@ function renderAll() {
     });
   } else {
     $('regBadge').style.display = 'none';
-    $('regSoloBtn').textContent = 'Register me (+1)';
+    $('regSoloBtn').textContent = 'Book your slot';
     $('pulseBar').style.display = 'none';
   }
 
@@ -1084,7 +1087,8 @@ $('passportBtn').onclick = async () => {
   }
 };
 
-boot();
+boot().then(() => { if (params.get('book') === '1') { $('regSoloBtn').scrollIntoView({ block: 'center' }); $('regSoloBtn').focus(); } });
 </script>
+<script src="experience.js"></script>
 </body>
 </html>

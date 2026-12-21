@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { ArrowRight, ShieldCheck, Sparkles, Users } from 'lucide-react';
 import { apiRequest } from '../lib/api';
 import { useAuth } from '../context/AuthContext';
+import { ConnectIntro } from '../components/ConnectExperience';
 
 export default function AuthPage() {
   const { login, signup, showToast } = useAuth();
@@ -69,6 +70,7 @@ export default function AuthPage() {
 
   return (
     <div className="auth-shell">
+      <ConnectIntro />
       <section className="auth-hero">
         <div className="auth-orb auth-orb-1" />
         <div className="auth-orb auth-orb-2" />

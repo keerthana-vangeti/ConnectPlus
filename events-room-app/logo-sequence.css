@@ -1,0 +1,128 @@
+.connect-sequence {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  overflow: hidden;
+  isolation: isolate;
+  color: white;
+  background: #10071e;
+  font-family: "Segoe UI", Helvetica, Arial, sans-serif;
+  opacity: 1;
+  transition: opacity .55s ease;
+}
+.connect-sequence.is-exiting {
+  opacity: 0;
+  pointer-events: none;
+}
+.connect-sequence[hidden] { display: none; }
+.connect-sequence .sequence-backdrop,
+.connect-sequence .sequence-glow {
+  position: absolute;
+  pointer-events: none;
+}
+.connect-sequence .sequence-backdrop {
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 70% at 0% 85%, #d2432c 0%, rgba(200,60,40,.6) 35%, transparent 70%),
+    radial-gradient(ellipse 55% 75% at 100% 70%, #2f3cff 0%, rgba(50,60,220,.6) 40%, transparent 75%),
+    radial-gradient(ellipse 50% 50% at 50% 100%, #7a1a86 0%, rgba(110,25,130,.6) 45%, transparent 80%),
+    radial-gradient(ellipse 60% 45% at 25% 0%, #0a0220 0%, transparent 80%),
+    #07020f;
+}
+.sequence-glow {
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: .35;
+  animation: sequence-drift 9s ease-in-out infinite alternate;
+}
+.sequence-glow.warm { width: 35vmax; height: 35vmax; background: #ff5a3c; left: -13vmax; bottom: -14vmax; }
+.sequence-glow.cool { width: 32vmax; height: 32vmax; background: #3a4dff; right: -9vmax; top: -9vmax; animation-delay: -3s; }
+.sequence-glow.rose { width: 20vmax; height: 20vmax; background: #ff3d8b; left: 40%; top: 30%; opacity: .18; animation-delay: -5s; }
+@keyframes sequence-drift { to { transform: translate(3vmax,-2vmax) scale(1.1); } }
+.sequence-stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%,-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  white-space: nowrap;
+  transition: opacity .5s ease;
+}
+.sequence-logo {
+  display: flex;
+  align-items: center;
+  font-size: clamp(42px,11vw,150px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -.02em;
+}
+.sequence-mark { width: .95em; height: .95em; margin-right: .04em; overflow: visible; }
+.sequence-ring { stroke-dasharray: 170 240; animation: sequence-draw .8s ease-out .1s both; }
+@keyframes sequence-draw { from { stroke-dashoffset: 170; } to { stroke-dashoffset: 0; } }
+.sequence-word { display: flex; overflow: hidden; padding: 0 .02em; }
+.sequence-word span { animation: sequence-letter .5s cubic-bezier(.2,.9,.3,1) both; }
+@keyframes sequence-letter { from { opacity: 0; transform: translateY(.35em); filter: blur(6px); } to { opacity: 1; transform: none; filter: blur(0); } }
+.sequence-plus, .sequence-zoom-plus {
+  display: inline-block;
+  font-weight: 700;
+  background: linear-gradient(135deg,#ff4f8b,#ff9a3d);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.sequence-plus { margin-left: .05em; animation: sequence-plus-in .8s cubic-bezier(.2,1.4,.4,1) 1.3s both; }
+@keyframes sequence-plus-in { from { opacity: 0; transform: scale(0) rotate(-90deg); } to { opacity: 1; transform: scale(1.2); } }
+.sequence-tag {
+  margin-top: 1.2rem;
+  color: #ffffffcc;
+  text-transform: uppercase;
+  font-size: clamp(10px,1.6vw,18px);
+  letter-spacing: .35em;
+  animation: sequence-fade .8s ease-out 2.1s both;
+}
+@keyframes sequence-fade { from { opacity: 0; } to { opacity: 1; } }
+.sequence-zoom-plus { position: fixed; z-index: 3; pointer-events: none; transform-origin: center; }
+.sequence-welcome {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+  background: radial-gradient(circle at 50% 50%,#2b1470 0%,#12072e 70%);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .85s ease, visibility 0s linear .85s;
+}
+.connect-sequence.is-welcome .sequence-welcome {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity .85s ease;
+}
+.sequence-welcome h2 { font: 600 clamp(28px,5vw,64px)/1.15 "Segoe UI",Helvetica,Arial,sans-serif; margin: 0 0 1rem; }
+.sequence-welcome p { font-size: clamp(14px,1.8vw,20px); color: #ffffffcc; margin: 0 0 1.6rem; }
+.sequence-start {
+  border: 0;
+  padding: .9rem 2.2rem;
+  border-radius: 999px;
+  color: #fff;
+  background: linear-gradient(135deg,#ff4f8b,#ff9a3d);
+  box-shadow: 0 10px 30px rgba(255,90,120,.4);
+  font: 600 16px "Segoe UI",Helvetica,Arial,sans-serif;
+  cursor: pointer;
+}
+.sequence-start:focus-visible { outline: 3px solid white; outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  .connect-sequence *, .connect-sequence *::before, .connect-sequence *::after {
+    animation-duration: .01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+  }
+  .connect-sequence, .sequence-welcome { transition-duration: .01ms; }
+  .sequence-plus { transform: scale(1.2); }
+}

@@ -43,8 +43,33 @@ input:focus{box-shadow:0 0 0 3px #FFD9DF}
 .links a{color:#fff;font-weight:700;text-decoration:underline;cursor:pointer}
 .hide{display:none}
 </style>
+<link rel="stylesheet" href="experience.css">
+<link rel="stylesheet" href="logo-sequence.css">
 </head>
 <body>
+<div class="connect-sequence" id="connectSequence">
+  <div class="sequence-backdrop" aria-hidden="true">
+    <i class="sequence-glow warm"></i><i class="sequence-glow cool"></i><i class="sequence-glow rose"></i>
+  </div>
+  <div class="sequence-stage" aria-hidden="true">
+    <div class="sequence-logo">
+      <svg class="sequence-mark" viewBox="0 0 100 100" focusable="false">
+        <defs><linearGradient id="sequenceMarkGradient" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff4f8b"/><stop offset="1" stop-color="#ff8a3d"/></linearGradient></defs>
+        <circle class="sequence-ring" cx="50" cy="52" r="34" fill="none" stroke="url(#sequenceMarkGradient)" stroke-width="16" stroke-linecap="round" pathLength="240" transform="rotate(40 50 52)"/>
+        <circle cx="27" cy="22" r="7" fill="#ff4f8b"/>
+      </svg>
+      <span class="sequence-word"><span style="animation-delay:.5s">o</span><span style="animation-delay:.59s">n</span><span style="animation-delay:.68s">n</span><span style="animation-delay:.77s">e</span><span style="animation-delay:.86s">c</span><span style="animation-delay:.95s">t</span></span>
+      <span class="sequence-plus" id="sequencePlus">+</span>
+    </div>
+    <span class="sequence-tag">Stay Connected</span>
+  </div>
+  <section class="sequence-welcome" aria-hidden="true" inert>
+    <h2>Welcome to Connect+</h2>
+    <p>Everything you need, in one place.</p>
+    <button class="sequence-start" type="button">Get Started</button>
+  </section>
+</div>
+<noscript><style>.connect-sequence{display:none!important}</style></noscript>
 <div class="wrap">
   <form class="card glass" id="authForm" novalidate>
     <div class="brand-row">
@@ -57,7 +82,7 @@ input:focus{box-shadow:0 0 0 3px #FFD9DF}
 
     <div class="status-bar"><span class="dot" id="apiDot"></span><span id="apiStatus">Checking backend connection…</span></div>
 
-    <h1 id="title">Welcome back</h1>
+    <h1 id="title">Find your next event</h1>
     <p class="sub" id="subtitle">Log in with your college email to open your digital events calendar.</p>
 
     <div class="seg pink">
@@ -110,7 +135,7 @@ function setMode(next) {
   $('tabSignup').classList.toggle('on', isSignup);
   $('nameWrap').classList.toggle('hide', !isSignup);
   $('majorWrap').classList.toggle('hide', !isSignup);
-  $('title').textContent = isSignup ? 'Create student account' : 'Welcome back';
+  $('title').textContent = isSignup ? 'Create student account' : 'Find your next event';
   $('subtitle').textContent = isSignup
     ? 'Register with your campus email — verified securely on the Express backend.'
     : 'Log in with your college email to open your digital events calendar.';
@@ -202,5 +227,6 @@ $('authForm').onsubmit = async (e) => {
 
 boot();
 </script>
+<script src="intro.js"></script>
 </body>
 </html>

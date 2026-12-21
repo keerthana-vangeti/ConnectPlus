@@ -28,6 +28,8 @@ export default function OrganizerPage() {
   const [title, setTitle] = useState('');
   const [category, setCategory] = useState('Concert');
   const [venue, setVenue] = useState('');
+  const [feeType, setFeeType] = useState('free');
+  const [sponsorsText, setSponsorsText] = useState('');
   const [description, setDescription] = useState('');
   const [startsAt, setStartsAt] = useState('');
   const [endsAt, setEndsAt] = useState('');
@@ -126,6 +128,8 @@ export default function OrganizerPage() {
           title,
           category,
           venue,
+          fee_type: feeType,
+          sponsors: sponsorsText.split(',').map((s) => s.trim()).filter(Boolean),
           description,
           starts_at: new Date(startsAt).toISOString(),
           ends_at: new Date(endsAt).toISOString(),
@@ -137,6 +141,10 @@ export default function OrganizerPage() {
       setShowCreateModal(false);
       setTitle('');
       setVenue('');
+      setFeeType('free');
+      setSponsorsText('');
+      setStartsAt('');
+      setEndsAt('');
       setDescription('');
       setBannerUrl('');
       showToast('Event published!');
@@ -172,6 +180,7 @@ export default function OrganizerPage() {
           </span>
           <h1 style={{ fontSize: '2rem' }}>Attendance Rescue & Insights</h1>
         </div>
+        <a className="btn btn-secondary" href="#attendance-check-in">Attendance check-in ↓</a>
         <button type="button" className="btn btn-primary" onClick={() => setShowCreateModal(true)}>
           <Plus size={16} /> Create Event
         </button>
@@ -236,7 +245,7 @@ export default function OrganizerPage() {
 
       <div className="two-col">
         {/* Check-in Table */}
-        <section className="card">
+        <section className="card" id="attendance-check-in" style={{ scrollMarginTop: 90 }}>
           <div className="row-between" style={{ marginBottom: 14 }}>
             <h2 style={{ fontSize: '1.18rem' }} className="row">
               <Users size={18} /> Attendee Check-In ({attendees.length})
@@ -444,6 +453,18 @@ export default function OrganizerPage() {
                 <div style={{ flex: 1 }}>
                   <label className="field-label">Ends at</label>
                   <input className="input" type="datetime-local" required value={endsAt} onChange={(e) => setEndsAt(e.target.value)} />
+                </div>
+              </div>
+              <div className="row">
+                <div style={{ flex: 1 }}>
+                  <label className="field-label" htmlFor="event-fee">Entry fee</label>
+                  <select id="event-fee" className="select" value={feeType} onChange={(e) => setFeeType(e.target.value)}>
+                    <option value="free">Free</option><option value="paid">Paid</option>
+                  </select>
+                </div>
+                <div style={{ flex: 2 }}>
+                  <label className="field-label" htmlFor="event-sponsors">Sponsors (comma-separated)</label>
+                  <input id="event-sponsors" className="input" value={sponsorsText} onChange={(e) => setSponsorsText(e.target.value)} placeholder="Optional" />
                 </div>
               </div>
               <div>

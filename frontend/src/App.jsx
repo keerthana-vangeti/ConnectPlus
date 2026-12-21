@@ -1,9 +1,11 @@
 import React from 'react';
-import { Navigate, Route, Routes } from 'react-router-dom';
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import Navbar from './components/Navbar';
+import { ConnectFooter } from './components/ConnectExperience';
 import AuthPage from './pages/AuthPage';
 import DiscoverPage from './pages/DiscoverPage';
+import EventsRoomPage from './pages/EventsRoomPage';
 import EventDetailPage from './pages/EventDetailPage';
 import GroupChatPage from './pages/GroupChatPage';
 import SchedulePage from './pages/SchedulePage';
@@ -19,6 +21,7 @@ function ProtectedRoute({ children }) {
 
 function AppRoutes() {
   const { user, loading } = useAuth();
+  const location = useLocation();
   if (loading) return <div className="loading-screen">Loading Connect+…</div>;
 
   return (
@@ -43,6 +46,7 @@ function AppRoutes() {
                       </ProtectedRoute>
                     }
                   />
+                  <Route path="/events-room" element={<ProtectedRoute><EventsRoomPage /></ProtectedRoute>} />
                   <Route
                     path="/events/:id"
                     element={
@@ -98,12 +102,7 @@ function AppRoutes() {
                   <Route path="*" element={<Navigate to="/" replace />} />
                 </Routes>
               </main>
-              <footer className="footer">
-                <div className="container row-between">
-                  <span><strong>Connect+</strong> — From Discovering Events to Actually Belonging</span>
-                  <span>Solo-to-Squad · Meetup Pins · Live Pulse · Connect+ Passport</span>
-                </div>
-              </footer>
+              {(location.pathname === "/" || location.pathname.startsWith("/events/")) && <ConnectFooter red />}
             </>
           }
         />

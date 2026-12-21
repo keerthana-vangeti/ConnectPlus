@@ -1,0 +1,36 @@
+.cp-intro{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 48% 42%,#543293 0%,#21113e 45%,#110b20 100%);color:#fff;animation:cp-curtain 2.15s ease-in-out both}
+.cp-intro::before{content:"";position:absolute;width:min(75vw,620px);aspect-ratio:1;border:1px solid #d7b8ff38;border-radius:50%;box-shadow:0 0 0 34px #d7b8ff0a,0 0 0 72px #d7b8ff08;animation:cp-ring 1.8s ease-out both;pointer-events:none}
+.cp-intro-logo{position:relative;display:flex;align-items:center;font-family:system-ui,sans-serif;font-size:clamp(3rem,11vw,8rem);font-weight:850;letter-spacing:-.085em;line-height:1;white-space:nowrap}
+.cp-intro-word{animation:cp-word 2.15s ease both}
+.cp-intro-plus{display:inline-flex;width:.78em;height:.78em;margin-left:.05em;transform-origin:50% 50%;animation:cp-plus 2.15s cubic-bezier(.65,0,.25,1) both}
+.cp-intro-skip{position:absolute;bottom:24px;right:24px;border:1px solid #ffffff55;background:#ffffff10;color:white;border-radius:999px;padding:9px 16px;font:600 13px system-ui;cursor:pointer}
+@keyframes cp-curtain{0%,76%{opacity:1}100%{opacity:0;visibility:hidden}}
+@keyframes cp-word{0%{opacity:0;transform:translateY(12px)}20%,57%{opacity:1;transform:translateY(0)}76%,100%{opacity:0;transform:translateY(-8px)}}
+@keyframes cp-plus{0%,18%{opacity:0;transform:scale(.65)}32%,54%{opacity:1;transform:scale(1)}83%,100%{opacity:0;transform:scale(22)}}
+@keyframes cp-ring{from{opacity:0;transform:scale(.8)}35%{opacity:1}to{opacity:0;transform:scale(1.7)}}
+.cp-footer{margin:24px auto 20px;width:calc(100% - 40px);max-width:1400px;position:relative;overflow:hidden;border-radius:28px;background:radial-gradient(ellipse at 55% 0%,#44216a 0%,transparent 58%),linear-gradient(135deg,#191029,#29123e 65%,#1a102b);color:#fff;padding:clamp(26px,5vw,66px);font-family:system-ui,sans-serif;border:1px solid #ffffff18}
+.cp-footer-grid{display:grid;grid-template-columns:1.7fr 1fr 1fr;gap:clamp(22px,4vw,64px);position:relative;z-index:1}
+.cp-footer h2{font-size:clamp(1.8rem,4vw,3.7rem);line-height:1.06;letter-spacing:-.055em;max-width:520px;margin:0 0 14px;color:white}
+.cp-footer p{color:#e0d3f1;line-height:1.55;max-width:430px;margin:0 0 20px}
+.cp-footer h3{font-size:1rem;color:#f6d5ec;margin:0 0 14px;letter-spacing:.01em}
+.cp-footer-links{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.cp-footer a{color:#f4ecff;text-decoration:none}
+.cp-footer-links a:hover{text-decoration:underline}
+.cp-footer .cp-footer-cta{display:inline-flex;align-items:center;gap:10px;background:#f1d3e9;color:#261237;border-radius:999px;padding:12px 20px;font-weight:750}
+.cp-footer-word{font-size:clamp(3.4rem,12vw,11rem);font-weight:850;line-height:.9;letter-spacing:-.085em;color:#dcb9ff20;margin:32px 0 14px;white-space:nowrap;user-select:none}
+.cp-footer-bottom{border-top:1px solid #ffffff26;padding-top:13px;color:#d6c5e8;font-size:.8rem;display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap}
+@media(max-width:720px){.cp-footer-grid{grid-template-columns:1fr 1fr}.cp-footer-lead{grid-column:1/-1}.cp-footer{width:calc(100% - 24px);border-radius:20px}.cp-footer-word{margin-top:26px}}
+@media(prefers-reduced-motion:reduce){.cp-intro,.cp-intro::before,.cp-intro-word,.cp-intro-plus{animation:none!important}.cp-intro{display:none!important}}
+
+.cp-intro-plus svg{display:block;width:100%;height:100%;overflow:visible}
+.cp-discover-theme{background:radial-gradient(ellipse at 12% 82%,#a52b3f 0%,transparent 42%),radial-gradient(ellipse at 90% 12%,#9b2148 0%,transparent 45%),#240d1c!important;background-attachment:fixed!important}
+.cp-discover-theme .cp-footer,.cp-footer.cp-footer-red{background:radial-gradient(ellipse at 55% 0%,#70203a 0%,transparent 58%),linear-gradient(135deg,#260e19,#431326 65%,#250d19);border-color:#ffb3c329}
+.cp-discover-theme .cp-footer h3,.cp-footer-red h3{color:#ffd0da}
+.cp-discover-theme .cp-footer p,.cp-footer-red p{color:#f2d4dc}
+.cp-discover-theme .cp-footer .cp-footer-cta,.cp-footer-red .cp-footer-cta{background:#ffd3df;color:#441126}
+.cp-discover-theme .cp-footer-word,.cp-footer-red .cp-footer-word{color:#ffb3c224}
+.cp-discover-theme .cp-footer-bottom,.cp-footer-red .cp-footer-bottom{color:#e9c3d0}
+.cp-intro{animation-duration:3s;background:radial-gradient(ellipse at 48% 42%,#79304e 0%,#33162c 45%,#160c21 100%)}
+.cp-intro-word{animation-duration:3s}
+.cp-intro-plus{animation-duration:3s}
+.cp-intro::before{border-color:#ffb9d34d;box-shadow:0 0 0 34px #ffb9d30a,0 0 0 72px #ffb9d308}
