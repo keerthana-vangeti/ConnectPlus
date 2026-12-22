@@ -1,14 +1,30 @@
 # Connect+ — Find an event. Find your people.
 
-Connect+ is a full-stack event platform that helps people discover events, meet fellow attendees, and keep memories. Organizers can manage events and check in attendees from their dashboard.
+Connect+ brings event discovery, group matching and attendance together in one platform. Attendees can find events, meet people with shared interests and save memories. Organizers can manage events and check-ins.
 
 ## Features
 
-- **Event Journal** — Browse events by date and explore event details.
+- **Event Journal** — Explore events by date, including venue, sponsors and entry fees.
 - **Solo-to-Squad Matching** — Find a group with shared interests and a meetup point.
 - **Live Squad Pulse** — Share arrival plans with your squad.
 - **Connect+ Passport** — Collect badges and save event memories.
-- **Organizer Dashboard** — Create events, track registrations, and manage attendance.
+- **Organizer Dashboard** — Create events, track registrations and manage attendance.
+
+## Who it’s for
+
+- **Attendees** looking for events and people to attend with.
+- **Student clubs and communities** organizing campus activities.
+- **Event organizers** managing registrations and check-ins.
+
+## Tech stack
+
+| Layer | Technology |
+| --- | --- |
+| Web experience | HTML, CSS, JavaScript |
+| Additional frontend | React, Vite |
+| Backend | Node.js, Express |
+| Storage | PostgreSQL or local JSON for the demo |
+| Hosting | Render |
 
 ## Run locally
 
@@ -19,16 +35,11 @@ npm ci --prefix backend
 npm start
 ```
 
-Open [http://localhost:5000](http://localhost:5000). Choose a demo account on the login page to explore the student or organizer experience.
+Open the app on port 5000 in your browser. Demo accounts are available on the login page.
 
-## Cloud deployment
+## Future scope
 
-Connect the repository to Render and use `npm ci --prefix backend` as the build command and `npm start` as the start command. Set `DATABASE_URL` to use PostgreSQL for persistent storage.
-
-See the [Render deployment guide](docs/render-deployment.md) for setup and storage details.
-
-## Project guide
-
-- [Architecture](docs/architecture.md)
-- [API reference](docs/api-routes.md)
-- [Database schema](docs/database-schema.md)
+- Event reminders and notifications
+- A dedicated mobile app
+- More personalized event recommendations
+- Calendar integrations and richer organizer insights
