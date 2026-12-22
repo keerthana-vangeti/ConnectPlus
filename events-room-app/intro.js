@@ -4,7 +4,6 @@
   const plus = document.getElementById('sequencePlus');
   const welcome = sequence?.querySelector('.sequence-welcome');
   const start = sequence?.querySelector('.sequence-start');
-  const replay = sequence?.querySelector('.sequence-replay');
   const login = document.querySelector('.wrap');
   if (!sequence || !stage || !plus || !welcome || !start || !login) return;
 
@@ -119,23 +118,9 @@
     }, reduced.matches ? 20 : 600);
   }
 
-  function playFullZoom() {
-    if (phase !== 'welcome') return;
-    clearTimers();
-    phase = 'waiting';
-    stage.style.visibility = '';
-    plus.style.visibility = '';
-    sequence.classList.remove('is-welcome', 'is-zooming');
-    welcome.inert = true;
-    welcome.setAttribute('aria-hidden', 'true');
-    requestAnimationFrame(() => requestAnimationFrame(() => zoomIntoPlus(false)));
-  }
-
   login.inert = true;
   document.body.style.overflow = 'hidden';
   start.addEventListener('click', openLogin);
-  replay?.addEventListener('click', playFullZoom);
-  if (replay) replay.hidden = false;
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
       clearTimers();
@@ -161,7 +146,6 @@
     }
   });
   reduced.addEventListener('change', () => {
-    if (replay) replay.hidden = false;
     if (reduced.matches && phase === 'zooming' && !gentleZoom) showWelcome();
     else if (phase === 'waiting') scheduleIntro();
   });

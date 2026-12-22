@@ -29,12 +29,14 @@ test('Postgres request storage saves before responding and reports conflicts', a
   try {
     const url = `http://127.0.0.1:${server.address().port}/events`;
     assert.equal((await fetch(url, { method: 'POST' })).status, 200);
-    assert.equal(pool.state.data.events.length, 1);
+    assert.equal(pool.state.data.events.length, 4);
+    assert.ok(pool.state.data.events.some(event => event.id === 'test'));
+    assert.ok(pool.state.data.seed_versions.includes('calendar-samples-v2'));
     pool.conflict = true;
     const conflict = await fetch(url, { method: 'POST' });
     assert.equal(conflict.status, 409);
     assert.equal((await conflict.json()).success, false);
-    assert.equal(pool.state.data.events.length, 1);
+    assert.equal(pool.state.data.events.length, 4);
   } finally {
     await new Promise(resolve => server.close(resolve));
   }

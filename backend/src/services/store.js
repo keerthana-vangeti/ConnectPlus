@@ -21,7 +21,7 @@ function isoOffset(daysFromNow, hour = 18, minute = 30) {
   return d.toISOString();
 }
 
-export function ensureCalendarSamples(data) {
+function ensureCalendarSamplesV1(data) {
   if (data.seed_versions?.includes('calendar-samples-v1')) return false;
   const organizer = '11111111-1111-4111-8111-111111111199';
   const samples = [
@@ -51,6 +51,49 @@ export function ensureCalendarSamples(data) {
     }
   }
   data.seed_versions = [...(data.seed_versions || []), 'calendar-samples-v1'];
+  return true;
+}
+
+export function ensureCalendarSamples(data) {
+  const addedV1 = ensureCalendarSamplesV1(data);
+  if (data.seed_versions?.includes('calendar-samples-v2')) return addedV1;
+  const organizer = '11111111-1111-4111-8111-111111111199';
+  const samples = [
+    {
+      id: '22222222-2222-4222-8222-222222222209', title: 'Soundwave Open Mic',
+      tagline: 'An evening of acoustic sets and original poetry.',
+      description: 'Share a song, read a poem or enjoy performances from local student artists.',
+      category: 'Music', venue: 'Student Centre Stage', starts_at: isoOffset(18, 17, 30), ends_at: isoOffset(18, 20, 0),
+      fee_type: 'free', sponsors: ['Music Society'], capacity: 70, tags: ['Music', 'Poetry'],
+      accent_gradient: 'linear-gradient(135deg, #0f766e, #14b8a6, #99f6e4)',
+      default_meetup_spot: 'Student Centre foyer', default_icebreaker: 'What song would you perform?',
+    },
+    {
+      id: '22222222-2222-4222-8222-222222222210', title: 'Future Founders Meetup',
+      tagline: 'Pitch ideas and meet aspiring founders.',
+      description: 'A friendly meetup featuring short startup pitches, feedback and networking.',
+      category: 'Workshop', venue: 'Innovation Lab', starts_at: isoOffset(21, 16, 0), ends_at: isoOffset(21, 18, 30),
+      fee_type: 'paid', sponsors: ['Entrepreneurship Cell'], capacity: 50, tags: ['Startup', 'Networking'],
+      accent_gradient: 'linear-gradient(135deg, #1e3a8a, #2563eb, #93c5fd)',
+      default_meetup_spot: 'Innovation Lab entrance', default_icebreaker: 'What problem would your startup solve?',
+    },
+    {
+      id: '22222222-2222-4222-8222-222222222211', title: 'Sunrise Sports Social',
+      tagline: 'Easy outdoor games and a fresh start.',
+      description: 'Try casual badminton and team games followed by a relaxed breakfast meetup.',
+      category: 'Sports', venue: 'East Sports Grounds', starts_at: isoOffset(25, 7, 0), ends_at: isoOffset(25, 9, 0),
+      fee_type: 'free', sponsors: ['Sports Club'], capacity: 60, tags: ['Sports', 'Outdoors'],
+      accent_gradient: 'linear-gradient(135deg, #9a3412, #f97316, #fdba74)',
+      default_meetup_spot: 'East Grounds gate', default_icebreaker: 'Which outdoor game do you enjoy?',
+    },
+  ];
+  data.events ??= [];
+  for (const event of samples) {
+    if (!data.events.some((existing) => existing.id === event.id)) {
+      data.events.push({ organizer_id: organizer, status: 'published', is_post_event: false, created_at: new Date().toISOString(), ...event });
+    }
+  }
+  data.seed_versions = [...(data.seed_versions || []), 'calendar-samples-v2'];
   return true;
 }
 

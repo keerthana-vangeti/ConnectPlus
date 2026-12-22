@@ -123,19 +123,6 @@
   cursor: pointer;
 }
 .sequence-start:focus-visible { outline: 3px solid white; outline-offset: 4px; }
-.sequence-replay {
-  margin-top: 1rem;
-  padding: .35rem .65rem;
-  border: 0;
-  background: transparent;
-  color: #ffffffcc;
-  text-decoration: underline;
-  text-underline-offset: .2em;
-  font: 500 14px "Segoe UI", Helvetica, Arial, sans-serif;
-  cursor: pointer;
-}
-.sequence-replay[hidden] { display: none; }
-.sequence-replay:focus-visible { outline: 2px solid white; outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) {
   .connect-sequence *, .connect-sequence *::before, .connect-sequence *::after {
     animation-duration: .01ms !important;
