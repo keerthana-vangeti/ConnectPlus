@@ -6,7 +6,7 @@ import { corsOptions } from './config/cors.js';
 import apiRouter from './routes/index.js';
 import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
 
-export function createApp({ serveFiles = true } = {}) {
+export function createApp({ serveFiles = true, persistentStore = null } = {}) {
   const app = express();
 
   app.use(cors(corsOptions));
@@ -23,6 +23,7 @@ export function createApp({ serveFiles = true } = {}) {
     res.redirect('/app/');
   });
 
+  if (persistentStore) app.use('/api/v1', persistentStore);
   app.use('/api/v1', apiRouter);
 
   app.use(notFoundHandler);

@@ -34,3 +34,22 @@
 .cp-intro-word{animation-duration:3s}
 .cp-intro-plus{animation-duration:3s}
 .cp-intro::before{border-color:#ffb9d34d;box-shadow:0 0 0 34px #ffb9d30a,0 0 0 72px #ffb9d308}
+
+/* Keep the squad controls usable on narrow screens. */
+#chatModal .modal-head > div:first-child{min-width:0;flex:1}
+#chatModal .modal-head h3,#chatModal .modal-head small{overflow-wrap:anywhere}
+#chatModal .close-btn{flex:none}
+#chatModal .chat-foot input{min-width:0;flex:1}
+@media(max-width:720px){
+  .cp-discover-theme{background-attachment:scroll!important}
+  #chatModal{padding:12px}
+  #chatModal .modal{height:min(680px,calc(100dvh - 24px));max-height:calc(100dvh - 24px)}
+  #chatModal .modal-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:12px 14px}
+  #chatModal .modal-head > .row{display:contents}
+  #chatModal .modal-head select{grid-column:1/-1;grid-row:2;width:100%!important;min-width:0!important;max-width:100%}
+  #chatModal .close-btn{grid-column:2;grid-row:1}
+  #chatModal .chat-rail{width:100%;flex:none;max-height:min(22vh,140px)}
+  #chatModal .chat-main{min-height:0}
+  #chatModal .chat-foot{padding:10px;gap:6px}
+  #chatModal .chat-msgs{padding:12px}
+}
